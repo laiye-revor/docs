@@ -31,7 +31,19 @@
                 "group": "Build target lists",
                 "pages": [
                   "how-to-describe-your-ideal-customers",
-                  "how-to-find-people-who-match-your-buyer-persona"
+                  {
+                    "group": "Find Companies",
+                    "pages": []
+                  },
+                  "how-to-find-people-who-match-your-buyer-persona",
+                  {
+                    "group": "Find People",
+                    "pages": []
+                  },
+                  {
+                    "group": "Upload your list",
+                    "pages": []
+                  }
                 ]
               },
               {
