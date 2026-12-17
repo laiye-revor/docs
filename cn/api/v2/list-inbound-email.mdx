@@ -1,0 +1,22 @@
+---
+title: "查看已同步来信"
+api: "GET https://revor.ai/api/v2/outreach/inbound-emails"
+authMethod: "bearer"
+playground: "simple"
+---
+
+按最新优先读取 items 中的已同步来信，使用 next_page 翻页。未同步邮件请使用实时邮箱搜索。
+
+所需权限 `outreach.conversations:read` · [MCP · `revor_list_inbound_email`](/mcp/cn/tools)
+
+<ParamField query="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="page" type="integer">
+  1–100000
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–100 (30)
+</ParamField>

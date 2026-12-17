@@ -1,0 +1,24 @@
+---
+title: "Get LinkedIn relationship"
+api: "POST https://revor.ai/api/v2/connect/linkedin/relationship"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use a public identifier or provider ID. The response includes item and section.
+
+Required access `connect.social:read` · [MCP · `revor_get_linkedin_relationship`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="section" type="string">
+  `*_preview` / about / experience / education
+</ParamField>

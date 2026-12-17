@@ -1,0 +1,30 @@
+---
+title: "Retry failed outreach"
+api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry"
+authMethod: "bearer"
+playground: "simple"
+---
+
+After approval, submit eligible IDs from the preview. Check items[].outcome. Requeued targets return to preparation. Check delivery separately.
+
+Required access `outreach.plans:write + outreach.plans:read` · [MCP · `revor_retry_failed_outreach`](/mcp/tools)
+
+First [preview eligible retries](/api/v2/preview-outreach-retry). Do not retry an attempt marked `verify_delivery_first`.
+
+<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  Reuse only for an identical retry. Maximum 200 characters.
+</ParamField>
+
+<ParamField path="websetId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="run_target_ids" type="string[]" required>
+  1–100 UUIDs
+</ParamField>
+
+<ParamField body="confirm" type="boolean" required>
+  true
+</ParamField>

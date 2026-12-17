@@ -1,0 +1,30 @@
+---
+title: "重试失败触达"
+api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry"
+authMethod: "bearer"
+playground: "simple"
+---
+
+确认后提交预览中可重试的目标 ID。检查 items 中的 outcome。重新入队的目标将再次进入准备阶段，需另查发送结果。
+
+所需权限 `outreach.plans:write + outreach.plans:read` · [MCP · `revor_retry_failed_outreach`](/mcp/cn/tools)
+
+先[预览可重试的目标](/cn/api/v2/preview-outreach-retry)。遇到 `verify_delivery_first` 时，请先核实投递结果，暂缓重试。
+
+<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  仅在原样重试时复用，最长 200 个字符。
+</ParamField>
+
+<ParamField path="websetId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="run_target_ids" type="string[]" required>
+  1–100 UUIDs
+</ParamField>
+
+<ParamField body="confirm" type="boolean" required>
+  true
+</ParamField>

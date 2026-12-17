@@ -58,11 +58,13 @@ curl --get \
 
 ## 响应字段说明
 
+使用 `account_id` 操作已连接账号。结合连接状态查看 `provider`、`can_receive` 和 `reconnect_reason`。`native_capabilities` 中的 `imap_read`、`chat_read`、`linkedin_social_read`、`linkedin_social_write` 表示服务商支持的操作，实际调用还需要连接有效且已授权。`history_scope` 取值为 `mailbox_on_demand`、`provider_available` 或 `null`。详见 [MCP 账号工具](/mcp/cn/tools)。
+
 - `status`：表示当前连接或凭证是否健康。
 - `lifecycle_status`：表示账号在 Revor 中的生命周期。
 
 <Warning>
-  调用方不应自行组合这两个内部状态来判断能否发送；发起外联时始终以 `can_send=true` 为准。
+  调用方不应自行组合这两个内部状态来判断能否发送；发起主动开发时始终以 `can_send=true` 为准。
 </Warning>
 
 <Note>

@@ -1,0 +1,52 @@
+---
+title: "Search live email"
+api: "POST https://revor.ai/api/v2/connect/email/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use next_before_uid with uidvalidity for the next page, even when items is empty. Restart on mailbox identity changes. The end date is exclusive.
+
+Required access `connect.messages:read` · [MCP · `revor_search_email`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="mailbox" type="string" required>
+  INBOX
+</ParamField>
+
+<ParamField body="since" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField body="before" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField body="from" type="string">
+  1–320
+</ParamField>
+
+<ParamField body="subject" type="string">
+  1–300
+</ParamField>
+
+<ParamField body="unread" type="boolean">
+  Filter by read status.
+</ParamField>
+
+<ParamField body="before_uid" type="integer">
+  next_before_uid
+</ParamField>
+
+<ParamField body="uidvalidity" type="string">
+  IMAP UIDVALIDITY (string)
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>

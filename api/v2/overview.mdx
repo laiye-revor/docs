@@ -1,10 +1,10 @@
 ---
 title: "Get started"
-description: "Revor AI API v2 provides prospect discovery, public-web and contact search, customs trade data, Connect account lookup, and one-off outreach. Long-running operations use asynchronous jobs: submit a request, then retrieve its result through the unified jobs endpoint."
+description: "Use Revor API v2 to build prospect lists, research contacts, manage agents, run outreach, and read customer conversations and opportunity insights."
 keywords: ["Revor AI", "API v2", "Get started"]
 ---
 
-Revor AI API v2 provides prospect discovery, public-web and contact search, customs trade data, Connect account lookup, and one-off outreach. Long-running operations use asynchronous jobs: submit a request, then retrieve its result through the unified jobs endpoint.
+Use Revor API v2 to build prospect lists, research contacts, manage agents, run outreach, and read customer conversations and opportunity insights.
 
 ## Make your first request
 
@@ -14,6 +14,8 @@ Create an API key on the [API keys page](https://revor.ai/my-api-keys), then che
 curl "https://revor.ai/api/v2/credits" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
 ```
+
+To check which operations your key can use, call [Current identity](/api/v2/whoami).
 
 ## Choose a capability
 
@@ -28,6 +30,10 @@ curl "https://revor.ai/api/v2/credits" \
 | Find and like a relevant LinkedIn post | LinkedIn smart like | `POST /outreach/linkedin/post-likes` |
 
 Current paths and fields use `websets` / `webset` for prospect discovery. A webset is a prospect list that is generated over time and can be read page by page; callers do not need to know its internal implementation.
+
+## Opportunity insights and conversations
+
+Use [List opportunities](/api/v2/list-opportunities) and [Get an opportunity](/api/v2/get-opportunity) with `opportunities:read`. Full messages require `outreach.conversations:read`.
 
 ## Base URL
 
@@ -168,6 +174,57 @@ The job reports whether one asynchronous operation finished. The prospect-list s
 | Customs | `POST /api/v2/customs/categories` | Get major product categories. |
 | Customs | `POST /api/v2/customs/trends` | Get trade trends. |
 | Customs | `POST /api/v2/customs/countries` | Get trade-country distribution. |
+| Imports | `POST /api/v2/imports/{runId}/complete` | [Complete file import](/api/v2/workflow-imports-complete) |
+| Imports | `POST /api/v2/imports` | [Create import](/api/v2/workflow-imports-create) |
+| Imports | `GET /api/v2/imports/{runId}` | [Get import status](/api/v2/workflow-imports-get) |
+| Table research | `GET /api/v2/websets/{websetId}/research/columns` | [List research columns](/api/v2/workflow-research-columns) |
+| Table research | `GET /api/v2/websets/{websetId}/research/runs/{runId}` | [Get research run](/api/v2/workflow-research-get) |
+| Table research | `POST /api/v2/websets/{websetId}/research/runs` | [Start research run](/api/v2/workflow-research-start) |
+| Contacts | `GET /api/v2/websets/{websetId}/items/{itemId}/contacts/{fieldKey}` | [Get contacts](/api/v2/workflow-contacts-get) |
+| Contacts | `PATCH /api/v2/websets/{websetId}/items/{itemId}/contacts/{fieldKey}` | [Update contacts](/api/v2/workflow-contacts-update) |
+| Agents | `PUT /api/v2/agents/{agentId}/channel-bindings/{channel}` | [Bind channel](/api/v2/agents-bind-channel) |
+| Agents | `POST /api/v2/agents/from-website` | [Create agent from website](/api/v2/agents-from-website) |
+| Agents | `GET /api/v2/agents/{agentId}` | [Get agent](/api/v2/agents-get) |
+| Agents | `GET /api/v2/agents` | [List agents](/api/v2/agents-list) |
+| Agents | `POST /api/v2/agents/preview` | [Preview agent message](/api/v2/agents-preview) |
+| Agents | `POST /api/v2/agents/{agentId}/sequence/generate` | [Generate sequence round content](/api/v2/agents-sequence-generate) |
+| Agents | `GET /api/v2/agents/{agentId}/sequence` | [Get sequence](/api/v2/agents-sequence-get) |
+| Agents | `POST /api/v2/agents/{agentId}/sequence/preview` | [Preview sequence follow-up](/api/v2/agents-sequence-preview) |
+| Agents | `PUT /api/v2/agents/{agentId}/sequence` | [Update sequence](/api/v2/agents-sequence-update) |
+| Agents | `DELETE /api/v2/agents/{agentId}/channel-bindings/{channel}` | [Unbind channel](/api/v2/agents-unbind-channel) |
+| Agents | `PATCH /api/v2/agents/{agentId}` | [Update agent](/api/v2/agents-update) |
+| Smart outreach | `GET /api/v2/websets/{websetId}/smart-outreach/drafts/{targetId}` | [Get outreach draft](/api/v2/workflow-outreach-draft-get) |
+| Smart outreach | `PATCH /api/v2/websets/{websetId}/smart-outreach/drafts/{targetId}` | [Update outreach draft](/api/v2/workflow-outreach-draft-update) |
+| Smart outreach | `GET /api/v2/websets/{websetId}/smart-outreach` | [Get outreach plan](/api/v2/workflow-outreach-get) |
+| Smart outreach | `GET /api/v2/websets/{websetId}/smart-outreach/items/{itemId}` | [Get outreach item targets](/api/v2/workflow-outreach-item) |
+| Smart outreach | `POST /api/v2/websets/{websetId}/smart-outreach/start` | [Start outreach](/api/v2/workflow-outreach-start) |
+| Smart outreach | `POST /api/v2/websets/{websetId}/smart-outreach/statuses` | [Batch outreach statuses](/api/v2/workflow-outreach-statuses) |
+| Smart outreach | `POST /api/v2/websets/{websetId}/smart-outreach/stop` | [Stop outreach](/api/v2/workflow-outreach-stop) |
+| Identity and opportunities | `GET /api/v2/whoami` | [Current identity](/api/v2/whoami) |
+| Identity and opportunities | `GET /api/v2/opportunities` | [List opportunities](/api/v2/list-opportunities) |
+| Identity and opportunities | `GET /api/v2/opportunities/{conversationId}` | [Get an opportunity](/api/v2/get-opportunity) |
+| Conversations and retries | `GET /api/v2/outreach/conversations` | [List conversations](/api/v2/list-outreach-conversations) |
+| Conversations and retries | `GET /api/v2/outreach/conversations/{conversationId}/messages` | [Read conversation messages](/api/v2/read-outreach-conversation) |
+| Conversations and retries | `GET /api/v2/outreach/inbound-emails` | [List synced email](/api/v2/list-inbound-email) |
+| Conversations and retries | `POST /api/v2/websets/{websetId}/smart-outreach/retry/preview` | [Preview failed outreach retries](/api/v2/preview-outreach-retry) |
+| Conversations and retries | `POST /api/v2/websets/{websetId}/smart-outreach/retry` | [Retry failed outreach](/api/v2/retry-failed-outreach) |
+| Connected inboxes | `POST /api/v2/connect/email/folders` | [List email folders](/api/v2/list-email-folders) |
+| Connected inboxes | `POST /api/v2/connect/email/search` | [Search live email](/api/v2/search-email) |
+| Connected inboxes | `POST /api/v2/connect/email/read` | [Read live email](/api/v2/read-email) |
+| Connected inboxes | `POST /api/v2/connect/chats/list` | [List account chats](/api/v2/list-account-chats) |
+| Connected inboxes | `POST /api/v2/connect/chats/messages` | [Read account chat](/api/v2/read-account-chat) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts/list` | [List LinkedIn posts](/api/v2/list-linkedin-posts) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/connections/list` | [List LinkedIn connections](/api/v2/list-linkedin-connections) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/invitations/list` | [List sent invitations](/api/v2/list-linkedin-invitations) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/relationship` | [Get LinkedIn relationship](/api/v2/get-linkedin-relationship) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/people/search` | [Search LinkedIn people](/api/v2/search-linkedin-people) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts/search` | [Search LinkedIn posts](/api/v2/search-linkedin-posts) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts/detail` | [Get LinkedIn post](/api/v2/get-linkedin-post) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts` | [Publish a LinkedIn post](/api/v2/publish-linkedin-post) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts/reactions` | [React to a LinkedIn post](/api/v2/react-linkedin-post) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/posts/comments` | [Comment on a LinkedIn post](/api/v2/comment-linkedin-post) |
+| LinkedIn accounts | `POST /api/v2/connect/linkedin/invitations` | [Invite a LinkedIn connection](/api/v2/invite-linkedin-connection) |
+| Bulk research | `POST /api/v2/research/contacts/batch` | [Find contacts by domain in bulk](/api/v2/research-contacts-batch) |
 
 ## Detailed documentation
 

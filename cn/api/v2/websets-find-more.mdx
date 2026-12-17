@@ -30,7 +30,9 @@ playground: "simple"
 
 `Idempotency-Key` 必填；网络重试复用同一个值。
 
-<ParamField body="count" type="number" required>
+扩展会沿用原名单的搜索来源，请省略 `source`。CES 每次从新增 25 家企业起，免费账户可选择 25 或 100 家。
+
+<ParamField body="count" type="integer" default="25">
   可为 `25`、`100`、`500` 或 `1000`，并受会员档位限制。
 </ParamField>
 

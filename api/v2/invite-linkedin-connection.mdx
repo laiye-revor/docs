@@ -1,0 +1,32 @@
+---
+title: "Invite a LinkedIn connection"
+api: "POST https://revor.ai/api/v2/connect/linkedin/invitations"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Send an invitation to a public identifier or provider user ID with an optional note.
+
+Required access `connect.social:write + outreach.jobs:read` · [MCP · `revor_invite_linkedin_connection`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  Reuse only for an identical retry. Maximum 200 characters.
+</ParamField>
+
+Poll [jobs](/api/v2/jobs) with `item.id`. Check `result.status` before taking further action. Never resubmit automatically after `pending_confirmation` or `outcome_unknown`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="message" type="string">
+  0–200
+</ParamField>

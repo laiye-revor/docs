@@ -1,0 +1,16 @@
+---
+title: "List email folders"
+api: "POST https://revor.ai/api/v2/connect/email/folders"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read live IMAP folders in items. Select a mailbox for search.
+
+Required access `connect.messages:read` · [MCP · `revor_list_email_folders`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>

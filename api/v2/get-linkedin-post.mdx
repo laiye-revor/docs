@@ -1,0 +1,34 @@
+---
+title: "Get LinkedIn post"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/detail"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use the social ID or share URL. The post view returns item. Comments and reactions return paginated items.
+
+Required access `connect.social:read` · [MCP · `revor_get_linkedin_post`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="post_id" type="string" required>
+  social_id / share_url
+</ParamField>
+
+<ParamField body="view" type="string">
+  post / comments / reactions
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

@@ -1,0 +1,32 @@
+---
+title: "发送好友邀请"
+api: "POST https://revor.ai/api/v2/connect/linkedin/invitations"
+authMethod: "bearer"
+playground: "simple"
+---
+
+按公开标识或服务商用户 ID 发送邀请，可附言。
+
+所需权限 `connect.social:write + outreach.jobs:read` · [MCP · `revor_invite_linkedin_connection`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  仅在原样重试时复用，最长 200 个字符。
+</ParamField>
+
+使用 `item.id` [查询任务](/cn/api/v2/jobs)。检查 `result.status`，状态为 `pending_confirmation` 或 `outcome_unknown` 时禁止自动重发。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="message" type="string">
+  0–200
+</ParamField>

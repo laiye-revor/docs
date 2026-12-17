@@ -1,0 +1,30 @@
+---
+title: "列出账号聊天"
+api: "POST https://revor.ai/api/v2/connect/chats/list"
+authMethod: "bearer"
+playground: "simple"
+---
+
+实时查询 LinkedIn 或 WhatsApp 聊天。用 items[].id 作为 chat_id。
+
+所需权限 `connect.messages:read` · [MCP · `revor_list_account_chats`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="unread" type="boolean">
+  按已读状态筛选。
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

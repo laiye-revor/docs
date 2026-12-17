@@ -1,0 +1,32 @@
+---
+title: "React to a LinkedIn post"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/reactions"
+authMethod: "bearer"
+playground: "simple"
+---
+
+React to the selected post directly without searching for other posts.
+
+Required access `connect.social:write + outreach.jobs:read` · [MCP · `revor_react_linkedin_post`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  Reuse only for an identical retry. Maximum 200 characters.
+</ParamField>
+
+Poll [jobs](/api/v2/jobs) with `item.id`. Check `result.status` before taking further action. Never resubmit automatically after `pending_confirmation` or `outcome_unknown`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="post_id" type="string" required>
+  social_id / share_url
+</ParamField>
+
+<ParamField body="reaction" type="string">
+  like / celebrate / support / love / insightful / funny
+</ParamField>

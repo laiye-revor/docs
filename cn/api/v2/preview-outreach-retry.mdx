@@ -1,0 +1,22 @@
+---
+title: "预览失败触达重试"
+api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry/preview"
+authMethod: "bearer"
+playground: "simple"
+---
+
+查看 items 中的 outcome、reason、next_action 和 run_target_id。仅 eligible 可以重试，结果未知时先核实投递情况。预览不会发送。
+
+所需权限 `outreach.plans:read` · [MCP · `revor_preview_outreach_retry`](/mcp/cn/tools)
+
+<ParamField path="websetId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="item_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  email / linkedin / whatsapp
+</ParamField>

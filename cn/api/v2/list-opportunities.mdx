@@ -1,0 +1,58 @@
+---
+title: "获取商机列表"
+api: "GET https://revor.ai/api/v2/opportunities"
+authMethod: "bearer"
+playground: "simple"
+---
+
+读取 items、total、counts 和 scope。将 next_page 传给 page 直到为空。按分页前所有匹配会话计数，待分析统计包含过期结果。仅包含 Revor 参与且客户已回复的会话。
+
+所需权限 `opportunities:read` · [MCP · `revor_list_opportunities`](/mcp/cn/tools)
+
+按上海时区客户最后来信日期筛选，含首尾两天。省略日期可查全部历史。待处理或过期的分析没有当前结论。
+
+```bash
+curl "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=zh" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+将 `items[].conversation_id` 传给[商机详情接口](/cn/api/v2/get-opportunity)。翻页时保留原筛选条件，`next_page` 为 `null` 时结束。
+
+<ParamField query="channel" type="string">
+  email / linkedin / whatsapp
+</ParamField>
+
+<ParamField query="agent_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="account_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="date_from" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField query="date_to" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField query="disposition" type="string">
+  `follow_up` 值得跟进，`initial_signal` 初步意向，`no_signal` 暂无信号。
+</ParamField>
+
+<ParamField query="analysis_status" type="string">
+  `pending` 待分析，`stale` 表示客户有更新的回复，`completed` 表示分析已完成。
+</ParamField>
+
+<ParamField query="page" type="integer">
+  1–100000
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField query="locale" type="string">
+  en / zh
+</ParamField>

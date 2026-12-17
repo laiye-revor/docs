@@ -1,0 +1,22 @@
+---
+title: "Preview failed outreach retries"
+api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry/preview"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Check items[].outcome, reason, next_action and run_target_id. Only eligible attempts can be retried. Verify delivery first for unknown outcomes. This preview never sends.
+
+Required access `outreach.plans:read` · [MCP · `revor_preview_outreach_retry`](/mcp/tools)
+
+<ParamField path="websetId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="item_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  email / linkedin / whatsapp
+</ParamField>

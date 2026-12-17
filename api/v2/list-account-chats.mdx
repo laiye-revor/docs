@@ -1,0 +1,30 @@
+---
+title: "List account chats"
+api: "POST https://revor.ai/api/v2/connect/chats/list"
+authMethod: "bearer"
+playground: "simple"
+---
+
+List live LinkedIn or WhatsApp chats. Use items[].id as chat_id.
+
+Required access `connect.messages:read` · [MCP · `revor_list_account_chats`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="unread" type="boolean">
+  Filter by read status.
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

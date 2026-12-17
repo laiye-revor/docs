@@ -1,0 +1,30 @@
+---
+title: "读取账号聊天"
+api: "POST https://revor.ai/api/v2/connect/chats/messages"
+authMethod: "bearer"
+playground: "simple"
+---
+
+读取同一账号下的聊天消息，历史范围取决于服务商。
+
+所需权限 `connect.messages:read` · [MCP · `revor_read_account_chat`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="chat_id" type="string" required>
+  items[].id
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

@@ -1,0 +1,38 @@
+---
+title: "搜索帖子"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用结果中的 post_id 或 share_url 查询帖子详情。
+
+所需权限 `connect.social:read` · [MCP · `revor_search_linkedin_posts`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="keywords" type="string" required>
+  1–500
+</ParamField>
+
+<ParamField body="sort_by" type="string">
+  relevance / date
+</ParamField>
+
+<ParamField body="date_posted" type="string">
+  past_day / past_week / past_month
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–49 (10)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

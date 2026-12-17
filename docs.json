@@ -93,6 +93,56 @@
                 ]
               },
               {
+                "group": "Identity and opportunities",
+                "pages": [
+                  "api/v2/whoami",
+                  "api/v2/list-opportunities",
+                  "api/v2/get-opportunity"
+                ]
+              },
+              {
+                "group": "Conversations and retries",
+                "pages": [
+                  "api/v2/list-outreach-conversations",
+                  "api/v2/read-outreach-conversation",
+                  "api/v2/list-inbound-email",
+                  "api/v2/preview-outreach-retry",
+                  "api/v2/retry-failed-outreach"
+                ]
+              },
+              {
+                "group": "Connected inboxes",
+                "pages": [
+                  "api/v2/list-email-folders",
+                  "api/v2/search-email",
+                  "api/v2/read-email",
+                  "api/v2/list-account-chats",
+                  "api/v2/read-account-chat"
+                ]
+              },
+              {
+                "group": "LinkedIn accounts",
+                "pages": [
+                  "api/v2/list-linkedin-posts",
+                  "api/v2/list-linkedin-connections",
+                  "api/v2/list-linkedin-invitations",
+                  "api/v2/get-linkedin-relationship",
+                  "api/v2/search-linkedin-people",
+                  "api/v2/search-linkedin-posts",
+                  "api/v2/get-linkedin-post",
+                  "api/v2/publish-linkedin-post",
+                  "api/v2/react-linkedin-post",
+                  "api/v2/comment-linkedin-post",
+                  "api/v2/invite-linkedin-connection"
+                ]
+              },
+              {
+                "group": "Bulk research",
+                "pages": [
+                  "api/v2/research-contacts-batch"
+                ]
+              },
+              {
                 "group": "Prospect lists",
                 "pages": [
                   "api/v2/targets",
@@ -285,6 +335,56 @@
                   "cn/api/v2/rate-limits",
                   "cn/api/v2/credits",
                   "cn/api/v2/jobs"
+                ]
+              },
+              {
+                "group": "身份与商机",
+                "pages": [
+                  "cn/api/v2/whoami",
+                  "cn/api/v2/list-opportunities",
+                  "cn/api/v2/get-opportunity"
+                ]
+              },
+              {
+                "group": "会话与重试",
+                "pages": [
+                  "cn/api/v2/list-outreach-conversations",
+                  "cn/api/v2/read-outreach-conversation",
+                  "cn/api/v2/list-inbound-email",
+                  "cn/api/v2/preview-outreach-retry",
+                  "cn/api/v2/retry-failed-outreach"
+                ]
+              },
+              {
+                "group": "原生收件箱",
+                "pages": [
+                  "cn/api/v2/list-email-folders",
+                  "cn/api/v2/search-email",
+                  "cn/api/v2/read-email",
+                  "cn/api/v2/list-account-chats",
+                  "cn/api/v2/read-account-chat"
+                ]
+              },
+              {
+                "group": "领英账号",
+                "pages": [
+                  "cn/api/v2/list-linkedin-posts",
+                  "cn/api/v2/list-linkedin-connections",
+                  "cn/api/v2/list-linkedin-invitations",
+                  "cn/api/v2/get-linkedin-relationship",
+                  "cn/api/v2/search-linkedin-people",
+                  "cn/api/v2/search-linkedin-posts",
+                  "cn/api/v2/get-linkedin-post",
+                  "cn/api/v2/publish-linkedin-post",
+                  "cn/api/v2/react-linkedin-post",
+                  "cn/api/v2/comment-linkedin-post",
+                  "cn/api/v2/invite-linkedin-connection"
+                ]
+              },
+              {
+                "group": "批量调研",
+                "pages": [
+                  "cn/api/v2/research-contacts-batch"
                 ]
               },
               {

@@ -1,0 +1,22 @@
+---
+title: "List synced email"
+api: "GET https://revor.ai/api/v2/outreach/inbound-emails"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read synced incoming messages in items, newest first. Follow next_page. Use live mailbox search for unsynced mail.
+
+Required access `outreach.conversations:read` · [MCP · `revor_list_inbound_email`](/mcp/tools)
+
+<ParamField query="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="page" type="integer">
+  1–100000
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–100 (30)
+</ParamField>

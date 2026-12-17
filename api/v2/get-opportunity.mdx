@@ -1,0 +1,28 @@
+---
+title: "Get an opportunity"
+api: "GET https://revor.ai/api/v2/opportunities/{conversationId}"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use conversation_id from the list. Read item.summary, tags, score, analyzed_at, analysis_status and latest_reply_preview. Use messages_url with outreach.conversations:read for full messages. Missing or inaccessible conversations return 404.
+
+Required access `opportunities:read` · [MCP · `revor_get_opportunity`](/mcp/tools)
+
+<ParamField path="conversationId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="locale" type="string">
+  en / zh
+</ParamField>
+
+## Example request
+
+Set `CONVERSATION_ID` to the `conversation_id` from [List opportunities](/api/v2/list-opportunities).
+
+```bash
+curl "https://revor.ai/api/v2/opportunities/$CONVERSATION_ID?locale=en" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+To read the original messages, use [Read conversation messages](/api/v2/read-outreach-conversation).

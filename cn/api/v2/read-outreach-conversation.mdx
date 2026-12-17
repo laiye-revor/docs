@@ -1,0 +1,22 @@
+---
+title: "读取会话消息"
+api: "GET https://revor.ai/api/v2/outreach/conversations/{conversationId}/messages"
+authMethod: "bearer"
+playground: "simple"
+---
+
+按时间顺序读取 conversation 和 messages。将 next_after_seq_no 作为字符串原样传回。会话不可见时返回空会话和空消息列表。
+
+所需权限 `outreach.conversations:read` · [MCP · `revor_read_outreach_conversation`](/mcp/cn/tools)
+
+<ParamField path="conversationId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="after_seq_no" type="string">
+  next_after_seq_no (string)
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–100 (30)
+</ParamField>

@@ -23,6 +23,8 @@ keywords:
 
 `Idempotency-Key` 是可选的；需要安全重试时建议发送并复用同一个值。可以发送 `Prefer: wait=20`。如果任务在等待窗口内结束，接口直接返回 HTTP `200`；否则返回 HTTP `202`，调用方继续轮询 `/api/v2/jobs/{id}`。
 
+如需查询 1–10 个域名，请使用[批量联系人查询](/cn/api/v2/research-contacts-batch)。
+
 <Warning>
   必须使用已确认的企业官网域名，不要使用公司名称或 LinkedIn URL 替代 domain。
 </Warning>

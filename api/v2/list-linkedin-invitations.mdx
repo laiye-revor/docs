@@ -1,0 +1,26 @@
+---
+title: "List sent invitations"
+api: "POST https://revor.ai/api/v2/connect/linkedin/invitations/list"
+authMethod: "bearer"
+playground: "simple"
+---
+
+List invitations sent from the selected account.
+
+Required access `connect.social:read` · [MCP · `revor_list_linkedin_invitations`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

@@ -67,7 +67,11 @@ keywords:
     按职位查找关键联系人。
 
     - `positions` - 必填，1-24 个职位，每个不超过 60 字符
-    - `max_contacts_per_company` - 1-100，默认 50
+    - `max_contacts_per_company` - 1-100，默认 50，按合并去重后的总人数计算。
+    - `find_more_contacts` 同时查找没有邮箱的 LinkedIn 联系人，额外消耗搜索积分。
+    - `enrich_work_emails` 可独立开启工作邮箱补全。耗时会增加，系统分批预扣额外积分。联系人可能先于邮箱补全结果出现。
+
+    两个开关都是可选布尔值，默认 `false`，目前仅管理员可开启。其他账号将任一开关设为 `true` 会收到权限错误。
     - 结果列 key：`snovio_key_contacts`
   </Accordion>
 

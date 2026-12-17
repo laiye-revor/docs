@@ -1,6 +1,6 @@
 ---
 title: "开始使用"
-description: "Revor AI API v2 提供潜在客户发现、公开网页与联系人搜索、海关贸易数据、Connect 账号查询和单次外联。耗时操作采用异步任务，客户端提交后使用统一任务接口查询结果。"
+description: "使用 Revor API v2 构建潜客名单、调研联系人、管理智能体、发起触达，并查询客户会话和商机。"
 keywords: ["Revor AI", "API v2", "开始使用"]
 ---
 
@@ -13,6 +13,8 @@ curl "https://revor.ai/api/v2/credits" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
 ```
 
+调用[当前身份与权限](/cn/api/v2/whoami)可查看此密钥的有效权限。
+
 ## 选择能力
 
 | 我想完成什么 | 使用的能力 | 从这里开始 |
@@ -22,10 +24,14 @@ curl "https://revor.ai/api/v2/credits" \
 | 按企业官网域名寻找联系人 | 企业联系人搜索 | `POST /research/contacts` |
 | 按商品和国家发现进出口企业 | 海关贸易数据 | `POST /customs/companies/search` |
 | 查询已知企业的进出口、交易对手和趋势 | 海关贸易数据 | `POST /customs/company-candidates` |
-| 发送 Email、LinkedIn 消息或 WhatsApp 消息 | 单次外联 | 先调用 `GET /connect/accounts` |
+| 发送 Email、LinkedIn 消息或 WhatsApp 消息 | 单次触达 | 先调用 `GET /connect/accounts` |
 | 自动查找并点赞相关 LinkedIn 帖子 | LinkedIn 智能点赞 | `POST /outreach/linkedin/post-likes` |
 
 潜在客户发现能力在当前 API 路径和响应字段中使用 `websets` / `webset`。它表示一份持续生成并可分页读取的潜客名单，不要求调用方理解任何内部实现。
+
+## 商机与客户对话
+
+使用 `opportunities:read` 权限[查询商机列表](/cn/api/v2/list-opportunities)和[获取详情](/cn/api/v2/get-opportunity)。完整消息需另有 `outreach.conversations:read` 权限。
 
 ## Base URL
 
@@ -59,7 +65,7 @@ curl "https://revor.ai/api/v2/credits" \
 
 开放 API 与 MCP 共用账户级额度。多个 API Key 和两种调用协议不会分别获得一套额度。
 
-请求按普通读取、任务轮询、数据任务创建和外联操作分别限制。Credits、每分钟请求频率和活动任务并发是三套独立约束。各套餐额度、响应头、错误示例和客户端重试方式参见 [限流、并发与重试](/cn/api/v2/rate-limits)。
+请求按普通读取、任务轮询、数据任务创建和主动开发操作分别限制。Credits、每分钟请求频率和活动任务并发是三套独立约束。各套餐额度、响应头、错误示例和客户端重试方式参见 [限流、并发与重试](/cn/api/v2/rate-limits)。
 
 ## 通用返回结构
 
@@ -142,7 +148,7 @@ Job 表示某个异步操作是否执行完成；潜客名单状态表示目标�
 | 能力 | 方法与路径 | 说明 |
 | --- | --- | --- |
 | Connect | `GET /api/v2/connect/accounts` | 查询可用于触达的已连接账号。 |
-| Outreach | `POST /api/v2/outreach/dispatches` | 发送 Email、LinkedIn 或 WhatsApp 单次外联。 |
+| Outreach | `POST /api/v2/outreach/dispatches` | 通过 Email、LinkedIn 或 WhatsApp 发送一条消息。 |
 | Outreach | `POST /api/v2/outreach/linkedin/post-likes` | 自动查找并点赞目标用户的一条相关 LinkedIn 帖子。 |
 | 积分 | `GET /api/v2/credits` | 查询当前可用积分。 |
 | 潜在客户发现 | `GET /api/v2/prospect-lists` | 分页查询潜客名单。 |
@@ -153,7 +159,7 @@ Job 表示某个异步操作是否执行完成；潜客名单状态表示目标�
 | 潜在客户发现 | `GET /api/v2/prospect-lists/{id}/prospects/stream` | 实时订阅名单状态、策略和结果变化。 |
 | 潜在客户发现 | `POST /api/v2/prospect-lists/{id}/expand` | 在已有名单上继续挖掘。 |
 | 潜在客户发现 | `GET /api/v2/prospect-lists/{id}/expand/stream` | 订阅指定 Find More 任务。 |
-| 任务 | `GET /api/v2/jobs/{id}` | 查询外联、研究、海关或名单启动任务。 |
+| 任务 | `GET /api/v2/jobs/{id}` | 查询主动开发、研究、海关或名单启动任务。 |
 | 任务 | `POST /api/v2/jobs/{id}/cancel` | 取消尚未开始执行的任务。 |
 | 信息检索 | `POST /api/v2/research/public-web` | 搜索公开网页资料。 |
 | 搜索 | `POST /api/v2/search/companies` | 发现公司候选并返回结构化资料与来源，见 [搜索接口](/cn/api/v2/search)。 |
@@ -166,6 +172,57 @@ Job 表示某个异步操作是否执行完成；潜客名单状态表示目标�
 | 海关数据 | `POST /api/v2/customs/categories` | 查询主要商品类别。 |
 | 海关数据 | `POST /api/v2/customs/trends` | 查询贸易趋势。 |
 | 海关数据 | `POST /api/v2/customs/countries` | 查询贸易国家分布。 |
+| 导入 | `POST /api/v2/imports/{runId}/complete` | [确认文件上传并入队](/cn/api/v2/workflow-imports-complete) |
+| 导入 | `POST /api/v2/imports` | [创建导入任务](/cn/api/v2/workflow-imports-create) |
+| 导入 | `GET /api/v2/imports/{runId}` | [查询导入进度](/cn/api/v2/workflow-imports-get) |
+| 表格调研 | `GET /api/v2/websets/{websetId}/research/columns` | [获取已有调研列](/cn/api/v2/workflow-research-columns) |
+| 表格调研 | `GET /api/v2/websets/{websetId}/research/runs/{runId}` | [查询调研进度与结果](/cn/api/v2/workflow-research-get) |
+| 表格调研 | `POST /api/v2/websets/{websetId}/research/runs` | [启动智能调研](/cn/api/v2/workflow-research-start) |
+| 联系人 | `GET /api/v2/websets/{websetId}/items/{itemId}/contacts/{fieldKey}` | [读取联系人集合](/cn/api/v2/workflow-contacts-get) |
+| 联系人 | `PATCH /api/v2/websets/{websetId}/items/{itemId}/contacts/{fieldKey}` | [修改联系人集合](/cn/api/v2/workflow-contacts-update) |
+| 智能体 | `PUT /api/v2/agents/{agentId}/channel-bindings/{channel}` | [绑定渠道账号](/cn/api/v2/agents-bind-channel) |
+| 智能体 | `POST /api/v2/agents/from-website` | [从官网创建智能体](/cn/api/v2/agents-from-website) |
+| 智能体 | `GET /api/v2/agents/{agentId}` | [读取智能体详情](/cn/api/v2/agents-get) |
+| 智能体 | `GET /api/v2/agents` | [列出智能体](/cn/api/v2/agents-list) |
+| 智能体 | `POST /api/v2/agents/preview` | [预览智能体消息](/cn/api/v2/agents-preview) |
+| 智能体 | `POST /api/v2/agents/{agentId}/sequence/generate` | [生成多轮策略内容](/cn/api/v2/agents-sequence-generate) |
+| 智能体 | `GET /api/v2/agents/{agentId}/sequence` | [读取多轮触达配置](/cn/api/v2/agents-sequence-get) |
+| 智能体 | `POST /api/v2/agents/{agentId}/sequence/preview` | [预览多轮消息](/cn/api/v2/agents-sequence-preview) |
+| 智能体 | `PUT /api/v2/agents/{agentId}/sequence` | [保存多轮触达配置](/cn/api/v2/agents-sequence-update) |
+| 智能体 | `DELETE /api/v2/agents/{agentId}/channel-bindings/{channel}` | [解绑渠道账号](/cn/api/v2/agents-unbind-channel) |
+| 智能体 | `PATCH /api/v2/agents/{agentId}` | [更新智能体配置](/cn/api/v2/agents-update) |
+| 智能触达 | `GET /api/v2/websets/{websetId}/smart-outreach/drafts/{targetId}` | [读取待发送草稿](/cn/api/v2/workflow-outreach-draft-get) |
+| 智能触达 | `PATCH /api/v2/websets/{websetId}/smart-outreach/drafts/{targetId}` | [修改待发送草稿](/cn/api/v2/workflow-outreach-draft-update) |
+| 智能触达 | `GET /api/v2/websets/{websetId}/smart-outreach` | [读取触达配置与归属](/cn/api/v2/workflow-outreach-get) |
+| 智能触达 | `GET /api/v2/websets/{websetId}/smart-outreach/items/{itemId}` | [读取单行目标详情](/cn/api/v2/workflow-outreach-item) |
+| 智能触达 | `POST /api/v2/websets/{websetId}/smart-outreach/start` | [启动智能触达](/cn/api/v2/workflow-outreach-start) |
+| 智能触达 | `POST /api/v2/websets/{websetId}/smart-outreach/statuses` | [批量查询触达状态](/cn/api/v2/workflow-outreach-statuses) |
+| 智能触达 | `POST /api/v2/websets/{websetId}/smart-outreach/stop` | [停止智能触达](/cn/api/v2/workflow-outreach-stop) |
+| 身份与商机 | `GET /api/v2/whoami` | [当前身份与权限](/cn/api/v2/whoami) |
+| 身份与商机 | `GET /api/v2/opportunities` | [获取商机列表](/cn/api/v2/list-opportunities) |
+| 身份与商机 | `GET /api/v2/opportunities/{conversationId}` | [获取商机详情](/cn/api/v2/get-opportunity) |
+| 会话与重试 | `GET /api/v2/outreach/conversations` | [查询客户会话](/cn/api/v2/list-outreach-conversations) |
+| 会话与重试 | `GET /api/v2/outreach/conversations/{conversationId}/messages` | [读取会话消息](/cn/api/v2/read-outreach-conversation) |
+| 会话与重试 | `GET /api/v2/outreach/inbound-emails` | [查看已同步来信](/cn/api/v2/list-inbound-email) |
+| 会话与重试 | `POST /api/v2/websets/{websetId}/smart-outreach/retry/preview` | [预览失败触达重试](/cn/api/v2/preview-outreach-retry) |
+| 会话与重试 | `POST /api/v2/websets/{websetId}/smart-outreach/retry` | [重试失败触达](/cn/api/v2/retry-failed-outreach) |
+| 原生收件箱 | `POST /api/v2/connect/email/folders` | [列出实时邮箱文件夹](/cn/api/v2/list-email-folders) |
+| 原生收件箱 | `POST /api/v2/connect/email/search` | [搜索实时邮箱](/cn/api/v2/search-email) |
+| 原生收件箱 | `POST /api/v2/connect/email/read` | [读取实时邮件](/cn/api/v2/read-email) |
+| 原生收件箱 | `POST /api/v2/connect/chats/list` | [列出账号聊天](/cn/api/v2/list-account-chats) |
+| 原生收件箱 | `POST /api/v2/connect/chats/messages` | [读取账号聊天](/cn/api/v2/read-account-chat) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts/list` | [列出用户帖子](/cn/api/v2/list-linkedin-posts) |
+| 领英账号 | `POST /api/v2/connect/linkedin/connections/list` | [列出好友](/cn/api/v2/list-linkedin-connections) |
+| 领英账号 | `POST /api/v2/connect/linkedin/invitations/list` | [列出已发邀请](/cn/api/v2/list-linkedin-invitations) |
+| 领英账号 | `POST /api/v2/connect/linkedin/relationship` | [获取用户资料和关系](/cn/api/v2/get-linkedin-relationship) |
+| 领英账号 | `POST /api/v2/connect/linkedin/people/search` | [搜索领英用户](/cn/api/v2/search-linkedin-people) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts/search` | [搜索帖子](/cn/api/v2/search-linkedin-posts) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts/detail` | [获取帖子与互动](/cn/api/v2/get-linkedin-post) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts` | [发布帖子](/cn/api/v2/publish-linkedin-post) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts/reactions` | [回应指定帖子](/cn/api/v2/react-linkedin-post) |
+| 领英账号 | `POST /api/v2/connect/linkedin/posts/comments` | [评论帖子](/cn/api/v2/comment-linkedin-post) |
+| 领英账号 | `POST /api/v2/connect/linkedin/invitations` | [发送好友邀请](/cn/api/v2/invite-linkedin-connection) |
+| 批量调研 | `POST /api/v2/research/contacts/batch` | [批量按域名查找联系人](/cn/api/v2/research-contacts-batch) |
 
 ## 详细文档
 
@@ -179,7 +236,7 @@ Job 表示某个异步操作是否执行完成；潜客名单状态表示目标�
   <Card title="查询 Connect 账号" icon="key" href="/cn/api/v2/connect-accounts">
   </Card>
 
-  <Card title="发送单次外联" icon="send" href="/cn/api/v2/outreach-dispatches">
+  <Card title="发送单条消息" icon="send" href="/cn/api/v2/outreach-dispatches">
   </Card>
 
   <Card title="自动查找并点赞 LinkedIn 相关帖子" icon="thumbs-up" href="/cn/api/v2/linkedin-post-likes">
@@ -228,13 +285,13 @@ Job 表示某个异步操作是否执行完成；潜客名单状态表示目标�
 
 ## 推荐流程
 
-### 单次外联
+### 单次触达
 
 <Steps>
   <Step title="取得可发送账号">
     `GET /connect/accounts?can_send=true` 取得可发送账号的 `account_id`。
   </Step>
-  <Step title="发送外联">
+  <Step title="发送消息">
     调用 `POST /outreach/dispatches` 或 LinkedIn 点赞接口；需要安全重试时可发送 `Idempotency-Key`。
   </Step>
   <Step title="轮询任务">

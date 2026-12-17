@@ -30,7 +30,9 @@ Read the current [Items snapshot](/api/v2/websets-items) and retain the first pa
 
 `Idempotency-Key` is required. Reuse it when retrying the same operation after a network failure.
 
-<ParamField body="count" type="number" required>
+Expansion keeps the original source. Omit `source`. CES expansions start at 25 additional companies. Free accounts can add 25 or 100 per run.
+
+<ParamField body="count" type="integer" default="25">
   May be `25`, `100`, `500`, or `1000` and is limited by the current plan.
 </ParamField>
 

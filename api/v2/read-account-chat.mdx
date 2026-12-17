@@ -1,0 +1,30 @@
+---
+title: "Read account chat"
+api: "POST https://revor.ai/api/v2/connect/chats/messages"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read messages for a chat on the same account. History is limited to provider availability.
+
+Required access `connect.messages:read` · [MCP · `revor_read_account_chat`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="chat_id" type="string" required>
+  items[].id
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

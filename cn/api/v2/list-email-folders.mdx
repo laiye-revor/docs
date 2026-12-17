@@ -1,0 +1,16 @@
+---
+title: "列出实时邮箱文件夹"
+api: "POST https://revor.ai/api/v2/connect/email/folders"
+authMethod: "bearer"
+playground: "simple"
+---
+
+通过 IMAP 实时返回文件夹 items，选择 mailbox 搜索邮件。
+
+所需权限 `connect.messages:read` · [MCP · `revor_list_email_folders`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>

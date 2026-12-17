@@ -1,0 +1,52 @@
+---
+title: "搜索实时邮箱"
+api: "POST https://revor.ai/api/v2/connect/email/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+即使 items 为空也要检查 next_before_uid，配合 uidvalidity 翻页。邮箱标识变化时重新查询。结束日期当天不包含在内。
+
+所需权限 `connect.messages:read` · [MCP · `revor_search_email`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="mailbox" type="string" required>
+  INBOX
+</ParamField>
+
+<ParamField body="since" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField body="before" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField body="from" type="string">
+  1–320
+</ParamField>
+
+<ParamField body="subject" type="string">
+  1–300
+</ParamField>
+
+<ParamField body="unread" type="boolean">
+  按已读状态筛选。
+</ParamField>
+
+<ParamField body="before_uid" type="integer">
+  next_before_uid
+</ParamField>
+
+<ParamField body="uidvalidity" type="string">
+  IMAP UIDVALIDITY (string)
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>

@@ -1,0 +1,38 @@
+---
+title: "Search LinkedIn posts"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use post_id or share_url from a result to fetch the post.
+
+Required access `connect.social:read` · [MCP · `revor_search_linkedin_posts`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="keywords" type="string" required>
+  1–500
+</ParamField>
+
+<ParamField body="sort_by" type="string">
+  relevance / date
+</ParamField>
+
+<ParamField body="date_posted" type="string">
+  past_day / past_week / past_month
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–49 (10)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

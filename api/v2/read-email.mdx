@@ -1,0 +1,28 @@
+---
+title: "Read live email"
+api: "POST https://revor.ai/api/v2/connect/email/read"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use identifiers from search. Inspect item.headers, text, html, attachments and truncated. Reading leaves the read flag unchanged.
+
+Required access `connect.messages:read` · [MCP · `revor_read_email`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="mailbox" type="string" required>
+  INBOX
+</ParamField>
+
+<ParamField body="uidvalidity" type="string" required>
+  IMAP UIDVALIDITY (string)
+</ParamField>
+
+<ParamField body="uid" type="integer" required>
+  IMAP UID
+</ParamField>

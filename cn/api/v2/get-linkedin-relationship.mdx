@@ -1,0 +1,24 @@
+---
+title: "获取用户资料和关系"
+api: "POST https://revor.ai/api/v2/connect/linkedin/relationship"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用公开标识或服务商 ID，返回 item 和 section。
+
+所需权限 `connect.social:read` · [MCP · `revor_get_linkedin_relationship`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="section" type="string">
+  `*_preview` / about / experience / education
+</ParamField>

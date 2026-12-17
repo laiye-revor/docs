@@ -1,0 +1,34 @@
+---
+title: "List conversations"
+api: "GET https://revor.ai/api/v2/outreach/conversations"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Filter by prospect, agent or channel. Set pending_handoff to true for human review. Follow next_page and use items[].id for messages.
+
+Required access `outreach.conversations:read` · [MCP · `revor_list_outreach_conversations`](/mcp/tools)
+
+<ParamField query="item_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="agent_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="channel" type="string">
+  email / linkedin / whatsapp
+</ParamField>
+
+<ParamField query="pending_handoff" type="boolean">
+  Filter for human review.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  1–100000
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–100 (30)
+</ParamField>

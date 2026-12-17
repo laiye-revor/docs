@@ -25,6 +25,8 @@ Search for contacts associated with a verified official company domain.
 
 `Idempotency-Key` is optional; send and reuse it when safe retries are required. You may send `Prefer: wait=20`. If the job finishes during the wait window, the endpoint returns HTTP `200`; otherwise it returns HTTP `202`, and the caller continues polling `/api/v2/jobs/{id}`.
 
+For 1–10 domains, use [batch lookup](/api/v2/research-contacts-batch).
+
 <Warning>
   Use a verified official company domain. Do not substitute a company name or LinkedIn URL for the domain.
 </Warning>

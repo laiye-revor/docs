@@ -1,0 +1,30 @@
+---
+title: "List LinkedIn posts"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/list"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use a public identifier or provider ID. Pass post_id or share_url to the post detail endpoint.
+
+Required access `connect.social:read` · [MCP · `revor_list_linkedin_posts`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

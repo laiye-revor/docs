@@ -1,0 +1,41 @@
+---
+title: "批量按域名查找联系人"
+api: "POST https://revor.ai/api/v2/research/contacts/batch"
+authMethod: "bearer"
+playground: "simple"
+---
+
+轮询返回的任务，按标准化域名顺序读取 result.items。每项状态为 done、no_result 或 failed。重复域名只计费一次，limit 按每个域名计算。
+
+所需权限 `research.company_reports:write + research.company_reports:read` · [MCP · `revor_find_contacts`](/mcp/cn/tools)
+
+建议使用 `Idempotency-Key` 保证重试幂等。传入 1–10 个官网域名。
+
+使用 `item.id` [查询任务](/cn/api/v2/jobs)。
+
+<ParamField body="domains" type="string[]" required>
+  1–10
+</ParamField>
+
+<ParamField body="positions" type="string[]">
+  0–30 × 1–80
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="locale" type="string">
+  en / zh
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "domains": ["example.com", "example.org"],
+  "positions": ["Procurement"],
+  "limit": 10,
+  "locale": "zh"
+}
+```

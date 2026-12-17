@@ -1,0 +1,34 @@
+---
+title: "Search LinkedIn people"
+api: "POST https://revor.ai/api/v2/connect/linkedin/people/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read requested_limit and returned_count. Classic search can return a full page of ten people even for smaller limits.
+
+Required access `connect.social:read` · [MCP · `revor_search_linkedin_people`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="keywords" type="string" required>
+  1–500
+</ParamField>
+
+<ParamField body="network_distance" type="integer[]">
+  1 / 2 / 3
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–10 (10)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

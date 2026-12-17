@@ -58,6 +58,8 @@ curl --get \
 
 ## Response fields
 
+Use `account_id` for connected account operations. Check `provider`, `can_receive` and `reconnect_reason` alongside the connection state. `native_capabilities` reports `imap_read`, `chat_read`, `linkedin_social_read` and `linkedin_social_write`. These flags describe provider support. The connection must be active and authorized. `history_scope` is `mailbox_on_demand`, `provider_available` or `null`. See [MCP account tools](/mcp/tools).
+
 - `status`: indicates whether the current connection or credentials are healthy.
 - `lifecycle_status`: represents the account lifecycle in Revor.
 

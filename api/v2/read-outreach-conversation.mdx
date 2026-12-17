@@ -1,0 +1,22 @@
+---
+title: "Read conversation messages"
+api: "GET https://revor.ai/api/v2/outreach/conversations/{conversationId}/messages"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read conversation and messages in chronological order. Pass next_after_seq_no unchanged as a string. An inaccessible conversation returns null and an empty message list.
+
+Required access `outreach.conversations:read` · [MCP · `revor_read_outreach_conversation`](/mcp/tools)
+
+<ParamField path="conversationId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="after_seq_no" type="string">
+  next_after_seq_no (string)
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–100 (30)
+</ParamField>

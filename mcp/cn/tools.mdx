@@ -1,6 +1,6 @@
 ---
 title: "REVOR AI MCP 工具说明"
-description: "查看用于账户检查、潜客发现、公开信息研究、联系人搜索、海关贸易、异步任务和授权触达的 REVOR AI MCP 工具。"
+description: "查找商机、客户会话、收件箱、LinkedIn、潜客名单、调研、智能体、触达和任务相关的 MCP 工具。"
 sidebarTitle: "工具说明"
 keywords:
   - "REVOR AI"
@@ -9,6 +9,76 @@ keywords:
 ---
 
 REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于连接时授予的权限。
+
+## 商机列表与详情
+
+通过[已授权的 MCP 连接](/mcp/cn/connect)使用 `opportunities:read` 权限。商机范围限于 Revor 参与且客户已回复的会话。查询只读取已保存的分析，不会重新分析或发送跟进消息。另见 [REST 商机查询](/cn/api/v2/list-opportunities)。
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_opportunities` | 筛选会话，获取分页前的分类统计。 |
+| `revor_get_opportunity` | 获取单条商机的客户信息、分析结果和最近回复预览。 |
+
+调用 `revor_list_opportunities` 时可传入以下参数。所有筛选条件均可省略，不传日期时查询全部历史。
+
+```json
+{"disposition": "follow_up", "page": 1, "limit": 20, "locale": "zh"}
+```
+
+| 参数 | 取值 |
+| --- | --- |
+| `channel` | `email`、`linkedin`、`whatsapp` |
+| `agent_id`、`account_id` | 智能体 UUID、本地 Connect 账号 UUID。账号筛选包含重连记录。 |
+| `date_from`、`date_to` | 按客户最后来信时间筛选，使用上海时区，格式 `YYYY-MM-DD`，包含起止两天。 |
+| `disposition` | `follow_up` 值得跟进、`initial_signal` 初步信号、`no_signal` 暂无信号 |
+| `analysis_status` | `pending` 待分析、`stale` 分析已过期、`completed` 已完成 |
+| `page`、`limit` | 页码默认 1，最大 100000。每页 1–50 条，默认 20 条。 |
+| `locale` | 摘要和标签语言，`en`（默认）或 `zh`。 |
+
+返回值包含 `items`、`total`、`counts` 和 `scope`。保持筛选条件不变，将 `next_page` 作为下一次的 `page`，直到返回 `null`。统计按筛选后的全部会话计算，同一客户可能有多条会话。`counts.pending` 包含已过期的分析。请结合 `analysis_status` 和 `analyzed_at` 判断结论是否有效，只有 `no_signal` 表示已分析且暂无信号。
+
+调用 `revor_get_opportunity` 时，将示例 UUID 替换为列表返回的 `items[].conversation_id`。
+
+```json
+{"conversation_id": "60d5abe3-b64a-4f82-8e74-5cb9aaf2db62", "locale": "zh"}
+```
+
+查看 `item.summary`、`item.tags`、`item.score` 和 `item.latest_reply_preview`。如需完整会话，将 `conversation_tool.arguments` 传给 `revor_read_outreach_conversation`，需另有 `outreach.conversations:read` 权限。
+
+## 客户会话与失败重试
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_outreach_conversations` | 按潜客、智能体或渠道筛选。用 `pending_handoff=true` 查找待人工接手的会话。 |
+| `revor_read_outreach_conversation` | 按顺序读取消息，使用 `next_after_seq_no` 继续翻页。 |
+| `revor_list_inbound_email` | 按 `account_id` 查看已同步的来信，用 `next_page` 翻页。 |
+| `revor_preview_outreach_retry` | 检查指定行和渠道的失败原因、重试资格和 `run_target_id`。 |
+| `revor_retry_failed_outreach` | 经确认后将可重试的 `run_target_ids` 重新入队，随后单独核对发送状态。 |
+
+## 原生收件箱与 LinkedIn
+
+通过 `revor_list_connect_accounts` 选择 `account_id`，检查 `lifecycle_status` 和 `native_capabilities`。收件箱读取需要 `connect.messages:read`，不会将消息标记为已读。LinkedIn 查询需要 `connect.social:read`，发布、回应、评论和邀请需要 `connect.social:write`。操作前确认账号、目标与内容。结果为 `pending_confirmation` 或 `outcome_unknown` 时请勿重复提交。
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_email_folders` | 列出 IMAP 邮箱文件夹。 |
+| `revor_search_email` | 直接搜索已连接邮箱的邮件摘要。 |
+| `revor_read_email` | 使用搜索结果的 `mailbox`、`uid` 和 `uidvalidity` 读取邮件。 |
+| `revor_list_account_chats` | 列出 LinkedIn 或 WhatsApp 会话，用 `next_cursor` 翻页。 |
+| `revor_read_account_chat` | 用同一 `account_id` 和选定的 `chat_id` 读取服务商可提供的历史消息。 |
+| `revor_search_linkedin_people` | 按关键词搜索 LinkedIn 用户。 |
+| `revor_get_linkedin_relationship` | 按公开标识或服务商 ID 获取个人资料与关系。 |
+| `revor_list_linkedin_connections` | 分页查看好友。 |
+| `revor_list_linkedin_invitations` | 查询已发出的邀请。 |
+| `revor_list_linkedin_posts` | 列出指定用户的帖子。 |
+| `revor_search_linkedin_posts` | 按关键词、日期和排序方式检索帖子。 |
+| `revor_get_linkedin_post` | 将搜索结果的 `post_id` 或 `share_url` 作为帖子标识，查看正文和互动。 |
+| `revor_publish_linkedin_post` | 通过已连接账号发布帖子。 |
+| `revor_react_linkedin_post` | 对指定帖子作出回应。 |
+| `revor_comment_linkedin_post` | 发表评论或回复评论。 |
+| `revor_invite_linkedin_connection` | 发出好友邀请，可附言。 |
+
+## 基础工具
 
 | 工具 | 用途 |
 | --- | --- |
@@ -35,8 +105,55 @@ REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于�
 | `revor_send_outreach` | 通过已授权账号发送 Email、LinkedIn 或 WhatsApp 消息。 |
 | `revor_like_linkedin_post` | 查找并点赞相关 LinkedIn 帖子。 |
 
+## 搜索、导入与调研
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_quick_search_companies` | 快速查询候选企业及来源。 |
+| `revor_quick_search_people` | 快速查询候选人物及来源。 |
+| `revor_import_prospects` | 用 `input_mode=records` 直接导入结构化数据。 |
+| `revor_initialize_prospect_import` | 申请 CSV 或 XLSX 上传地址。 |
+| `revor_complete_prospect_import` | 上传文件后提交导入任务。 |
+| `revor_get_prospect_import` | 查看进度并获取生成的名单 ID。 |
+| `revor_list_table_research_columns` | 列出已有调研列和字段键。 |
+| `revor_research_key_contacts` | 按职位查找所选企业的关键联系人。 |
+| `revor_research_website_contacts` | 从企业官网查找邮箱、WhatsApp 或电话。 |
+| `revor_research_custom_column` | 将自定义问题的调研结果写入独立列。 |
+| `revor_get_table_research` | 轮询调研进度，用 `query.view=results` 查看当前结果。 |
+| `revor_get_prospect_contacts` | 读取指定行和字段的完整联系人集合。 |
+| `revor_update_prospect_contacts` | 整体替换联系人集合，需提交所有想要保留的联系人。 |
+
+搜索 CES 2027 参展商时，调用 `revor_create_prospect_list`，传入 `source` 为 `ces2027`、`target_kind` 为 `company`。按套餐可选 50（默认）、100、500 或 1000 条。免费账户可选 50 或 100 条。每个完全匹配或部分匹配的结果消耗 1 积分。常规搜索省略 `source`。`revor_expand_prospect_list` 沿用原来源，默认新增 25 条。
+
+调用 `revor_find_contacts` 时，`domain` 与 `domains`（1–10 个）二选一。仅在原样重试时复用 `idempotency_key`。批量查询共用 `positions` 和 `locale`，`limit` 按域名计算，标准化后重复的域名只计费一次。用 `revor_get_job` 轮询并逐个检查 `done`、`no_result` 或 `failed`。
+
+表格调研传入 `webset_id` 和 `research`。`research.scope.mode` 可设为 `all`，或设为 `selected` 并提供 `item_ids`。`key_contacts` 需要 `positions`，可选 `max_contacts_per_company`（1–100，默认 50）。管理员可分别开启 `find_more_contacts` 和 `enrich_work_emails`，会额外消耗积分。详见[调研参数](/cn/api/v2/workflow-research-start)。
+
+## 智能体与智能触达
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_agents` | 筛选并分页查看智能体。 |
+| `revor_get_agent` | 读取配置、渠道绑定和 `updated_at`。 |
+| `revor_create_agent_from_website` | 从发件方官网创建草稿，选择 `icebreaker` 或 `autoreply`。 |
+| `revor_update_agent` | 用最新的 `expected_updated_at` 编辑或发布智能体。 |
+| `revor_bind_agent_channel` | 绑定或更换渠道账号。 |
+| `revor_unbind_agent_channel` | 解除渠道绑定。 |
+| `revor_preview_agent_message` | 付费预览单个渠道的消息。 |
+| `revor_get_agent_sequence` | 读取多轮跟进配置及版本。 |
+| `revor_update_agent_sequence` | 使用 `expected_version` 替换多轮配置，变更会影响运行中的计划。 |
+| `revor_generate_agent_sequence_content` | 生成跟进内容，不保存也不发送。 |
+| `revor_preview_agent_sequence` | 付费预览已启用的跟进轮次。 |
+| `revor_get_smart_outreach` | 查询计划归属、版本和排期。 |
+| `revor_start_smart_outreach` | 经授权后向指定 `item_ids` 和渠道启动真实触达。原样重试时复用 `start_request_id`。 |
+| `revor_stop_smart_outreach` | 停止待执行的触达和跟进，已发送的消息无法撤回。 |
+| `revor_get_smart_outreach_statuses` | 批量查询所选行的进度。 |
+| `revor_get_smart_outreach_item` | 查询指定行和渠道的收件人与目标 ID。 |
+| `revor_get_smart_outreach_draft` | 读取待发送草稿、排期与可编辑状态。 |
+| `revor_update_smart_outreach_draft` | 编辑仍可修改的待发送消息。 |
+
 ## 异步结果与费用
 
-部分操作会先返回任务或资源 ID。任务为 `queued` 或 `running` 时，使用 `revor_get_job` 持续查询，直到状态变为 `succeeded` 或 `failed`。读取已有任务不会重复收取原操作费用。
+部分操作会先返回任务或资源 ID。任务为 `queued` 或 `running` 时，使用 `revor_get_job` 持续查询，直到状态变为 `succeeded`、`failed` 或 `cancelled`。读取已有任务不会重复收取原操作费用。
 
 触达前应先用 `revor_list_connect_accounts` 确认可发送账号，并向用户确认收件人、渠道和内容。计费工具受 REVOR AI 的套餐、余额和使用限制约束；`revor_whoami` 与 `revor_get_credits` 免费。

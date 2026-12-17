@@ -1,0 +1,30 @@
+---
+title: "列出用户帖子"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/list"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用公开标识或服务商 ID。将 post_id 或 share_url 用于查询帖子详情。
+
+所需权限 `connect.social:read` · [MCP · `revor_list_linkedin_posts`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="identifier" type="string" required>
+  public_identifier / provider_id
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

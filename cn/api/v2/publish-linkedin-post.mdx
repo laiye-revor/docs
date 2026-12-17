@@ -1,0 +1,36 @@
+---
+title: "发布帖子"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts"
+authMethod: "bearer"
+playground: "simple"
+---
+
+以已连接的个人账号发布。可选外链或最多四张 PNG、JPEG 图片，每张包含 filename、contentType 和 contentBase64。解码后合计最多 4 MiB，每张最大 6012 × 6012 像素。
+
+所需权限 `connect.social:write + outreach.jobs:read` · [MCP · `revor_publish_linkedin_post`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  仅在原样重试时复用，最长 200 个字符。
+</ParamField>
+
+使用 `item.id` [查询任务](/cn/api/v2/jobs)。检查 `result.status`，状态为 `pending_confirmation` 或 `outcome_unknown` 时禁止自动重发。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="text" type="string" required>
+  1–3000
+</ParamField>
+
+<ParamField body="external_link" type="string">
+  HTTP / HTTPS
+</ParamField>
+
+<ParamField body="images" type="object[]">
+  PNG / JPEG
+</ParamField>

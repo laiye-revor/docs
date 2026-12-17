@@ -1,0 +1,28 @@
+---
+title: "读取实时邮件"
+api: "POST https://revor.ai/api/v2/connect/email/read"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用搜索返回的标识。查看 item 中的 headers、text、html、attachments 和 truncated。读取不会改变已读标记。
+
+所需权限 `connect.messages:read` · [MCP · `revor_read_email`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="mailbox" type="string" required>
+  INBOX
+</ParamField>
+
+<ParamField body="uidvalidity" type="string" required>
+  IMAP UIDVALIDITY (string)
+</ParamField>
+
+<ParamField body="uid" type="integer" required>
+  IMAP UID
+</ParamField>

@@ -1,0 +1,28 @@
+---
+title: "获取商机详情"
+api: "GET https://revor.ai/api/v2/opportunities/{conversationId}"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用列表中的 conversation_id。查看 item 内的 summary、tags、score、analyzed_at、analysis_status 和 latest_reply_preview。使用 messages_url 读取完整消息需另有 outreach.conversations:read 权限。商机不存在或不可访问时返回 404。
+
+所需权限 `opportunities:read` · [MCP · `revor_get_opportunity`](/mcp/cn/tools)
+
+<ParamField path="conversationId" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField query="locale" type="string">
+  en / zh
+</ParamField>
+
+## 请求示例
+
+将 `CONVERSATION_ID` 设为[商机列表](/cn/api/v2/list-opportunities)返回的 `conversation_id`。
+
+```bash
+curl "https://revor.ai/api/v2/opportunities/$CONVERSATION_ID?locale=zh" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+如需查看原始消息，请调用[读取会话消息](/cn/api/v2/read-outreach-conversation)。

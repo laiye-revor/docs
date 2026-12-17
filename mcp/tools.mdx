@@ -1,6 +1,6 @@
 ---
 title: "REVOR AI MCP tool reference"
-description: "Find REVOR AI MCP tools for account checks, prospect discovery, public research, contacts, customs trade data, jobs, and authorized outreach."
+description: "Look up MCP tools for opportunity insights, inboxes, LinkedIn, prospect lists, research, agents, outreach and jobs."
 sidebarTitle: "Tool reference"
 keywords:
   - "REVOR AI"
@@ -9,6 +9,76 @@ keywords:
 ---
 
 REVOR AI MCP publishes tools by business capability. The tools visible in your client depend on the permissions granted to its connection.
+
+## Opportunity insights
+
+Use [an authorized MCP connection](/mcp/connect) with `opportunities:read`. These tools read saved assessments for conversations where Revor participated and the customer replied. Reading leaves the analysis unchanged and sends no messages. See [REST opportunity queries](/api/v2/list-opportunities).
+
+| Tool | Purpose |
+| --- | --- |
+| `revor_list_opportunities` | Filter conversations and retrieve counts before pagination. |
+| `revor_get_opportunity` | Read one saved assessment, customer profile and latest reply preview. |
+
+Call `revor_list_opportunities` with these example arguments. All filters are optional. Omit dates to include all history.
+
+```json
+{"disposition": "follow_up", "page": 1, "limit": 20, "locale": "en"}
+```
+
+| Argument | Accepted values |
+| --- | --- |
+| `channel` | `email`, `linkedin`, `whatsapp` |
+| `agent_id`, `account_id` | Agent UUID or local Connect account UUID. The account filter includes reconnections. |
+| `date_from`, `date_to` | Inclusive `YYYY-MM-DD` dates of the last customer message in `Asia/Shanghai`. |
+| `disposition` | `follow_up`, `initial_signal`, `no_signal` |
+| `analysis_status` | `pending`, `stale`, `completed` |
+| `page`, `limit` | Pages start at 1 (maximum 100000). Return 1–50 conversations per page, default 20. |
+| `locale` | `en` (default) or `zh` for summaries and tags. |
+
+Read `items`, `total`, `counts` and `scope`. Pass `next_page` as `page` with the same filters until it is `null`. Counts reflect conversations across all matching pages. One customer may have several conversations. `counts.pending` includes stale assessments. Check `analysis_status` and `analyzed_at` before interpreting a missing conclusion. Only `no_signal` indicates a completed assessment without a signal.
+
+For `revor_get_opportunity`, replace the example UUID with `items[].conversation_id`.
+
+```json
+{"conversation_id": "60d5abe3-b64a-4f82-8e74-5cb9aaf2db62", "locale": "en"}
+```
+
+Inspect `item.summary`, `item.tags`, `item.score` and `item.latest_reply_preview`. For the full thread, use `conversation_tool.arguments` with `revor_read_outreach_conversation`. This requires `outreach.conversations:read`.
+
+## Conversations and retries
+
+| Tool | Purpose |
+| --- | --- |
+| `revor_list_outreach_conversations` | Filter by prospect, agent or channel. Use `pending_handoff=true` for human review. |
+| `revor_read_outreach_conversation` | Read messages in order. Continue with `next_after_seq_no`. |
+| `revor_list_inbound_email` | List synced incoming email by `account_id`. Follow `next_page`. |
+| `revor_preview_outreach_retry` | Check one row and channel for eligible failed attempts and their `run_target_id`. |
+| `revor_retry_failed_outreach` | With approval, requeue eligible `run_target_ids`. Check delivery separately. |
+
+## Connected inboxes and LinkedIn
+
+Choose `account_id` with `revor_list_connect_accounts`. Check `lifecycle_status` and `native_capabilities`. Inbox reads require `connect.messages:read` and leave messages unread if they were unread. LinkedIn queries require `connect.social:read`. Publishing, reacting, commenting and inviting require `connect.social:write`. Confirm the account, target and content before acting. Avoid repeating actions marked `pending_confirmation` or `outcome_unknown`.
+
+| Tool | Purpose |
+| --- | --- |
+| `revor_list_email_folders` | List live IMAP folders. |
+| `revor_search_email` | Search the connected mailbox for message summaries. |
+| `revor_read_email` | Pass `mailbox`, `uid` and `uidvalidity` from search to read a message. |
+| `revor_list_account_chats` | List LinkedIn or WhatsApp chats. Follow `next_cursor`. |
+| `revor_read_account_chat` | Read provider history with the same `account_id` and the selected `chat_id`. |
+| `revor_search_linkedin_people` | Search for people by keyword. |
+| `revor_get_linkedin_relationship` | Read profile and relationship data by public identifier or provider ID. |
+| `revor_list_linkedin_connections` | Page through connections. |
+| `revor_list_linkedin_invitations` | List sent invitations. |
+| `revor_list_linkedin_posts` | List posts by a specific user. |
+| `revor_search_linkedin_posts` | Search posts by keyword, date and sort order. |
+| `revor_get_linkedin_post` | Use `post_id` or `share_url` from search to read a post and interactions. |
+| `revor_publish_linkedin_post` | Publish a post on the connected account. |
+| `revor_react_linkedin_post` | React to a specific post. |
+| `revor_comment_linkedin_post` | Comment on a post or reply to a comment. |
+| `revor_invite_linkedin_connection` | Send an invitation with an optional note. |
+
+## Core tools
 
 | Tool | Purpose |
 | --- | --- |
@@ -35,8 +105,55 @@ REVOR AI MCP publishes tools by business capability. The tools visible in your c
 | `revor_send_outreach` | Send authorized Email, LinkedIn, or WhatsApp outreach. |
 | `revor_like_linkedin_post` | Find and like a relevant LinkedIn post. |
 
+## Search, imports and research
+
+| Tool | Purpose |
+| --- | --- |
+| `revor_quick_search_companies` | Explore company candidates and sources. |
+| `revor_quick_search_people` | Explore people and sources. |
+| `revor_import_prospects` | Import structured data with `input_mode=records`. |
+| `revor_initialize_prospect_import` | Request a CSV or XLSX upload URL. |
+| `revor_complete_prospect_import` | Submit the import after uploading the file. |
+| `revor_get_prospect_import` | Check progress and retrieve the resulting list IDs. |
+| `revor_list_table_research_columns` | List configured columns and field keys. |
+| `revor_research_key_contacts` | Find contacts by role across selected companies. |
+| `revor_research_website_contacts` | Find email, WhatsApp or phone contacts on company sites. |
+| `revor_research_custom_column` | Research a custom question into a separate column. |
+| `revor_get_table_research` | Poll a run. Use `query.view=results` for current values. |
+| `revor_get_prospect_contacts` | Read the full contact collection for a row and field. |
+| `revor_update_prospect_contacts` | Replace the collection. Include every contact you want to keep. |
+
+For CES 2027, call `revor_create_prospect_list` with `source` set to `ces2027` and `target_kind` set to `company`. Choose 50 (default), 100, 500 or 1000 results within your plan. Free accounts can request 50 or 100. Each full or partial match costs 1 credit. Omit `source` for regular search. `revor_expand_prospect_list` inherits the source and defaults to 25 additional results.
+
+For `revor_find_contacts`, supply either `domain` or `domains` (1–10). Reuse `idempotency_key` only for an exact retry. Batch requests share `positions` and `locale`. The `limit` applies per domain. Normalized duplicates are billed once. Poll `revor_get_job` and check each domain for `done`, `no_result` or `failed`.
+
+For table research, pass `webset_id` and `research`. Set `research.scope.mode` to `all` or `selected` with `item_ids`. For `key_contacts`, set `positions` and optionally `max_contacts_per_company` (1–100, default 50). Admins can enable `find_more_contacts` and `enrich_work_emails` independently for additional credits. See [research parameters](/api/v2/workflow-research-start).
+
+## Agents and smart outreach
+
+| Tool | Purpose |
+| --- | --- |
+| `revor_list_agents` | Filter and page through agents. |
+| `revor_get_agent` | Read configuration, bindings and `updated_at`. |
+| `revor_create_agent_from_website` | Create a draft from the sender’s website. Choose `icebreaker` or `autoreply`. |
+| `revor_update_agent` | Edit or publish with the latest `expected_updated_at`. |
+| `revor_bind_agent_channel` | Bind or replace a channel account. |
+| `revor_unbind_agent_channel` | Remove a channel binding. |
+| `revor_preview_agent_message` | Generate a paid preview for one channel. |
+| `revor_get_agent_sequence` | Read the current follow-up rounds and version. |
+| `revor_update_agent_sequence` | Replace the sequence with `expected_version`. Changes affect active plans. |
+| `revor_generate_agent_sequence_content` | Generate content for a follow-up round without saving or sending. |
+| `revor_preview_agent_sequence` | Generate a paid preview of an enabled round. |
+| `revor_get_smart_outreach` | Check plan ownership, version and schedules. |
+| `revor_start_smart_outreach` | After approval, start real outreach for selected `item_ids` and channels. Reuse `start_request_id` for exact retries. |
+| `revor_stop_smart_outreach` | Stop pending outreach and follow-ups. Sent messages remain delivered. |
+| `revor_get_smart_outreach_statuses` | Check progress for selected rows. |
+| `revor_get_smart_outreach_item` | Get recipients and target IDs for one row and channel. |
+| `revor_get_smart_outreach_draft` | Check the pending draft, schedule and editability. |
+| `revor_update_smart_outreach_draft` | Edit an eligible pending message. |
+
 ## How work completes
 
-Some actions return a job or resource ID before results are ready. For a job marked `queued` or `running`, call `revor_get_job` with its ID until it reaches `succeeded` or `failed`. Reading an existing job does not repeat the original charge.
+Some actions return a job or resource ID before results are ready. For a job marked `queued` or `running`, call `revor_get_job` with its ID until it reaches `succeeded`, `failed` or `cancelled`. Reading an existing job does not repeat the original charge.
 
 Before outreach, use `revor_list_connect_accounts` to select a send-capable account and confirm the recipient, channel, and content with the user. Billable tools follow REVOR AI API pricing and account limits; `revor_whoami` and `revor_get_credits` are free.

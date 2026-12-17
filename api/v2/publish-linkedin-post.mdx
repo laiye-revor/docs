@@ -1,0 +1,36 @@
+---
+title: "Publish a LinkedIn post"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Publish as the connected person. Add a link or up to four PNG or JPEG images with filename, contentType and contentBase64. Maximum decoded total 4 MiB, each up to 6012 × 6012 pixels.
+
+Required access `connect.social:write + outreach.jobs:read` · [MCP · `revor_publish_linkedin_post`](/mcp/tools)
+
+Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+
+<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  Reuse only for an identical retry. Maximum 200 characters.
+</ParamField>
+
+Poll [jobs](/api/v2/jobs) with `item.id`. Check `result.status` before taking further action. Never resubmit automatically after `pending_confirmation` or `outcome_unknown`.
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="text" type="string" required>
+  1–3000
+</ParamField>
+
+<ParamField body="external_link" type="string">
+  HTTP / HTTPS
+</ParamField>
+
+<ParamField body="images" type="object[]">
+  PNG / JPEG
+</ParamField>

@@ -1,0 +1,58 @@
+---
+title: "List opportunities"
+api: "GET https://revor.ai/api/v2/opportunities"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read items, total, counts and scope. Pass next_page as page until null. Counts use all matching conversations before pagination. Pending counts include stale assessments. Only conversations with Revor participation and a customer reply qualify.
+
+Required access `opportunities:read` · [MCP · `revor_list_opportunities`](/mcp/tools)
+
+Dates include both endpoints in Asia/Shanghai and refer to the latest customer message. Omit dates for all history. A pending or stale assessment has no current conclusion.
+
+```bash
+curl "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=en" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+Use `items[].conversation_id` to [read the saved assessment](/api/v2/get-opportunity). Keep your filters unchanged when passing `next_page` as `page`. Stop when `next_page` is `null`.
+
+<ParamField query="channel" type="string">
+  email / linkedin / whatsapp
+</ParamField>
+
+<ParamField query="agent_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="account_id" type="string">
+  UUID
+</ParamField>
+
+<ParamField query="date_from" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField query="date_to" type="string">
+  YYYY-MM-DD
+</ParamField>
+
+<ParamField query="disposition" type="string">
+  `follow_up` for conversations worth following up, `initial_signal` for early interest, or `no_signal` for no current signal.
+</ParamField>
+
+<ParamField query="analysis_status" type="string">
+  `pending` awaits analysis, `stale` has a newer reply, and `completed` has a current assessment.
+</ParamField>
+
+<ParamField query="page" type="integer">
+  1–100000
+</ParamField>
+
+<ParamField query="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField query="locale" type="string">
+  en / zh
+</ParamField>

@@ -1,0 +1,41 @@
+---
+title: "Find contacts by domain in bulk"
+api: "POST https://revor.ai/api/v2/research/contacts/batch"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Poll the returned job. Read result.items in normalized domain order. Each item has status done, no_result or failed. Duplicate domains are billed once, with limit applied per domain.
+
+Required access `research.company_reports:write + research.company_reports:read` · [MCP · `revor_find_contacts`](/mcp/tools)
+
+Use `Idempotency-Key` for safe retries. Submit 1–10 official domains.
+
+Poll [jobs](/api/v2/jobs) with `item.id`.
+
+<ParamField body="domains" type="string[]" required>
+  1–10
+</ParamField>
+
+<ParamField body="positions" type="string[]">
+  0–30 × 1–80
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="locale" type="string">
+  en / zh
+</ParamField>
+
+## Example request body
+
+```json
+{
+  "domains": ["example.com", "example.org"],
+  "positions": ["Procurement"],
+  "limit": 10,
+  "locale": "en"
+}
+```

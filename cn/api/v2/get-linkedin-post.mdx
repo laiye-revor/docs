@@ -1,0 +1,34 @@
+---
+title: "获取帖子与互动"
+api: "POST https://revor.ai/api/v2/connect/linkedin/posts/detail"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用帖子社交 ID 或分享链接。正文视图返回 item，评论和回应返回分页 items。
+
+所需权限 `connect.social:read` · [MCP · `revor_get_linkedin_post`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="post_id" type="string" required>
+  social_id / share_url
+</ParamField>
+
+<ParamField body="view" type="string">
+  post / comments / reactions
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–50 (20)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>

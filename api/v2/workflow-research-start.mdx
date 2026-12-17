@@ -56,7 +56,11 @@ Start a research run on an existing table. Choose scope and research kind to dis
     Discover key contacts by job title.
 
     - `positions` - array of 1-24 strings, maximum 60 characters each
-    - `max_contacts_per_company` - 1-100, default 50
+    - `max_contacts_per_company` - 1-100, default 50 after merging and deduplication.
+    - `find_more_contacts` includes LinkedIn contacts without email addresses and uses additional search credits.
+    - `enrich_work_emails` separately looks up missing work emails. This takes longer and reserves additional credits in batches. Contacts can appear before enrichment finishes.
+
+    Both switches are optional booleans that default to `false`. Only admins can enable them. Other accounts receive a permission error if either is `true`.
     - Result column key: `snovio_key_contacts`
   </Accordion>
 

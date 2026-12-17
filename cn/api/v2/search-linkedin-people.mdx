@@ -1,0 +1,34 @@
+---
+title: "搜索领英用户"
+api: "POST https://revor.ai/api/v2/connect/linkedin/people/search"
+authMethod: "bearer"
+playground: "simple"
+---
+
+查看 requested_limit 和 returned_count。即使请求数量较小，经典搜索仍可能返回整页 10 人。
+
+所需权限 `connect.social:read` · [MCP · `revor_search_linkedin_people`](/mcp/cn/tools)
+
+选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+
+翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+
+<ParamField body="account_id" type="string" required>
+  UUID
+</ParamField>
+
+<ParamField body="keywords" type="string" required>
+  1–500
+</ParamField>
+
+<ParamField body="network_distance" type="integer[]">
+  1 / 2 / 3
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–10 (10)
+</ParamField>
+
+<ParamField body="cursor" type="string">
+  next_cursor
+</ParamField>
