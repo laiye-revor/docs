@@ -24,11 +24,11 @@ Get the progress and results of an active or completed research run. Poll with `
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 <ParamField path="runId" type="string" required>
-  Research run UUID.
+  Use `run.id` from [Start research](/api/v2/workflow-research-start).
 </ParamField>
 
 ## Query parameters

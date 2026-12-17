@@ -1,16 +1,52 @@
 ---
 title: "List email folders"
+description: "Find the exact folder name to use when searching a connected IMAP mailbox."
 api: "POST https://revor.ai/api/v2/connect/email/folders"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Read live IMAP folders in items. Select a mailbox for search.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.imap_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.messages:read` · [MCP · `revor_list_email_folders`](/mcp/tools)
+Choose a folder with `selectable=true`. Pass its `path` unchanged as `mailbox` to [Search live email](/api/v2/search-email). Folder names can differ across providers and languages.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.messages:read`
+
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "path": "INBOX",
+      "selectable": true
+    }
+  ],
+  "source": "imap_live"
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
+
+[MCP · `revor_list_email_folders`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/email/folders" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381"
+}'
+```
+
+</RequestExample>

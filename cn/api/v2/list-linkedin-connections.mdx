@@ -1,26 +1,61 @@
 ---
 title: "列出好友"
+description: "查看当前账号已有的 LinkedIn 好友，确认目标客户是否已经在其中。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/connections/list"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-列出所选 LinkedIn 账号的好友。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.social:read` · [MCP · `revor_list_linkedin_connections`](/mcp/cn/tools)
+逐页查找目标人物。用 `public_identifier` 或 `provider_id` [核对资料](/cn/api/v2/get-linkedin-relationship)。如果只知道姓名或公司，可以直接[搜索人物](/cn/api/v2/search-linkedin-people)。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.social:read`
 
-翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "public_identifier": "alex-example",
+      "first_name": "Alex"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  每页请求的结果数，可填 1 到 50。
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  首次查询省略。翻页时保持账号和筛选条件不变，原样传入 `next_cursor`。没有游标时结束。
 </ParamField>
+
+[MCP · `revor_list_linkedin_connections`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/connections/list" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "limit": 20
+}'
+```
+
+</RequestExample>

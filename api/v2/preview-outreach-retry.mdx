@@ -1,22 +1,60 @@
 ---
 title: "Preview failed outreach retries"
+description: "Check which failed attempts can be retried without sending another message yet."
 api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry/preview"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Check items[].outcome, reason, next_action and run_target_id. Only eligible attempts can be retried. Verify delivery first for unknown outcomes. This preview never sends.
+Choose a [list](/api/v2/websets-list) and a [row](/api/v2/websets-items). If `outcome` is `eligible`, save its `run_target_id` for [Retry failed outreach](/api/v2/retry-failed-outreach). If `reason` is `verify_delivery_first`, check the original delivery before doing anything else. A timeout alone cannot tell you whether the customer received the message.
 
-Required access `outreach.plans:read` · [MCP · `revor_preview_outreach_retry`](/mcp/tools)
+Required access `outreach.plans:read`
+
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "run_target_id": "6200e286-9550-43e4-b651-f0273d912385",
+      "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+      "channel": "email",
+      "outcome": "eligible"
+    }
+  ]
+}
+```
+
+## Request parameters
 
 <ParamField path="websetId" type="string" required>
-  UUID
+  Use the `id` of the [prospect list](/api/v2/websets-list) containing the failed attempt.
 </ParamField>
 
 <ParamField body="item_id" type="string" required>
-  UUID
+  Row ID from [List prospects](/api/v2/websets-items).
 </ParamField>
 
 <ParamField body="channel" type="string" required>
-  email / linkedin / whatsapp
+  Choose `email`, `linkedin` or `whatsapp`.
 </ParamField>
+
+[MCP · `revor_preview_outreach_retry`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/websets/6200e286-9550-43e4-b651-f0273d912384/smart-outreach/retry/preview" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+  "channel": "email"
+}'
+```
+
+</RequestExample>

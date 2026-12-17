@@ -19,6 +19,11 @@ curl "https://revor.ai/api/v2/credits" \
 
 | 我想完成什么 | 使用的能力 | 从这里开始 |
 | --- | --- | --- |
+| 确认密钥能做什么 | [当前身份与权限](/cn/api/v2/whoami) | `GET /whoami` |
+| 找出值得跟进的客户 | [商机列表](/cn/api/v2/list-opportunities) | `GET /opportunities` |
+| 查看需要人工接手的消息 | [客户会话](/cn/api/v2/list-outreach-conversations) | `GET /outreach/conversations?pending_handoff=true` |
+| 查找邮箱里的某封邮件 | [搜索邮件](/cn/api/v2/search-email) | [先选文件夹](/cn/api/v2/list-email-folders) |
+| 查找 LinkedIn 上的讨论 | [搜索帖子](/cn/api/v2/search-linkedin-posts) | [先选账号](/cn/api/v2/connect-accounts) |
 | 按自然语言条件寻找一批企业或人物 | 潜在客户发现 | `POST /prospect-lists` |
 | 搜索企业公开网页资料 | 公开网页搜索 | `POST /research/public-web` |
 | 按企业官网域名寻找联系人 | 企业联系人搜索 | `POST /research/contacts` |

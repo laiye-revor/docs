@@ -1,38 +1,75 @@
 ---
 title: "Search LinkedIn posts"
+description: "Find recent LinkedIn discussions about a product, event or buying need."
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/search"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Use post_id or share_url from a result to fetch the post.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.social:read` · [MCP · `revor_search_linkedin_posts`](/mcp/tools)
+Choose the relevant post by its text. For [post details](/api/v2/get-linkedin-post) use `post_id` or `share_url`. The search result’s `id` may identify only the search result.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.social:read`
 
-Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "post_id": "urn:li:ugcPost:1234567890123456789",
+      "text": "Looking for packaging suppliers."
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="keywords" type="string" required>
-  1–500
+  Search phrase, 1–500 characters.
 </ParamField>
 
-<ParamField body="sort_by" type="string">
-  relevance / date
+<ParamField body="sort_by" type="string" default="relevance">
+  Use `relevance` for best matches or `date` for most recent.
 </ParamField>
 
 <ParamField body="date_posted" type="string">
-  past_day / past_week / past_month
+  Limit posts to `past_day`, `past_week` or `past_month`.
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–49 (10)
+<ParamField body="limit" type="integer" default="10">
+  Results per page, from 1 to 49.
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  Omit on the first request. Pass `next_cursor` unchanged with the same account and filters until it is empty.
 </ParamField>
+
+[MCP · `revor_search_linkedin_posts`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/search" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "keywords": "packaging suppliers",
+  "sort_by": "date",
+  "date_posted": "past_week"
+}'
+```
+
+</RequestExample>

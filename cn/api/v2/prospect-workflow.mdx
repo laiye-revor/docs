@@ -1,14 +1,21 @@
 ---
 title: "表格导入、智能调研与智能触达"
 sidebarTitle: "导入、调研与触达流程"
-description: "所有请求使用 Authorization: Bearer API_KEY。新增能力沿用用户默认滚动权限集；只读 Key 仅获得对应 read 权限。受限 Key 需明确授予下表权限，已有单条触达权限不等于智能触达计划写权限。"
+description: "从一份客户表格开始，找到合适的联系人，再准备发送消息。"
 keywords:
   - "Revor AI"
   - "API v2"
   - "表格导入、智能调研与智能触达"
 ---
 
-所有请求使用 `Authorization: Bearer <API_KEY>`。新增能力沿用用户默认滚动权限集；只读 Key 仅获得对应 `read` 权限。受限 Key 需明确授予下表权限，已有单条触达权限不等于智能触达计划写权限。
+## 从表格到第一条消息
+
+1. [导入数据或上传文件](/cn/api/v2/workflow-imports-create)。已有名单时，直接[查到名单 ID](/cn/api/v2/websets-list)，跳过导入。
+2. [读取名单明细](/cn/api/v2/websets-items)。名单的 ID 用作 `websetId`，选中那一行的 `id` 用作 `itemId`。
+3. [查看现有调研列](/cn/api/v2/workflow-research-columns)。例如，名单中缺少采购负责人时，用 `kind=key_contacts` [启动调研](/cn/api/v2/workflow-research-start)，再用 `run.id` [查询结果](/cn/api/v2/workflow-research-get)。
+4. [核对联系人](/cn/api/v2/workflow-contacts-get)，再[查看当前计划](/cn/api/v2/workflow-outreach-get)。确认收件人、渠道和智能体后，才[启动真实触达](/cn/api/v2/workflow-outreach-start)。
+
+请求头使用 `Authorization: Bearer <API_KEY>`。单次发送和整份名单的触达计划需要不同权限。
 
 ## 权限
 
@@ -27,7 +34,7 @@ keywords:
 | 单行目标详情 | [`GET /websets/{websetId}/smart-outreach/items/{itemId}?channel=email`](/cn/api/v2/workflow-outreach-item) | `outreach.plans:read` |
 | 待发送草稿 | [`GET / PATCH /websets/{websetId}/smart-outreach/drafts/{targetId}`](/cn/api/v2/workflow-outreach-draft-get) | `outreach.plans:read / write` |
 
-所有 `websetId` 是公共表格 `id`，`itemId` 是公共行列表返回的 `id`（UUID），不是 provider 内部行 ID。智能体创建和绑定见 [智能体配置](/cn/api/v2/agents)。表格列表和行读取继续复用 `/websets`、`/websets/{id}/items`。
+智能体创建和绑定见[智能体配置](/cn/api/v2/agents)。
 
 ## 文件导入流程
 

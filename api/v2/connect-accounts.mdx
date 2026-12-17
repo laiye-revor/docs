@@ -1,6 +1,6 @@
 ---
 title: "List Connect accounts"
-description: "Returns the current user's connected Email, LinkedIn, and WhatsApp accounts. Call this endpoint before creating an outreach job to obtain an available account_id."
+description: "Find the email, LinkedIn or WhatsApp account to use for reading messages or sending outreach."
 keywords: ["Revor AI", "API v2", "List Connect accounts"]
 api: "GET https://revor.ai/api/v2/connect/accounts"
 authMethod: "bearer"
@@ -14,6 +14,13 @@ Returns the current user's connected Email, LinkedIn, and WhatsApp accounts. Cal
 | Method | `GET` |
 | Permission | Connect accounts read |
 | Rate limit | Standard |
+
+
+## Choose an account
+
+- To send a message, pass `can_send=true` and copy the selected `account_id` into [Send outreach](/api/v2/outreach-dispatches).
+- To read mail, look for `native_capabilities.imap_read=true` and [list email folders](/api/v2/list-email-folders).
+- To read LinkedIn or WhatsApp messages, look for `native_capabilities.chat_read=true` and [list chats](/api/v2/list-account-chats).
 
 ## Query parameters
 

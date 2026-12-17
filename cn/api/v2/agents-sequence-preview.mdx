@@ -26,7 +26,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="agentId" type="string" required>
-  智能体 UUID。仅限 icebreaker 智能体。
+  在[智能体列表](/cn/api/v2/agents-list)中选择用途为主动开发（`icebreaker`）的智能体，复制它的 `id`。
 </ParamField>
 
 ## 请求体
@@ -155,11 +155,7 @@ curl -X POST "https://revor.ai/api/v2/agents/{agentId}/sequence/preview" \
 
 - 先保存并启用多轮配置。
 - 通过 `GET /api/v2/jobs/{id}`（`agents:read`）读取结果。
-- 门禁与配置读取一致，使用既有环境变量。
-
-<Note>
-  多轮能力需要同步更新 Web 与 Smart Outreach worker，无新增 schema 或 env；上述门禁使用既有环境变量。
-</Note>
+- 如果返回 `agent_sequence_unavailable`，请[确认智能体支持多轮跟进](/cn/api/v2/agents-sequence-get)。
 
 ## 错误码
 

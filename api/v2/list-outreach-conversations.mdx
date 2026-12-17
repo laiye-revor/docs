@@ -1,34 +1,67 @@
 ---
 title: "List conversations"
+description: "Find customer conversations that need a person to take over, or review replies for a particular agent."
 api: "GET https://revor.ai/api/v2/outreach/conversations"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Filter by prospect, agent or channel. Set pending_handoff to true for human review. Follow next_page and use items[].id for messages.
+The example selects conversations waiting for human review. Copy `items[0].id` into [Read conversation messages](/api/v2/read-outreach-conversation). Omit `pending_handoff` to include other conversations.
 
-Required access `outreach.conversations:read` · [MCP · `revor_list_outreach_conversations`](/mcp/tools)
+Required access `outreach.conversations:read`
+
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "id": "6200e286-9550-43e4-b651-f0273d912382",
+      "channel": "email",
+      "autoreply_status": "manual_review"
+    }
+  ],
+  "next_page": null
+}
+```
+
+## Request parameters
 
 <ParamField query="item_id" type="string">
-  UUID
+  Row ID from [List prospects](/api/v2/websets-items).
 </ParamField>
 
 <ParamField query="agent_id" type="string">
-  UUID
+  Filter by the agent ID from [List agents](/api/v2/agents-list).
 </ParamField>
 
 <ParamField query="channel" type="string">
-  email / linkedin / whatsapp
+  Choose `email`, `linkedin` or `whatsapp`.
 </ParamField>
 
 <ParamField query="pending_handoff" type="boolean">
-  Filter for human review.
+  Set to `true` to see only conversations awaiting a person’s review. Omit for all.
 </ParamField>
 
-<ParamField query="page" type="integer">
-  1–100000
+<ParamField query="page" type="integer" default="1">
+  Start at 1. For the next request use `next_page`. Stop at `null`. Maximum 100000.
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–100 (30)
+<ParamField query="limit" type="integer" default="30">
+  Results per page, from 1 to 100.
 </ParamField>
+
+[MCP · `revor_list_outreach_conversations`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/outreach/conversations?pending_handoff=true&limit=10" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

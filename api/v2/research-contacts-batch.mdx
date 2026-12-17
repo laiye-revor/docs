@@ -1,41 +1,92 @@
 ---
 title: "Find contacts by domain in bulk"
+description: "Find contacts with the same role across several company websites in one request."
 api: "POST https://revor.ai/api/v2/research/contacts/batch"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Poll the returned job. Read result.items in normalized domain order. Each item has status done, no_result or failed. Duplicate domains are billed once, with limit applied per domain.
+This lookup can use credits. Replace the example domains with the companies’ official domains.
 
-Required access `research.company_reports:write + research.company_reports:read` · [MCP · `revor_find_contacts`](/mcp/tools)
+Copy `item.id` into [Get job](/api/v2/jobs). When the job succeeds, read `item.result.items` in domain order. Check each domain separately. `done` means results are available, `no_result` means no usable contacts were found and `failed` means the lookup failed. Normalized duplicates are billed once.
 
-Use `Idempotency-Key` for safe retries. Submit 1–10 official domains.
+Required access `research.company_reports:write` and `research.company_reports:read`
 
-Poll [jobs](/api/v2/jobs) with `item.id`.
+Set `REVOR_API_KEY` to your key and `IDEMPOTENCY_KEY` to a unique value for this request. Reuse that value only when retrying the same request.
 
-<ParamField body="domains" type="string[]" required>
-  1–10
-</ParamField>
+## Example response
 
-<ParamField body="positions" type="string[]">
-  0–30 × 1–80
-</ParamField>
-
-<ParamField body="limit" type="integer">
-  1–50 (20)
-</ParamField>
-
-<ParamField body="locale" type="string">
-  en / zh
-</ParamField>
-
-## Example request body
+The example below shows the initial response.
 
 ```json
 {
-  "domains": ["example.com", "example.org"],
-  "positions": ["Procurement"],
-  "limit": 10,
-  "locale": "en"
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
 }
 ```
+
+For example, one domain may return contacts while the other returns no matches. Here is an excerpt from the completed job.
+
+```json
+{
+  "item": {
+    "status": "succeeded",
+    "result": {
+      "items": [
+        {
+          "domain": "example.com",
+          "status": "done"
+        },
+        {
+          "domain": "example.org",
+          "status": "no_result"
+        }
+      ]
+    }
+  }
+}
+```
+
+## Request parameters
+
+<ParamField body="domains" type="string[]" required>
+  Supply 1–10 official company domains. Omit `domain`.
+</ParamField>
+
+<ParamField body="positions" type="string[]">
+  Up to 30 job title keywords, each 1–80 characters. Applies to every company.
+</ParamField>
+
+<ParamField body="limit" type="integer" default="20">
+  Contacts per domain, from 1 to 50.
+</ParamField>
+
+<ParamField body="locale" type="string" default="en">
+  Use `en` for English or `zh` for Chinese.
+</ParamField>
+
+[MCP · `revor_find_contacts`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/research/contacts/batch" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "domains": [
+    "example.com",
+    "example.org"
+  ],
+  "positions": [
+    "Procurement"
+  ],
+  "limit": 10,
+  "locale": "en"
+}'
+```
+
+</RequestExample>

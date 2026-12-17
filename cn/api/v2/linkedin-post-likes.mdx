@@ -1,6 +1,6 @@
 ---
 title: "自动查找并点赞 LinkedIn 相关帖子"
-description: "根据提供的主题或上下文，扫描目标 LinkedIn 用户的近期帖子，自动选择一条相关帖子并点赞。调用方不需要提供帖子 URL。没有符合条件的帖子时任务会成功结束，并返回 result.status=skipped。"
+description: "指定话题和 LinkedIn 用户，让 Revor 选择一条相关帖子并点赞。"
 keywords: ["Revor AI", "API v2", "自动查找并点赞 LinkedIn 相关帖子"]
 api: "POST https://revor.ai/api/v2/outreach/linkedin/post-likes"
 authMethod: "bearer"
@@ -19,6 +19,9 @@ playground: "simple"
 <Warning>
   必须发送 `Authorization` 和 `Content-Type: application/json`。`Idempotency-Key` 可选；需要安全重试时建议发送并复用同一个值。
 </Warning>
+
+
+如果已经选好了帖子，可直接用帖子 ID [为指定帖子点赞](/cn/api/v2/react-linkedin-post)，无需再次搜索。
 
 ## Request Body
 

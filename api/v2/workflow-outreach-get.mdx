@@ -24,7 +24,7 @@ Read the current outreach plan for a table. Get `owner_agent_id` and `ownership_
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 ## Behavior
@@ -34,4 +34,18 @@ Call this endpoint before starting outreach to obtain the actual `owner_agent_id
 ```bash cURL
 curl -X GET "https://revor.ai/api/v2/websets/{websetId}/smart-outreach" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
+```
+
+## Example result
+
+Here the list has no owner. For [Start outreach](/api/v2/workflow-outreach-start), set `expected_owner_agent_id` to `null` and `expected_ownership_version` to `0`. Use the actual values for your list.
+
+Selected fields from a sample response.
+
+```json
+{
+  "owner_agent_id": null,
+  "ownership_version": 0,
+  "schedules": []
+}
 ```

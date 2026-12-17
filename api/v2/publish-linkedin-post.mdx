@@ -1,36 +1,71 @@
 ---
 title: "Publish a LinkedIn post"
+description: "Publish a post from your connected personal LinkedIn account."
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Publish as the connected person. Add a link or up to four PNG or JPEG images with filename, contentType and contentBase64. Maximum decoded total 4 MiB, each up to 6012 × 6012 pixels.
+<Warning>This publishes a post from the selected personal account. Check the account, text and attachments first.</Warning>
 
-Required access `connect.social:write + outreach.jobs:read` · [MCP · `revor_publish_linkedin_post`](/mcp/tools)
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_write` set to `true`. Replace the sample `account_id` with its ID.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+For a text post send `text` alone with the account ID. To add media, choose one link or up to four images. This endpoint publishes to a personal profile and does not schedule future posts.
 
-<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+Required access `connect.social:write` and `outreach.jobs:read`
+
+Set `REVOR_API_KEY` to your key and `IDEMPOTENCY_KEY` to a unique value for this request. Reuse that value only when retrying the same request.
+
+## Example response
+
+The example below shows the initial response.
+
+```json
+{
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
+}
+```
+
+HTTP `202` means the request was accepted. [Check the job](/api/v2/jobs) with `item.id`. When `item.status` is `succeeded`, look for `item.result.status` equal to `published`. For `pending_confirmation` or `outcome_unknown`, verify the action on LinkedIn before considering another request.
+
+## Request parameters
 
 <ParamField header="Idempotency-Key" type="string" required>
-  Reuse only for an identical retry. Maximum 200 characters.
+  Use a unique key per action, up to 200 characters. Reuse it only for an identical retry.
 </ParamField>
 
-Poll [jobs](/api/v2/jobs) with `item.id`. Check `result.status` before taking further action. Never resubmit automatically after `pending_confirmation` or `outcome_unknown`.
-
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="text" type="string" required>
-  1–3000
+  The exact text to publish, 1–3000 characters.
 </ParamField>
 
 <ParamField body="external_link" type="string">
-  HTTP / HTTPS
+  Attach an HTTP or HTTPS link. Omit if using images.
 </ParamField>
 
 <ParamField body="images" type="object[]">
-  PNG / JPEG
+  Up to four PNG or JPEG files. Each object needs `filename`, `contentType` and `contentBase64`. Maximum 4 MiB decoded in total and 6012 × 6012 pixels per image.
 </ParamField>
+
+[MCP · `revor_publish_linkedin_post`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "text": "Our packaging samples are ready for review."
+}'
+```
+
+</RequestExample>

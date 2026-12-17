@@ -1,32 +1,68 @@
 ---
 title: "React to a LinkedIn post"
+description: "Like or react to a LinkedIn post you have already selected."
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/reactions"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-React to the selected post directly without searching for other posts.
+<Warning>Others may see your reaction. Check the account and post before submitting.</Warning>
 
-Required access `connect.social:write + outreach.jobs:read` · [MCP · `revor_react_linkedin_post`](/mcp/tools)
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_write` set to `true`. Replace the sample `account_id` with its ID.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Check the author and text in [Get post](/api/v2/get-linkedin-post) first. Use the same `post_id` here. To have Revor select a relevant post for you, use [Find and like a post](/api/v2/linkedin-post-likes).
 
-<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+Required access `connect.social:write` and `outreach.jobs:read`
+
+Set `REVOR_API_KEY` to your key and `IDEMPOTENCY_KEY` to a unique value for this request. Reuse that value only when retrying the same request.
+
+## Example response
+
+The example below shows the initial response.
+
+```json
+{
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
+}
+```
+
+HTTP `202` means the request was accepted. [Check the job](/api/v2/jobs) with `item.id`. When `item.status` is `succeeded`, look for `item.result.status` equal to `completed`. For `pending_confirmation` or `outcome_unknown`, verify the action on LinkedIn before considering another request.
+
+## Request parameters
 
 <ParamField header="Idempotency-Key" type="string" required>
-  Reuse only for an identical retry. Maximum 200 characters.
+  Use a unique key per action, up to 200 characters. Reuse it only for an identical retry.
 </ParamField>
 
-Poll [jobs](/api/v2/jobs) with `item.id`. Check `result.status` before taking further action. Never resubmit automatically after `pending_confirmation` or `outcome_unknown`.
-
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="post_id" type="string" required>
-  social_id / share_url
+  Use `post_id` or `share_url` from [post search](/api/v2/search-linkedin-posts).
 </ParamField>
 
-<ParamField body="reaction" type="string">
-  like / celebrate / support / love / insightful / funny
+<ParamField body="reaction" type="string" default="like">
+  Choose `like`, `celebrate`, `support`, `love`, `insightful` or `funny`.
 </ParamField>
+
+[MCP · `revor_react_linkedin_post`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/reactions" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "post_id": "urn:li:ugcPost:1234567890123456789",
+  "reaction": "like"
+}'
+```
+
+</RequestExample>

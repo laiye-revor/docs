@@ -1,24 +1,59 @@
 ---
 title: "Get LinkedIn relationship"
+description: "Check a person’s profile and whether you are already connected before sending an invitation."
 api: "POST https://revor.ai/api/v2/connect/linkedin/relationship"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Use a public identifier or provider ID. The response includes item and section.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.social:read` · [MCP · `revor_get_linkedin_relationship`](/mcp/tools)
+Use a person from [People search](/api/v2/search-linkedin-people). If `is_relationship` is true you are already connected. Check `pending_invitation` before [sending an invitation](/api/v2/invite-linkedin-connection). If a field is missing, verify it on LinkedIn.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.social:read`
+
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "item": {
+    "public_identifier": "alex-example",
+    "is_relationship": false,
+    "pending_invitation": false
+  }
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="identifier" type="string" required>
-  public_identifier / provider_id
+  Use `public_identifier` or `provider_id` from [People search](/api/v2/search-linkedin-people). Do not paste a profile URL.
 </ParamField>
 
-<ParamField body="section" type="string">
-  `*_preview` / about / experience / education
+<ParamField body="section" type="string" default="*_preview">
+  Use `*_preview` for a summary, `about` for the bio, `experience` for employment or `education` for schools.
 </ParamField>
+
+[MCP · `revor_get_linkedin_relationship`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/relationship" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "identifier": "alex-example"
+}'
+```
+
+</RequestExample>

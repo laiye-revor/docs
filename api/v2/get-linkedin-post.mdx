@@ -1,34 +1,70 @@
 ---
 title: "Get LinkedIn post"
+description: "Read a specific post, its comments or the reactions it received."
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/detail"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Use the social ID or share URL. The post view returns item. Comments and reactions return paginated items.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.social:read` · [MCP · `revor_get_linkedin_post`](/mcp/tools)
+Take `post_id` from [post search](/api/v2/search-linkedin-posts). The default view returns `item`. For comments use `view=comments` and read `items`. To [reply to a comment](/api/v2/comment-linkedin-post), keep the post ID and the selected comment’s `id`.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.social:read`
 
-Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "id": "comment_example",
+      "text": "Can you ship samples?"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="post_id" type="string" required>
-  social_id / share_url
+  Use `post_id` or `share_url` from [post search](/api/v2/search-linkedin-posts).
 </ParamField>
 
-<ParamField body="view" type="string">
-  post / comments / reactions
+<ParamField body="view" type="string" default="post">
+  `post` returns the post, `comments` lists comments and `reactions` lists reactions.
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  Results per page, from 1 to 50.
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  Only comments and reactions support pagination. Omit for `view=post`. Pass `next_cursor` unchanged with the same account and filters until it is empty.
 </ParamField>
+
+[MCP · `revor_get_linkedin_post`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/detail" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "post_id": "urn:li:ugcPost:1234567890123456789",
+  "view": "comments"
+}'
+```
+
+</RequestExample>

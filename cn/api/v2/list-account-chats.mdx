@@ -1,30 +1,66 @@
 ---
-title: "列出账号聊天"
+title: "查看账号聊天列表"
+description: "查找已连接 LinkedIn 或 WhatsApp 账号里还有未读消息的聊天。"
 api: "POST https://revor.ai/api/v2/connect/chats/list"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-实时查询 LinkedIn 或 WhatsApp 聊天。用 items[].id 作为 chat_id。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.chat_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.messages:read` · [MCP · `revor_list_account_chats`](/mcp/cn/tools)
+根据名称选中聊天，将 `items[].id` 作为 `chat_id` 传给[读取账号聊天](/cn/api/v2/read-account-chat)，保持账号不变。这里能查到的历史范围取决于渠道服务商。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.messages:read`
 
-翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "id": "chat_example",
+      "name": "Alex",
+      "unread_count": 1
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="unread" type="boolean">
-  按已读状态筛选。
+  传 `true` 只查询未读内容，省略时不限已读状态。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  每页请求的结果数，可填 1 到 50。
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  首次查询省略。翻页时保持账号和筛选条件不变，原样传入 `next_cursor`。没有游标时结束。
 </ParamField>
+
+[MCP · `revor_list_account_chats`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/chats/list" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "unread": true
+}'
+```
+
+</RequestExample>

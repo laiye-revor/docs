@@ -25,7 +25,7 @@ Start a smart outreach plan for selected rows of a table. Requires the current o
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 ## Before starting
@@ -49,14 +49,14 @@ Start a smart outreach plan for selected rows of a table. Requires the current o
 ## Request body
 
 <ParamField body="agent_id" type="string" required>
-  UUID of the outreach agent.
+  Copy the sender’s agent ID from [List agents](/api/v2/agents-list).
 </ParamField>
 
 <ParamField body="start_request_id" type="string" required>
-  UUID for this specific start request.
+  Generate a new UUID for this launch. Reuse it only when retrying the same request.
 </ParamField>
 
-<ParamField body="expected_owner_agent_id" type="string">
+<ParamField body="expected_owner_agent_id" type="string" required>
   Must match the actual `owner_agent_id` from GET. Use `null` when there is no owner.
 </ParamField>
 

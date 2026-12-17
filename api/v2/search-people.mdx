@@ -119,4 +119,30 @@ Successful zero-result searches are charged; failed search execution is not char
 
 ## MCP
 
-`revor_search_people` uses the same parameters plus `idempotency_key`. It may return a terminal job immediately; otherwise follow `next_action` with `revor_get_job`. Do not repeat creation to check progress.
+`revor_quick_search_people` uses the same parameters plus `idempotency_key`. It may return a terminal job immediately; otherwise follow `next_action` with `revor_get_job`. Do not repeat creation to check progress.
+
+## Example result
+
+After [checking the job](/api/v2/jobs), read `item.result.items`. The actual number of matches is `returned_count`. To save and score prospects, [create a list](/api/v2/websets-create).
+
+Selected fields from a sample response.
+
+```json
+{
+  "item": {
+    "status": "succeeded",
+    "result": {
+      "returned_count": 1,
+      "items": [
+        {
+          "target_kind": "person",
+          "entity": {
+            "name": "Alex",
+            "profile_url": "https://example.org/alex"
+          }
+        }
+      ]
+    }
+  }
+}
+```

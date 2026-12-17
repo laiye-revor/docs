@@ -23,11 +23,11 @@ keywords:
 ## 路径参数
 
 <ParamField path="websetId" type="string" required>
-  表格 UUID。
+  从[潜客名单](/cn/api/v2/websets-list)复制这份名单的 `items[].id`。
 </ParamField>
 
 <ParamField path="targetId" type="string" required>
-  目标 ID，由 [`GET /smart-outreach/items/{itemId}`](/cn/api/v2/workflow-outreach-item) 返回。
+  在[单行触达详情](/cn/api/v2/workflow-outreach-item)中找到目标收件人，复制对应的 `targets[].id`。
 </ParamField>
 
 ## 请求示例
@@ -40,3 +40,20 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/smart-outreach/drafts/target-u
 ## 响应
 
 返回草稿内容，包含 `subject`、`body`、`schedule` 和 `editable` 等字段。发送中/已发送的草稿不可编辑。
+
+## 如何使用结果
+
+`item.editable=true` 表示当前可以[修改草稿](/cn/api/v2/workflow-outreach-draft-update)。如果为 `false`，请查看 `item.editable_reason`。
+
+以下示例仅展示关键字段。
+
+```json
+{
+  "item": {
+    "target_id": "6200e286-9550-43e4-b651-f0273d912387",
+    "editable": true,
+    "subject": "样品申请",
+    "body": "你好，请问你需要几份样品？"
+  }
+}
+```

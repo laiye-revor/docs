@@ -1,17 +1,22 @@
 ---
 title: "Agent configuration and channel bindings"
 sidebarTitle: "Overview"
-description: "Endpoints for managing agent configuration, channel bindings, and multi-round outreach sequences."
+description: "Create an agent, connect a sending account and preview a message before starting outreach."
 keywords:
   - "Revor AI"
   - "API v2"
   - "Agent configuration and channel bindings"
 ---
 
-These endpoints reuse Console configuration services. Website creation uses a separate backend workflow; the corresponding [MCP management tools](/mcp/tools) reuse these public services.
+## Set up your first agent
+
+1. [List agents](/api/v2/agents-list) and choose an existing agent, or [create a draft](/api/v2/agents-from-website) from your own company website. Choose `icebreaker` for outbound or `autoreply` for inbound replies.
+2. [Read the configuration](/api/v2/agents-get). Check the name and sender details. Keep `item.updated_at` for your next edit.
+3. [Choose a connected account](/api/v2/connect-accounts) and [bind it](/api/v2/agents-bind-channel). Supply the most recent `updated_at` as `expected_updated_at` so you do not overwrite a newer edit.
+4. [Preview a message](/api/v2/agents-preview) to check the tone and recipient. Previews use credits or allowance and send nothing to the customer.
 
 <Note>
-  Use `Authorization: Bearer <API_KEY>`. Resources are scoped to the key owner. The rolling user-default preset includes these permissions; the readonly preset only includes `agents:read`. Explicit denials remain effective. Minimum tier: Free.
+  Check [your permissions](/api/v2/whoami) before editing. A read-only key can view an agent but cannot change its settings.
 </Note>
 
 Reads use the `read` rate-limit bucket. Writes use `outreach_write`.
@@ -139,8 +144,8 @@ Every mutation requires `expected_updated_at`, copied exactly from the latest de
 
 - Base configuration reads, edits, and binding operations are synchronous.
 - Website creation, content generation, and message previews return asynchronous jobs.
-- Sequence publication returns its version synchronously; workers synchronize linked plans.
+- Saving a sequence returns its version immediately. Linked plans update afterwards.
 
 <Warning>
-  Base configuration persistence and subsequent side effects are not one transaction. After a `500`, read current state before retrying. Replaying an old base configuration version returns a conflict rather than an idempotent success.
+  After a `500`, [read the configuration](/api/v2/agents-get) to check whether the change took effect. If a retry is necessary, use the latest version.
 </Warning>

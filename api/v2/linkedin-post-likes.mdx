@@ -1,6 +1,6 @@
 ---
 title: "Find and like a relevant LinkedIn post"
-description: "Scans a target LinkedIn user's recent posts, selects one relevant to the supplied topic or context, and likes it automatically. The caller does not provide a post URL. If no post qualifies, the job still succeeds and returns result.status=skipped."
+description: "Give Revor a topic and a LinkedIn profile to find and like one relevant post."
 keywords: ["Revor AI", "API v2", "Find and like a relevant LinkedIn post"]
 api: "POST https://revor.ai/api/v2/outreach/linkedin/post-likes"
 authMethod: "bearer"
@@ -19,6 +19,9 @@ Scans a target LinkedIn user's recent posts, selects one relevant to the supplie
 <Warning>
   Send `Authorization` and `Content-Type: application/json`. `Idempotency-Key` is optional; for safe retries, send one and reuse the same value.
 </Warning>
+
+
+Already know which post to like? [React to that post](/api/v2/react-linkedin-post) with its ID instead of searching.
 
 ## Request body
 

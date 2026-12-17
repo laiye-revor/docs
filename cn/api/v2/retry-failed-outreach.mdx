@@ -1,30 +1,70 @@
 ---
-title: "重试失败触达"
+title: "重新发送失败的消息"
+description: "确认收件人后，让系统重新准备并发送上次失败的消息。"
 api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-确认后提交预览中可重试的目标 ID。检查 items 中的 outcome。重新入队的目标将再次进入准备阶段，需另查发送结果。
+<Warning>重试可能让客户收到重复消息。如果上次发送结果不明确，请先核实投递情况。</Warning>
 
-所需权限 `outreach.plans:write + outreach.plans:read` · [MCP · `revor_retry_failed_outreach`](/mcp/cn/tools)
+只提交[重试预览](/cn/api/v2/preview-outreach-retry)中标为 `eligible` 的目标。`requeued_for_preparation` 表示已重新进入准备阶段，是否发出请查[触达状态](/cn/api/v2/workflow-outreach-statuses)。如果返回 `skipped`，先查看 `reason`。
 
-先[预览可重试的目标](/cn/api/v2/preview-outreach-retry)。遇到 `verify_delivery_first` 时，请先核实投递结果，暂缓重试。
+所需权限 `outreach.plans:write` 和 `outreach.plans:read`
 
-<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+运行示例前，将 `REVOR_API_KEY` 设为你的密钥，`IDEMPOTENCY_KEY` 设为本次请求的唯一标识。仅在原样重试时复用该标识。
+
+## 响应示例
+
+下面是提交请求后收到的响应。
+
+```json
+{
+  "items": [
+    {
+      "run_target_id": "6200e286-9550-43e4-b651-f0273d912385",
+      "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+      "channel": "email",
+      "outcome": "requeued_for_preparation",
+      "next_action": "check_outreach_status"
+    }
+  ]
+}
+```
+
+## 请求参数
 
 <ParamField header="Idempotency-Key" type="string" required>
-  仅在原样重试时复用，最长 200 个字符。
+  每次新操作使用唯一的键，最长 200 个字符。仅在原样重试同一请求时复用。
 </ParamField>
 
 <ParamField path="websetId" type="string" required>
-  UUID
+  从[潜客名单](/cn/api/v2/websets-list)取得触达失败的那份名单的 `id`。
 </ParamField>
 
 <ParamField body="run_target_ids" type="string[]" required>
-  1–100 UUIDs
+  传入预览中可重试的 `run_target_id`，一次 1–100 个。名单行 ID 和草稿 ID 不能用于重试。
 </ParamField>
 
 <ParamField body="confirm" type="boolean" required>
-  true
+  确认执行后传布尔值 `true`，不能传字符串。
 </ParamField>
+
+[MCP · `revor_retry_failed_outreach`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/websets/6200e286-9550-43e4-b651-f0273d912384/smart-outreach/retry" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "run_target_ids": [
+    "6200e286-9550-43e4-b651-f0273d912385"
+  ],
+  "confirm": true
+}'
+```
+
+</RequestExample>

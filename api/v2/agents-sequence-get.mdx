@@ -25,7 +25,7 @@ Read sequence configuration and version for an agent.
 ## Path parameter
 
 <ParamField path="agentId" type="string" required>
-  UUID of the agent with an icebreaker configuration.
+  Choose an `icebreaker` agent from [List agents](/api/v2/agents-list) and copy its `id`.
 </ParamField>
 
 ## Request example
@@ -68,5 +68,5 @@ curl -X GET "https://revor.ai/api/v2/agents/{agentId}/sequence" \
 - Internal hashes, model settings, and authorization versions are omitted.
 
 <Note>
-  Sequence configuration is a separate resource at `/api/v2/agents/{agentId}/sequence`, not part of the base PATCH. It requires an icebreaker agent and the same rollout gate as Console: an administrator or the existing `MB_SMART_OUTREACH_SEQUENCE_UI_ENABLED` deployment flag. Otherwise it returns `404` `agent_sequence_unavailable`. Autoreply reactivation is a different capability and is not exposed here.
+  Check [agent details](/api/v2/agents-get) for an `icebreaker` agent. If you receive `404 agent_sequence_unavailable`, follow-up sequences are unavailable for that agent. Use the sequence endpoint to edit rounds separately from the base configuration.
 </Note>

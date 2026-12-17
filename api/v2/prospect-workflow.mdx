@@ -1,14 +1,21 @@
 ---
 title: "Prospect imports, table research and smart outreach"
 sidebarTitle: "Imports, research and outreach workflow"
-description: "Overview of import workflows, table research, contact management, and smart outreach endpoints in Revor AI API v2."
+description: "Start with a spreadsheet or an existing list, find the right contacts and prepare outreach."
 keywords:
   - "Revor AI"
   - "API v2"
   - "Prospect imports, table research and smart outreach"
 ---
 
-Use `Authorization: Bearer <API_KEY>`. All table and item IDs are public UUIDs returned by `/api/v2/websets` and `/websets/{id}/items`, not provider IDs. The following paths are relative to `/api/v2`.
+## From a list to a first message
+
+1. [Import records or upload a file](/api/v2/workflow-imports-create). If you already have a list, [find its ID](/api/v2/websets-list) and skip the upload.
+2. [Read the rows](/api/v2/websets-items). Keep the list ID as `websetId` and the selected row’s `id` as `itemId`.
+3. [Check existing contact fields](/api/v2/workflow-research-columns). If you need a purchasing manager, [start research](/api/v2/workflow-research-start) with `kind=key_contacts` and use `run.id` to [check results](/api/v2/workflow-research-get).
+4. [Review the contacts](/api/v2/workflow-contacts-get) and [check the current plan](/api/v2/workflow-outreach-get). Only [start outreach](/api/v2/workflow-outreach-start) after confirming recipients, channels and the agent.
+
+Use `Authorization: Bearer <API_KEY>`. Paths below are relative to `/api/v2`.
 
 | Method and path | Permission | Purpose |
 | --- | --- | --- |

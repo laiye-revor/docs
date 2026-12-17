@@ -1,10 +1,36 @@
 ---
-title: "当前身份与权限"
+title: "查询当前用户和权限"
+description: "接入前，先确认这把 API 密钥属于哪个用户、能调用哪些接口。"
 api: "GET https://revor.ai/api/v2/whoami"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-返回 user_id、生效权限 permissions 和控制台 links，不返回密钥。
+在 [API 密钥页面](https://revor.ai/my-api-keys)创建密钥，并在终端中设置环境变量 `REVOR_API_KEY`。这个请求无需传参。
 
-所需权限 `API Key` · [MCP · `revor_whoami`](/mcp/cn/tools)
+例如，要[查询商机列表](/cn/api/v2/list-opportunities)，先在 `permissions` 里找 `opportunities:read`。密钥有效但缺少权限时，请求仍会返回 `403`。如果返回 `401`，先检查密钥是否有效。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "user_id": "6200e286-9550-43e4-b651-f0273d912380",
+  "permissions": [
+    "opportunities:read",
+    "connect.accounts:read"
+  ]
+}
+```
+
+[MCP · `revor_whoami`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/whoami" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

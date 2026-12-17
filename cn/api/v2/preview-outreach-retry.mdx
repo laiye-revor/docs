@@ -1,22 +1,60 @@
 ---
-title: "预览失败触达重试"
+title: "检查哪些消息可以重试"
+description: "发送失败后，先查哪些收件人可以重试。这一步不会发消息。"
 api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry/preview"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-查看 items 中的 outcome、reason、next_action 和 run_target_id。仅 eligible 可以重试，结果未知时先核实投递情况。预览不会发送。
+从[潜客名单](/cn/api/v2/websets-list)选择一份名单，再从[名单明细](/cn/api/v2/websets-items)选一行。只有 `outcome` 为 `eligible` 时才把该条 `run_target_id` 交给[重试接口](/cn/api/v2/retry-failed-outreach)。看到 `verify_delivery_first` 时先核实原消息是否已送达，避免因超时重复发送。
 
-所需权限 `outreach.plans:read` · [MCP · `revor_preview_outreach_retry`](/mcp/cn/tools)
+所需权限 `outreach.plans:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "run_target_id": "6200e286-9550-43e4-b651-f0273d912385",
+      "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+      "channel": "email",
+      "outcome": "eligible"
+    }
+  ]
+}
+```
+
+## 请求参数
 
 <ParamField path="websetId" type="string" required>
-  UUID
+  从[潜客名单](/cn/api/v2/websets-list)取得触达失败的那份名单的 `id`。
 </ParamField>
 
 <ParamField body="item_id" type="string" required>
-  UUID
+  [名单明细](/cn/api/v2/websets-items)返回的行 ID，填入目标行的 `id`。
 </ParamField>
 
 <ParamField body="channel" type="string" required>
-  email / linkedin / whatsapp
+  选择邮件 `email`、领英 `linkedin` 或 `whatsapp`。
 </ParamField>
+
+[MCP · `revor_preview_outreach_retry`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/websets/6200e286-9550-43e4-b651-f0273d912384/smart-outreach/retry/preview" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+  "channel": "email"
+}'
+```
+
+</RequestExample>

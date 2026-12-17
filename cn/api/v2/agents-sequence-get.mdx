@@ -25,7 +25,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="agentId" type="string" required>
-  智能体 UUID。仅限 icebreaker 智能体。
+  在[智能体列表](/cn/api/v2/agents-list)中选择用途为主动开发（`icebreaker`）的智能体，复制它的 `id`。
 </ParamField>
 
 ```bash cURL
@@ -75,15 +75,9 @@ curl -X GET "https://revor.ai/api/v2/agents/{agentId}/sequence" \
   后续轮次列表，只包含第 2 轮开始的跟进。每轮包含 `round_no`、`wait_days`、`strategy_key`、`content_generation_mode`、`content_input`、`live_research_enabled`（只读）等字段。
 </ResponseField>
 
-## 门禁说明
+## 哪些智能体支持多轮跟进？
 
-仅支持 icebreaker 智能体，并沿用网页开放门禁: 管理员或部署已开启 `MB_SMART_OUTREACH_SEQUENCE_UI_ENABLED`；未开放返回 `404` `agent_sequence_unavailable`。
-
-这不开放客服的激活跟进接口。
-
-<Note>
-  内部 hash、模型配置和研究授权版本不会返回。
-</Note>
+先[查看智能体详情](/cn/api/v2/agents-get)，确认用途是主动开发（`icebreaker`）。如果返回 `404 agent_sequence_unavailable`，表示当前智能体暂时无法使用多轮跟进。此接口无法配置自动回复智能体的跟进。
 
 ## MCP 工具
 

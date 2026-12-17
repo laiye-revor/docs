@@ -1,34 +1,67 @@
 ---
 title: "查询客户会话"
+description: "找出需要人工接手的客户会话，或查看某个智能体收到的回复。"
 api: "GET https://revor.ai/api/v2/outreach/conversations"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-按潜客、智能体或渠道筛选。pending_handoff 为 true 时查询待人工接手的会话。使用 next_page 翻页，用 items[].id 查询消息。
+示例只查待人工接手的会话。把 `items[0].id` 传给[读取会话消息](/cn/api/v2/read-outreach-conversation)就能看到客户说了什么。想查看其他会话时，去掉 `pending_handoff`。
 
-所需权限 `outreach.conversations:read` · [MCP · `revor_list_outreach_conversations`](/mcp/cn/tools)
+所需权限 `outreach.conversations:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "id": "6200e286-9550-43e4-b651-f0273d912382",
+      "channel": "email",
+      "autoreply_status": "manual_review"
+    }
+  ],
+  "next_page": null
+}
+```
+
+## 请求参数
 
 <ParamField query="item_id" type="string">
-  UUID
+  [名单明细](/cn/api/v2/websets-items)返回的行 ID，填入目标行的 `id`。
 </ParamField>
 
 <ParamField query="agent_id" type="string">
-  UUID
+  只查询指定智能体的会话。使用[智能体列表](/cn/api/v2/agents-list)中的 `id`。
 </ParamField>
 
 <ParamField query="channel" type="string">
-  email / linkedin / whatsapp
+  选择邮件 `email`、领英 `linkedin` 或 `whatsapp`。
 </ParamField>
 
 <ParamField query="pending_handoff" type="boolean">
-  筛选待接手会话。
+  传 `true` 只查看需要人工接手的会话，省略时查看全部。
 </ParamField>
 
-<ParamField query="page" type="integer">
-  1–100000
+<ParamField query="page" type="integer" default="1">
+  首次从第 1 页开始，下一次传入 `next_page` 的值，返回 `null` 时结束。最大页码 100000。
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–100 (30)
+<ParamField query="limit" type="integer" default="30">
+  每页请求的结果数，可填 1 到 100。
 </ParamField>
+
+[MCP · `revor_list_outreach_conversations`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/outreach/conversations?pending_handoff=true&limit=10" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

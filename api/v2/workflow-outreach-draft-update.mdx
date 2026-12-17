@@ -25,11 +25,11 @@ Edit a pending outreach draft. Check `editable` and `editable_reason` before edi
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 <ParamField path="targetId" type="string" required>
-  Target UUID.
+  Use `targets[].id` from [Outreach recipients](/api/v2/workflow-outreach-item). Choose the intended recipient first.
 </ParamField>
 
 ## Request body

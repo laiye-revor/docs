@@ -1,22 +1,58 @@
 ---
 title: "读取会话消息"
+description: "按时间顺序查看客户和团队的往来消息，包括智能体自动回复。"
 api: "GET https://revor.ai/api/v2/outreach/conversations/{conversationId}/messages"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-按时间顺序读取 conversation 和 messages。将 next_after_seq_no 作为字符串原样传回。会话不可见时返回空会话和空消息列表。
+从[会话列表](/cn/api/v2/list-outreach-conversations)复制 `items[].id`，或使用[商机列表](/cn/api/v2/list-opportunities)里的 `conversation_id`。示例中客户正在询价。把 `next_after_seq_no` 原样传给 `after_seq_no` 可继续读后面的消息，返回 `null` 时已经读完。若 `conversation` 为空，请核对会话 ID 和账号。
 
-所需权限 `outreach.conversations:read` · [MCP · `revor_read_outreach_conversation`](/mcp/cn/tools)
+所需权限 `outreach.conversations:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "conversation": {
+    "id": "6200e286-9550-43e4-b651-f0273d912382"
+  },
+  "messages": [
+    {
+      "seq_no": "18",
+      "direction": "inbound",
+      "content_text": "请问 500 件的报价是多少？"
+    }
+  ],
+  "next_after_seq_no": "18"
+}
+```
+
+## 请求参数
 
 <ParamField path="conversationId" type="string" required>
-  UUID
+  使用[会话列表](/cn/api/v2/list-outreach-conversations)中的 `items[].id`，或[商机列表](/cn/api/v2/list-opportunities)中的 `conversation_id`。
 </ParamField>
 
 <ParamField query="after_seq_no" type="string">
-  next_after_seq_no (string)
+  首次查询省略。翻页时按字符串传入上次的 `next_after_seq_no`，防止长整数丢失精度。
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–100 (30)
+<ParamField query="limit" type="integer" default="30">
+  每页请求的结果数，可填 1 到 100。
 </ParamField>
+
+[MCP · `revor_read_outreach_conversation`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/outreach/conversations/6200e286-9550-43e4-b651-f0273d912382/messages?limit=1" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

@@ -23,7 +23,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="websetId" type="string" required>
-  表格 UUID。
+  从[潜客名单](/cn/api/v2/websets-list)复制这份名单的 `items[].id`。
 </ParamField>
 
 ## 请求示例
@@ -43,3 +43,20 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/research/columns" \
 - 自定义调研列的 `field_key`
 
 普通标量列不能当联系人集合编辑。查询结果可帮助确定 PATCH 联系人接口可用的 `fieldKey`。
+
+## 如何使用结果
+
+要[读取联系人](/cn/api/v2/workflow-contacts-get)，将 `snovio_key_contacts` 填入 `fieldKey`。`label` 只用于界面显示。
+
+以下示例仅展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "field_key": "snovio_key_contacts",
+      "label": "关键联系人"
+    }
+  ]
+}
+```

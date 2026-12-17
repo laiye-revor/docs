@@ -1,38 +1,75 @@
 ---
 title: "搜索帖子"
+description: "按关键词查找最近讨论某个产品、展会或采购需求的 LinkedIn 帖子。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/search"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-使用结果中的 post_id 或 share_url 查询帖子详情。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.social:read` · [MCP · `revor_search_linkedin_posts`](/mcp/cn/tools)
+先根据正文选出相关帖子，再用 `post_id` 或 `share_url` [查看详情](/cn/api/v2/get-linkedin-post)。搜索结果中的 `id` 可能只是搜索记录编号，不能直接用来查帖子。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.social:read`
 
-翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "post_id": "urn:li:ugcPost:1234567890123456789",
+      "text": "Looking for packaging suppliers."
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="keywords" type="string" required>
-  1–500
+  用于搜索的关键词或短语，1–500 个字符。
 </ParamField>
 
-<ParamField body="sort_by" type="string">
-  relevance / date
+<ParamField body="sort_by" type="string" default="relevance">
+  `relevance` 按相关性排序，`date` 最新优先。
 </ParamField>
 
 <ParamField body="date_posted" type="string">
-  past_day / past_week / past_month
+  选择 `past_day` 最近一天、`past_week` 最近一周或 `past_month` 最近一个月。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–49 (10)
+<ParamField body="limit" type="integer" default="10">
+  每页请求的结果数，可填 1 到 49。
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  首次查询省略。翻页时保持账号和筛选条件不变，原样传入 `next_cursor`。没有游标时结束。
 </ParamField>
+
+[MCP · `revor_search_linkedin_posts`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/search" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "keywords": "packaging suppliers",
+  "sort_by": "date",
+  "date_posted": "past_week"
+}'
+```
+
+</RequestExample>

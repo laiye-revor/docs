@@ -26,7 +26,7 @@ Generate content for a follow-up round using the saved first-touch configuration
 ## Path parameter
 
 <ParamField path="agentId" type="string" required>
-  UUID of the agent with an icebreaker configuration.
+  Choose an `icebreaker` agent from [List agents](/api/v2/agents-list) and copy its `id`.
 </ParamField>
 
 ## Request body
@@ -93,7 +93,7 @@ curl -X POST "https://revor.ai/api/v2/agents/{agentId}/sequence/generate" \
 - Unknown model outcomes are not automatically regenerated; use a new idempotency key.
 
 <Note>
-  Sequence configuration is a separate resource, not part of the base PATCH. It requires an icebreaker agent and the same rollout gate as Console. Otherwise it returns `404` `agent_sequence_unavailable`.
+  [Check the sequence](/api/v2/agents-sequence-get) for your outbound agent before generating content. A `404 agent_sequence_unavailable` means this agent cannot use follow-up sequences.
 </Note>
 
 ## Errors

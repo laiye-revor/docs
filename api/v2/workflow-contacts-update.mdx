@@ -25,11 +25,11 @@ Replace the entire contact collection for a specific table item and field key.
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 <ParamField path="itemId" type="string" required>
-  Row UUID.
+  The row’s `id` in [List prospects](/api/v2/websets-items).
 </ParamField>
 
 <ParamField path="fieldKey" type="string" required>

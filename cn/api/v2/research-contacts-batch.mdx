@@ -1,41 +1,92 @@
 ---
 title: "批量按域名查找联系人"
+description: "一次查询多家公司的同类联系人，例如两家供应商各自的采购负责人。"
 api: "POST https://revor.ai/api/v2/research/contacts/batch"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-轮询返回的任务，按标准化域名顺序读取 result.items。每项状态为 done、no_result 或 failed。重复域名只计费一次，limit 按每个域名计算。
+查询可能消耗积分。请将示例域名换成目标公司的官网域名。
 
-所需权限 `research.company_reports:write + research.company_reports:read` · [MCP · `revor_find_contacts`](/mcp/cn/tools)
+把 `item.id` 传给[查询任务](/cn/api/v2/jobs)。任务成功后，按域名顺序查看 `item.result.items`。每家公司单独看结果。`done` 表示查到联系人，`no_result` 表示没有可用联系人，`failed` 表示查询失败。标准化后重复的域名只计费一次。
 
-建议使用 `Idempotency-Key` 保证重试幂等。传入 1–10 个官网域名。
+所需权限 `research.company_reports:write` 和 `research.company_reports:read`
 
-使用 `item.id` [查询任务](/cn/api/v2/jobs)。
+运行示例前，将 `REVOR_API_KEY` 设为你的密钥，`IDEMPOTENCY_KEY` 设为本次请求的唯一标识。仅在原样重试时复用该标识。
 
-<ParamField body="domains" type="string[]" required>
-  1–10
-</ParamField>
+## 响应示例
 
-<ParamField body="positions" type="string[]">
-  0–30 × 1–80
-</ParamField>
-
-<ParamField body="limit" type="integer">
-  1–50 (20)
-</ParamField>
-
-<ParamField body="locale" type="string">
-  en / zh
-</ParamField>
-
-## 请求体示例
+下面是提交请求后收到的响应。
 
 ```json
 {
-  "domains": ["example.com", "example.org"],
-  "positions": ["Procurement"],
-  "limit": 10,
-  "locale": "zh"
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
 }
 ```
+
+例如，第一家公司查到了联系人，第二家没有匹配项。完成后的任务响应节选如下。
+
+```json
+{
+  "item": {
+    "status": "succeeded",
+    "result": {
+      "items": [
+        {
+          "domain": "example.com",
+          "status": "done"
+        },
+        {
+          "domain": "example.org",
+          "status": "no_result"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 请求参数
+
+<ParamField body="domains" type="string[]" required>
+  填写 1–10 个企业官网域名，不能同时传入单域名参数 `domain`。
+</ParamField>
+
+<ParamField body="positions" type="string[]">
+  适用于所有公司的职位关键词，最多 30 个，每个 1–80 字符。
+</ParamField>
+
+<ParamField body="limit" type="integer" default="20">
+  每个域名最多返回的联系人数，可填 1 到 50。
+</ParamField>
+
+<ParamField body="locale" type="string" default="en">
+  英文传 `en`，中文传 `zh`。
+</ParamField>
+
+[MCP · `revor_find_contacts`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/research/contacts/batch" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "domains": [
+    "example.com",
+    "example.org"
+  ],
+  "positions": [
+    "Procurement"
+  ],
+  "limit": 10,
+  "locale": "zh"
+}'
+```
+
+</RequestExample>

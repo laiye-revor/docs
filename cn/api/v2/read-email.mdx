@@ -1,28 +1,69 @@
 ---
-title: "读取实时邮件"
+title: "读取邮件正文"
+description: "读取一封邮件的正文和附件信息，保留邮件原有的已读状态。"
 api: "POST https://revor.ai/api/v2/connect/email/read"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-使用搜索返回的标识。查看 item 中的 headers、text、html、attachments 和 truncated。读取不会改变已读标记。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.imap_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.messages:read` · [MCP · `revor_read_email`](/mcp/cn/tools)
+从同一次[邮件搜索](/cn/api/v2/search-email)中取得账号、文件夹、`uidvalidity` 和 `uid`。`item.truncated=true` 表示正文有截断。若提示邮箱标识已变化，请重新搜索后再取邮件。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.messages:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "item": {
+    "uid": 214,
+    "headers": {
+      "subject": "报价"
+    },
+    "text": "请问 500 件的报价是多少？",
+    "truncated": false,
+    "attachments": []
+  }
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="mailbox" type="string" required>
-  INBOX
+  使用[邮箱文件夹](/cn/api/v2/list-email-folders)返回的 `path` 原值，例如 `INBOX`。
 </ParamField>
 
 <ParamField body="uidvalidity" type="string" required>
-  IMAP UIDVALIDITY (string)
+  搜索结果里的邮箱版本标识，请按字符串传入，和同一次查询的邮件编号配套使用。
 </ParamField>
 
 <ParamField body="uid" type="integer" required>
-  IMAP UID
+  [邮件搜索](/cn/api/v2/search-email)返回的 `items[].uid`，按整数传入。
 </ParamField>
+
+[MCP · `revor_read_email`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/email/read" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "mailbox": "INBOX",
+  "uidvalidity": "17355",
+  "uid": 214
+}'
+```
+
+</RequestExample>

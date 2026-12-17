@@ -24,11 +24,11 @@ Read a pending outreach draft. Check `editable` and `editable_reason` before edi
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 <ParamField path="targetId" type="string" required>
-  Target UUID.
+  Use `targets[].id` from [Outreach recipients](/api/v2/workflow-outreach-item). Choose the intended recipient first.
 </ParamField>
 
 ## Behavior
@@ -38,4 +38,21 @@ Check `editable` and `editable_reason` before editing. Drafts that are already s
 ```bash cURL
 curl -X GET "https://revor.ai/api/v2/websets/{websetId}/smart-outreach/drafts/{targetId}" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
+```
+
+## Example result
+
+When `item.editable` is true, you can [edit the draft](/api/v2/workflow-outreach-draft-update). Otherwise check `item.editable_reason`.
+
+Selected fields from a sample response.
+
+```json
+{
+  "item": {
+    "target_id": "6200e286-9550-43e4-b651-f0273d912387",
+    "editable": true,
+    "subject": "Sample request",
+    "body": "Hi Alex, how many samples do you need?"
+  }
+}
 ```

@@ -31,7 +31,7 @@ Discover company or person candidates using natural language, with structured pr
 - **Concurrency:** Both searches share the membership research-task concurrency allowance
 - **Idempotency:** Use the `Idempotency-Key` HTTP header, or `idempotency_key` for MCP. Exact retries must keep the same key and parameters.
 - **Polling:** `Prefer: wait=20` waits briefly for completion. Terminal responses use HTTP 200; running jobs use HTTP 202. Read `/api/v2/jobs/{id}` with the returned job ID.
-- **MCP:** `revor_search_companies` and `revor_search_people` use the same parameters plus `idempotency_key`. They may return a terminal job immediately; otherwise follow `next_action` with `revor_get_job`. Do not repeat creation to check progress.
+- **MCP:** `revor_quick_search_companies` and `revor_quick_search_people` use the same parameters plus `idempotency_key`. They may return a terminal job immediately; otherwise follow `next_action` with `revor_get_job`. Do not repeat creation to check progress.
 
 ## Credits
 

@@ -1,10 +1,36 @@
 ---
 title: "Current identity"
+description: "Check which account your key belongs to and what it can do before starting an integration."
 api: "GET https://revor.ai/api/v2/whoami"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Check user_id, effective permissions and console links. The response omits the API key.
+Create a key on the [API keys page](https://revor.ai/my-api-keys). Set `REVOR_API_KEY` in your shell and send the request without a body.
 
-Required access `API Key` · [MCP · `revor_whoami`](/mcp/tools)
+If you need to read opportunities, look for `opportunities:read` in `permissions`. A missing permission explains why a valid key can still return `403`. A `401` means you should check the key itself.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "user_id": "6200e286-9550-43e4-b651-f0273d912380",
+  "permissions": [
+    "opportunities:read",
+    "connect.accounts:read"
+  ]
+}
+```
+
+[MCP · `revor_whoami`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/whoami" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

@@ -26,7 +26,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="agentId" type="string" required>
-  智能体 UUID。
+  从[智能体列表](/cn/api/v2/agents-list)复制目标智能体的 `items[].id`。
 </ParamField>
 
 ## 请求体
@@ -151,7 +151,7 @@ curl -X PATCH "https://revor.ai/api/v2/agents/{agentId}" \
 - 过期版本返回 `409`；重新读取并确认差异后再决定是否提交，不应自动覆盖。
 - 仅含版本而无修改字段的请求、未知字段和错误类型返回 `400`。
 - 成功返回 `item`，包含本次保存后的版本。
-- V1/V2 内容约束、必填项、限额规范化沿用现有服务。
+- 保存后[重新读取智能体](/cn/api/v2/agents-get)，核对修改结果，并保存新的 `updated_at` 供下次编辑使用。
 - 模式、生成版本不可通过此接口转换。
 - 新增独立内容草稿 `icebreaker_ai_content`、`icebreaker_fixed_template` 可编辑。
 - 附件上传、模型高级设置、`channel_settings` 整体对象不属于本批公共契约；未知字段明确拒绝。

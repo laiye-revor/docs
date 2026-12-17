@@ -1,34 +1,70 @@
 ---
 title: "获取帖子与互动"
+description: "查看一条帖子的正文、评论或用户回应。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/detail"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-使用帖子社交 ID 或分享链接。正文视图返回 item，评论和回应返回分页 items。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.social:read` · [MCP · `revor_get_linkedin_post`](/mcp/cn/tools)
+从[帖子搜索](/cn/api/v2/search-linkedin-posts)取得 `post_id`。默认返回 `item` 中的正文。示例用 `view=comments` 查看 `items` 中的评论。要[回复某条评论](/cn/api/v2/comment-linkedin-post)，请保留帖子 ID 和该评论的 `id`。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.social:read`
 
-翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "id": "comment_example",
+      "text": "Can you ship samples?"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="post_id" type="string" required>
-  social_id / share_url
+  使用[帖子搜索](/cn/api/v2/search-linkedin-posts)返回的 `post_id` 或分享链接 `share_url`。
 </ParamField>
 
-<ParamField body="view" type="string">
-  post / comments / reactions
+<ParamField body="view" type="string" default="post">
+  `post` 查看正文，`comments` 查看评论，`reactions` 查看回应。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  每页请求的结果数，可填 1 到 50。
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  只在翻看评论或回应时使用。查询正文 `view=post` 时请省略。翻页时保持账号和筛选条件不变，原样传入 `next_cursor`。没有游标时结束。
 </ParamField>
+
+[MCP · `revor_get_linkedin_post`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/detail" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "post_id": "urn:li:ugcPost:1234567890123456789",
+  "view": "comments"
+}'
+```
+
+</RequestExample>

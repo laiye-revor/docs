@@ -1,32 +1,68 @@
 ---
-title: "回应指定帖子"
+title: "为指定帖子点赞或回应"
+description: "给你选定的帖子点赞，或表达支持、赞赏等回应。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/reactions"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-直接回应指定帖子，不会另行搜索帖子。
+<Warning>其他用户可能看到你对帖子的回应。提交前请核对账号和帖子。</Warning>
 
-所需权限 `connect.social:write + outreach.jobs:read` · [MCP · `revor_react_linkedin_post`](/mcp/cn/tools)
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_write` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+先在[帖子详情](/cn/api/v2/get-linkedin-post)核对作者和正文，再使用同一个 `post_id`。若希望系统按话题自动选帖，请使用[查找并点赞](/cn/api/v2/linkedin-post-likes)。
 
-<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+所需权限 `connect.social:write` 和 `outreach.jobs:read`
+
+运行示例前，将 `REVOR_API_KEY` 设为你的密钥，`IDEMPOTENCY_KEY` 设为本次请求的唯一标识。仅在原样重试时复用该标识。
+
+## 响应示例
+
+下面是提交请求后收到的响应。
+
+```json
+{
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
+}
+```
+
+HTTP `202` 表示已受理。用 `item.id` [查询任务](/cn/api/v2/jobs)。当 `item.status` 为 `succeeded` 时，继续检查 `item.result.status` 是否为 `completed`。如果看到 `pending_confirmation` 或 `outcome_unknown`，请先到 LinkedIn 核实，避免重复操作。
+
+## 请求参数
 
 <ParamField header="Idempotency-Key" type="string" required>
-  仅在原样重试时复用，最长 200 个字符。
+  每次新操作使用唯一的键，最长 200 个字符。仅在原样重试同一请求时复用。
 </ParamField>
 
-使用 `item.id` [查询任务](/cn/api/v2/jobs)。检查 `result.status`，状态为 `pending_confirmation` 或 `outcome_unknown` 时禁止自动重发。
-
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="post_id" type="string" required>
-  social_id / share_url
+  使用[帖子搜索](/cn/api/v2/search-linkedin-posts)返回的 `post_id` 或分享链接 `share_url`。
 </ParamField>
 
-<ParamField body="reaction" type="string">
-  like / celebrate / support / love / insightful / funny
+<ParamField body="reaction" type="string" default="like">
+  可选 `like` 点赞、`celebrate` 祝贺、`support` 支持、`love` 喜爱、`insightful` 有见地或 `funny` 有趣。
 </ParamField>
+
+[MCP · `revor_react_linkedin_post`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/reactions" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "post_id": "urn:li:ugcPost:1234567890123456789",
+  "reaction": "like"
+}'
+```
+
+</RequestExample>

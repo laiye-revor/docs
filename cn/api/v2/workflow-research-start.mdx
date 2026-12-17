@@ -25,7 +25,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="websetId" type="string" required>
-  表格 UUID。
+  从[潜客名单](/cn/api/v2/websets-list)复制这份名单的 `items[].id`。
 </ParamField>
 
 ## 请求体
@@ -116,7 +116,7 @@ curl -X POST "https://revor.ai/api/v2/websets/webset-uuid/research/runs" \
 ## 行为说明
 
 - 指定的行只要有一行不存在、跨表或不在有效范围内，就整次拒绝，不静默扩大范围
-- 沿用原有预扣、缓存和结算
+- 启动调研时可能预扣积分。查询已有结果时，请用返回的 `run.id` [查看调研进度](/cn/api/v2/workflow-research-get)，避免重复发起调研。
 - 返回 202、kind、field_key、reused 和 run
 - 轮询支持 page（默认 1）、limit（默认 50，最大 100）、view=progress/results（默认 progress）
 - results 返回该 run 所涉及行的**当前有效结果**，包含后续人工修改，不表示历史 provider 原始快照

@@ -21,6 +21,11 @@ To check which operations your key can use, call [Current identity](/api/v2/whoa
 
 | Goal | Capability | Start here |
 | --- | --- | --- |
+| Check my API key | [Current identity](/api/v2/whoami) | `GET /whoami` |
+| Find customers to follow up with | [Opportunities](/api/v2/list-opportunities) | `GET /opportunities` |
+| Review conversations waiting for a person | [Customer conversations](/api/v2/list-outreach-conversations) | `GET /outreach/conversations?pending_handoff=true` |
+| Find a message in my mailbox | [Email search](/api/v2/search-email) | [Select a folder](/api/v2/list-email-folders) |
+| Look up a LinkedIn discussion | [Post search](/api/v2/search-linkedin-posts) | [Choose an account](/api/v2/connect-accounts) |
 | Find companies or people from natural-language criteria | Prospect discovery | `POST /prospect-lists` |
 | Search public-web information about a company | Public-web search | `POST /research/public-web` |
 | Find contacts from an official company domain | Company-contact search | `POST /research/contacts` |

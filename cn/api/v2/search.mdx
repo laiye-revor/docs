@@ -34,7 +34,7 @@ keywords:
 - **并发：** 两种搜索共享搜索任务并发桶，额度采用会员研究任务并发档位
 - **幂等性：** API 使用 `Idempotency-Key` 请求头，MCP 使用 `idempotency_key` 参数。精确重试保持相同键和参数。
 - **轮询：** 可传 `Prefer: wait=20` 等待结果；终态 HTTP 200，执行中 HTTP 202，使用返回的 job ID 查询 `/api/v2/jobs/{id}`。
-- **MCP：** `revor_search_companies`、`revor_search_people` 使用相同参数并增加 `idempotency_key`。工具可能直接返回终态，否则按 `next_action` 调用 `revor_get_job`。不要重复创建任务来检查进度。
+- **MCP：** `revor_quick_search_companies`、`revor_quick_search_people` 使用相同参数并增加 `idempotency_key`。工具可能直接返回终态，否则按 `next_action` 调用 `revor_get_job`。不要重复创建任务来检查进度。
 
 ## 积分
 

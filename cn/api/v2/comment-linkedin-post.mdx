@@ -1,36 +1,73 @@
 ---
 title: "评论帖子"
+description: "在 LinkedIn 帖子下面发表评论，或回复其中一条评论。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/posts/comments"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-传入 comment_id 可回复指定评论。
+<Warning>提交后会以所选账号发表评论。填写 `comment_id` 会回复指定评论，留空则评论原帖。</Warning>
 
-所需权限 `connect.social:write + outreach.jobs:read` · [MCP · `revor_comment_linkedin_post`](/mcp/cn/tools)
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_write` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+直接评论帖子时省略 `comment_id`。想回复某条评论时，先用 `view=comments` [查询帖子评论](/cn/api/v2/get-linkedin-post)，再把对应的 `id` 填入 `comment_id`。
 
-<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+所需权限 `connect.social:write` 和 `outreach.jobs:read`
+
+运行示例前，将 `REVOR_API_KEY` 设为你的密钥，`IDEMPOTENCY_KEY` 设为本次请求的唯一标识。仅在原样重试时复用该标识。
+
+## 响应示例
+
+下面是提交请求后收到的响应。
+
+```json
+{
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
+}
+```
+
+HTTP `202` 表示已受理。用 `item.id` [查询任务](/cn/api/v2/jobs)。当 `item.status` 为 `succeeded` 时，继续检查 `item.result.status` 是否为 `completed`。如果看到 `pending_confirmation` 或 `outcome_unknown`，请先到 LinkedIn 核实，避免重复操作。
+
+## 请求参数
 
 <ParamField header="Idempotency-Key" type="string" required>
-  仅在原样重试时复用，最长 200 个字符。
+  每次新操作使用唯一的键，最长 200 个字符。仅在原样重试同一请求时复用。
 </ParamField>
 
-使用 `item.id` [查询任务](/cn/api/v2/jobs)。检查 `result.status`，状态为 `pending_confirmation` 或 `outcome_unknown` 时禁止自动重发。
-
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="post_id" type="string" required>
-  social_id / share_url
+  使用[帖子搜索](/cn/api/v2/search-linkedin-posts)返回的 `post_id` 或分享链接 `share_url`。
 </ParamField>
 
 <ParamField body="text" type="string" required>
-  1–3000
+  实际要发布的文字，1–3000 个字符。
 </ParamField>
 
 <ParamField body="comment_id" type="string">
-  LinkedIn comment ID
+  要回复的评论 ID。直接评论帖子时省略。
 </ParamField>
+
+[MCP · `revor_comment_linkedin_post`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/posts/comments" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "post_id": "urn:li:ugcPost:1234567890123456789",
+  "comment_id": "comment_example",
+  "text": "可以，我们可以寄送样品。"
+}'
+```
+
+</RequestExample>

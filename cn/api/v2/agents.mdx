@@ -1,14 +1,19 @@
 ---
 title: "智能体配置与渠道绑定"
 sidebarTitle: "概览"
-description: "接口复用控制台的配置保存、账号归属校验、版本保护及关联计划同步。官网创建使用独立后台编排；对应 MCP 管理工具复用这些公共服务。"
+description: "创建智能体，绑定发件账号，在联系客户前预览消息。"
 keywords:
   - "Revor AI"
   - "API v2"
   - "智能体配置与渠道绑定"
 ---
 
-接口复用控制台的配置保存、账号归属校验、版本保护及关联计划同步。官网创建使用独立后台编排；对应 [MCP 管理工具](/mcp/cn/tools) 复用这些公共服务。
+## 第一次配置智能体
+
+1. [查看已有智能体](/cn/api/v2/agents-list)。如果还没有，用自己公司的官网[创建草稿](/cn/api/v2/agents-from-website)。主动开发客户选 `icebreaker`，回复客户来信选 `autoreply`。
+2. [读取智能体详情](/cn/api/v2/agents-get)，检查名称和发件人资料，记下 `item.updated_at`。
+3. [选择已连接账号](/cn/api/v2/connect-accounts)，然后[绑定渠道](/cn/api/v2/agents-bind-channel)。将最新的 `updated_at` 填入 `expected_updated_at`，避免覆盖他人的修改。
+4. [预览消息](/cn/api/v2/agents-preview)，核对称呼、语气和内容。预览会消耗额度，客户不会收到消息。
 
 ## 接口概览
 
@@ -27,7 +32,7 @@ keywords:
 | `POST` | `/api/v2/agents/{agentId}/sequence/preview` | `agents:write` | [预览多轮消息](/cn/api/v2/agents-sequence-preview) |
 
 <Note>
-  所有请求使用 `Authorization: Bearer <API_KEY>`。资源只限 API Key 所属用户。默认用户 Key 随滚动 preset 获得这些权限；只读 preset 仅获得 `agents:read`，显式拒绝权限继续生效。当前套餐最低 Free。
+  操作前可[检查密钥权限](/cn/api/v2/whoami)。只读密钥可以查看智能体，不能修改配置。
 </Note>
 
 读取使用 `read` 限流桶，编辑和绑定使用 `outreach_write` 桶。
@@ -149,15 +154,15 @@ keywords:
 
 | HTTP | 错误码 | 含义 |
 | --- | --- | --- |
-| `404` | `agent_sequence_unavailable` | 多轮触达未开放或门禁未启用 |
+| `404` | `agent_sequence_unavailable` | 当前智能体暂时无法使用多轮触达 |
 | `409` | `agent_sequence_config_conflict` | 多轮配置版本过期或并发修改 |
 
 ### 重试规则
 
 - 基础配置读取、编辑与绑定同步完成，不返回 job。
 - 官网创建、策略生成和消息预览返回异步 job。
-- 多轮配置保存同步返回版本，关联计划由 worker 同步。
+- 保存多轮配置后可立即取得版本号，关联计划稍后更新。
 
 <Warning>
-  基础保存后的关联副作用并非同一数据库事务，`500` 不保证配置未修改；先 GET 核对，禁止盲目重放。重试旧版本基础配置写入将返回冲突，不把它伪装为成功幂等响应。
+  保存时收到 `500`，请先[重新读取配置](/cn/api/v2/agents-get)，确认改动是否已经生效。确实需要重试时，使用最新的版本号。
 </Warning>

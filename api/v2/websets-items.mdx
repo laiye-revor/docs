@@ -1,13 +1,13 @@
 ---
 title: "List prospect items"
-description: "Imported tables support pagination. For imports, default match=qualified or verified returns all imported rows; full, partial, and rejected return empty pages. Imported rows have match.status=not_applicable, match.score=null, null check counts, and empty criteria. Scoring tiers and SSE guidance below apply only to searches. Standard/full detail retains the entity contact email; this endpoint does not return complete contact collections."
+description: "Read the companies or people in a list and get the row IDs needed for research and outreach."
 keywords: ["Revor AI", "API v2", "List prospect items"]
 api: "GET https://revor.ai/api/v2/prospect-lists/{webset_id}/prospects"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Returns the authoritative Items snapshot for a Webset. It can be read while discovery is running; `provisional=true` means an item may still change or be removed. Requires `websets:read`.
+Choose a list in [List prospect lists](/api/v2/websets-list). While the search runs, `provisional=true` means that rows may change or disappear. Reading the list requires `websets:read`.
 
 <Note>
   The existing `GET /api/v2/websets/{webset_id}/items` endpoint remains supported with the same parameters, response fields, and permissions. Both URLs execute the same operation.

@@ -23,7 +23,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="websetId" type="string" required>
-  表格 UUID。
+  从[潜客名单](/cn/api/v2/websets-list)复制这份名单的 `items[].id`。
 </ParamField>
 
 ## 请求示例
@@ -41,3 +41,17 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/smart-outreach" \
 - `ownership_version` - 归属版本号
 
 启动触达时，这两个值必须作为 `expected_owner_agent_id` 和 `expected_ownership_version` 传入启动接口。
+
+## 如何使用结果
+
+示例中的名单还没有负责的智能体。[启动触达](/cn/api/v2/workflow-outreach-start)时，将 `expected_owner_agent_id` 设为 `null`，`expected_ownership_version` 设为 `0`。其他名单请使用各自实际返回的值。
+
+以下示例仅展示关键字段。
+
+```json
+{
+  "owner_agent_id": null,
+  "ownership_version": 0,
+  "schedules": []
+}
+```

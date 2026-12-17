@@ -1,30 +1,70 @@
 ---
 title: "Retry failed outreach"
+description: "Put selected failed attempts back into preparation after confirming the recipients."
 api: "POST https://revor.ai/api/v2/websets/{websetId}/smart-outreach/retry"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-After approval, submit eligible IDs from the preview. Check items[].outcome. Requeued targets return to preparation. Check delivery separately.
+<Warning>A retry could send a duplicate message. If the previous delivery is uncertain, check it first.</Warning>
 
-Required access `outreach.plans:write + outreach.plans:read` · [MCP · `revor_retry_failed_outreach`](/mcp/tools)
+Submit only IDs marked `eligible` by [the preview](/api/v2/preview-outreach-retry). A result of `requeued_for_preparation` means the message is waiting for preparation. Check [delivery status](/api/v2/workflow-outreach-statuses) separately. For `skipped`, read `reason` before deciding what to do.
 
-First [preview eligible retries](/api/v2/preview-outreach-retry). Do not retry an attempt marked `verify_delivery_first`.
+Required access `outreach.plans:write` and `outreach.plans:read`
 
-<Warning>This action can contact real people. Confirm account, target and content before submitting.</Warning>
+Set `REVOR_API_KEY` to your key and `IDEMPOTENCY_KEY` to a unique value for this request. Reuse that value only when retrying the same request.
+
+## Example response
+
+The example below shows the initial response.
+
+```json
+{
+  "items": [
+    {
+      "run_target_id": "6200e286-9550-43e4-b651-f0273d912385",
+      "item_id": "6200e286-9550-43e4-b651-f0273d912383",
+      "channel": "email",
+      "outcome": "requeued_for_preparation",
+      "next_action": "check_outreach_status"
+    }
+  ]
+}
+```
+
+## Request parameters
 
 <ParamField header="Idempotency-Key" type="string" required>
-  Reuse only for an identical retry. Maximum 200 characters.
+  Use a unique key per action, up to 200 characters. Reuse it only for an identical retry.
 </ParamField>
 
 <ParamField path="websetId" type="string" required>
-  UUID
+  Use the `id` of the [prospect list](/api/v2/websets-list) containing the failed attempt.
 </ParamField>
 
 <ParamField body="run_target_ids" type="string[]" required>
-  1–100 UUIDs
+  1–100 eligible `run_target_id` values from the preview, not row or draft IDs.
 </ParamField>
 
 <ParamField body="confirm" type="boolean" required>
-  true
+  Set to the boolean `true` only after approval.
 </ParamField>
+
+[MCP · `revor_retry_failed_outreach`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/websets/6200e286-9550-43e4-b651-f0273d912384/smart-outreach/retry" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "run_target_ids": [
+    "6200e286-9550-43e4-b651-f0273d912385"
+  ],
+  "confirm": true
+}'
+```
+
+</RequestExample>

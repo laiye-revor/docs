@@ -1,27 +1,19 @@
 ---
 title: "公开网页与企业联系人搜索"
-description: "本页提供两项彼此独立的能力：根据查询词搜索公开网页资料，以及根据企业官网域名搜索联系人。它们不会自动生成包含财务、竞品等所有维度的完整企业调研报告。"
+description: "根据手头的公司信息，选择网页调研、单域名查询或批量联系人查询。"
 keywords: ["Revor AI", "API v2", "公开网页与企业联系人搜索"]
 sidebarTitle: "概览"
 ---
 
-两个接口都创建异步任务，结果通过任务对象返回。`Idempotency-Key` 是可选的；需要安全重试时建议发送并复用同一个值。
+| 你手头有什么 | 该用哪个接口 |
+| --- | --- |
+| 一个关于公司或市场的问题 | [搜索公开网页](/cn/api/v2/research-public-web) |
+| 一家公司官网和目标职位 | [查找联系人](/cn/api/v2/research-contacts) |
+| 最多十家公司的域名，想找相同职位的人 | [批量查询联系人](/cn/api/v2/research-contacts-batch) |
+| 一份已保存、需要补充信息的名单 | [启动表格调研](/cn/api/v2/workflow-research-start) |
 
-你可以发送 `Prefer: wait=20`。如果任务在等待窗口内结束，接口直接返回 HTTP `200`；否则返回 HTTP `202`，调用方继续轮询 `/api/v2/jobs/{id}`。
+## 去哪里看结果？
 
-## 接口
+前三种查询会返回 `item.id`。收到 `202` 时，保存这个 ID 并[查询任务](/cn/api/v2/jobs)，避免重复提交付费请求。带上 `Prefer: wait=20` 可以等待最多 20 秒。即使直接收到 `200`，也要先确认 `item.status` 为 `succeeded`，再读取 `item.result`。
 
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| `POST` | `/api/v2/research/public-web` | 根据查询词搜索公开网页资料。 |
-| `POST` | `/api/v2/research/contacts` | 根据企业官网域名搜索联系人。 |
-
-<CardGroup cols={2}>
-  <Card title="公开网页研究" icon="globe" href="/cn/api/v2/research-public-web">
-    根据查询词搜索公开网页资料并返回摘要。
-  </Card>
-
-  <Card title="企业联系人搜索" icon="address-book" href="/cn/api/v2/research-contacts">
-    根据已确认的企业官网域名搜索联系人。
-  </Card>
-</CardGroup>
+表格调研返回 `run.id`。将它传给[查询调研结果](/cn/api/v2/workflow-research-get)，并设置 `view=results`。

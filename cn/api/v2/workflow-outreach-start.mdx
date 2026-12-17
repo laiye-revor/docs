@@ -24,7 +24,7 @@ keywords:
 ## 路径参数
 
 <ParamField path="websetId" type="string" required>
-  表格 UUID。
+  从[潜客名单](/cn/api/v2/websets-list)复制这份名单的 `items[].id`。
 </ParamField>
 
 ## 请求体
@@ -45,14 +45,14 @@ keywords:
 ```
 
 <ParamField body="agent_id" type="string" required>
-  触达智能体 UUID。
+  从[智能体列表](/cn/api/v2/agents-list)复制负责发送消息的智能体 ID。
 </ParamField>
 
 <ParamField body="start_request_id" type="string" required>
-  本次启动请求 UUID。
+  由调用方为每次新启动生成一个 UUID。原样重试同一次启动时复用它。
 </ParamField>
 
-<ParamField body="expected_owner_agent_id" type="string">
+<ParamField body="expected_owner_agent_id" type="string" required>
   必须与实际 GET 返回的 `owner_agent_id` 一致。无归属时传 `null`。
 </ParamField>
 

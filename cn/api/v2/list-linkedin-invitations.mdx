@@ -1,26 +1,60 @@
 ---
 title: "列出已发邀请"
+description: "查看当前 LinkedIn 账号已发出的好友邀请，避免再次邀请同一个人。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/invitations/list"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-列出所选账号已发出的好友邀请。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.social:read` · [MCP · `revor_list_linkedin_invitations`](/mcp/cn/tools)
+用 `invited_user_public_id` 或 `invited_user_id` 核对邀请对象。想确认对方是否已成为好友，请[查看当前关系](/cn/api/v2/get-linkedin-relationship)。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.social:read`
 
-翻页时保持筛选条件不变，将 `next_cursor` 传入 `cursor`。
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "invited_user_public_id": "alex-example"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  每页请求的结果数，可填 1 到 50。
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  首次查询省略。翻页时保持账号和筛选条件不变，原样传入 `next_cursor`。没有游标时结束。
 </ParamField>
+
+[MCP · `revor_list_linkedin_invitations`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/invitations/list" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "limit": 20
+}'
+```
+
+</RequestExample>

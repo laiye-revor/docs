@@ -1,16 +1,52 @@
 ---
-title: "列出实时邮箱文件夹"
+title: "列出邮箱文件夹"
+description: "查出邮箱中实际可搜索的文件夹名称，例如收件箱或归档目录。"
 api: "POST https://revor.ai/api/v2/connect/email/folders"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-通过 IMAP 实时返回文件夹 items，选择 mailbox 搜索邮件。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.imap_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.messages:read` · [MCP · `revor_list_email_folders`](/mcp/cn/tools)
+选择 `selectable=true` 的文件夹，将它的 `path` 原样作为 `mailbox` 传给[搜索实时邮箱](/cn/api/v2/search-email)。不同邮箱服务商的文件夹名称可能不同。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.messages:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "path": "INBOX",
+      "selectable": true
+    }
+  ],
+  "source": "imap_live"
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
+
+[MCP · `revor_list_email_folders`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/email/folders" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381"
+}'
+```
+
+</RequestExample>

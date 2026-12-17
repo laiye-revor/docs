@@ -1,52 +1,94 @@
 ---
 title: "Search live email"
+description: "Find an email by sender, subject or delivery date directly in the mailbox, even before Revor syncs it."
 api: "POST https://revor.ai/api/v2/connect/email/search"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Use next_before_uid with uidvalidity for the next page, even when items is empty. Restart on mailbox identity changes. The end date is exclusive.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.imap_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.messages:read` · [MCP · `revor_search_email`](/mcp/tools)
+Pick a [folder](/api/v2/list-email-folders). To [read a message](/api/v2/read-email), keep its `uid` together with `mailbox` and `uidvalidity`. For older results send `next_before_uid` as `before_uid` with the same `uidvalidity`. An empty page may still have a cursor. Stop when the cursor is `null`.
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.messages:read`
+
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "mailbox": "INBOX",
+  "uidvalidity": "17355",
+  "items": [
+    {
+      "uid": 214,
+      "subject": "Quote",
+      "unread": true
+    }
+  ],
+  "next_before_uid": null
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
 <ParamField body="mailbox" type="string" required>
-  INBOX
+  Use the exact `path` from [Email folders](/api/v2/list-email-folders), such as `INBOX`.
 </ParamField>
 
 <ParamField body="since" type="string">
-  YYYY-MM-DD
+  Include messages delivered on or after this date, for example `2026-12-01`.
 </ParamField>
 
 <ParamField body="before" type="string">
-  YYYY-MM-DD
+  Exclude this date and later messages. Use `YYYY-MM-DD`.
 </ParamField>
 
 <ParamField body="from" type="string">
-  1–320
+  Filter by sender, up to 320 characters.
 </ParamField>
 
 <ParamField body="subject" type="string">
-  1–300
+  Search the subject line with up to 300 characters.
 </ParamField>
 
 <ParamField body="unread" type="boolean">
-  Filter by read status.
+  Set to `true` to show only unread results. Omit for all.
 </ParamField>
 
 <ParamField body="before_uid" type="integer">
-  next_before_uid
+  Use the previous `next_before_uid` with `uidvalidity` to search older mail.
 </ParamField>
 
 <ParamField body="uidvalidity" type="string">
-  IMAP UIDVALIDITY (string)
+  Mailbox version from search. Keep it as a string and use it with the matching UID.
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  Results per page, from 1 to 50.
 </ParamField>
+
+[MCP · `revor_search_email`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/email/search" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "mailbox": "INBOX",
+  "subject": "Quote",
+  "limit": 10
+}'
+```
+
+</RequestExample>

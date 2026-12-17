@@ -1,24 +1,59 @@
 ---
-title: "获取用户资料和关系"
+title: "查看个人资料与好友关系"
+description: "发邀请前查看对方的职位、公司和好友关系，避免重复邀请。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/relationship"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-使用公开标识或服务商 ID，返回 item 和 section。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.social:read` · [MCP · `revor_get_linkedin_relationship`](/mcp/cn/tools)
+先从[人物搜索](/cn/api/v2/search-linkedin-people)选人。`is_relationship=true` 表示已是好友。[发送邀请](/cn/api/v2/invite-linkedin-connection)前还要看 `pending_invitation` 是否已有待处理邀请。缺少这些字段时请到 LinkedIn 核实。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.social:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "item": {
+    "public_identifier": "alex-example",
+    "is_relationship": false,
+    "pending_invitation": false
+  }
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="identifier" type="string" required>
-  public_identifier / provider_id
+  填写[人物搜索](/cn/api/v2/search-linkedin-people)返回的 `public_identifier` 或 `provider_id`，请勿填写个人主页网址。
 </ParamField>
 
-<ParamField body="section" type="string">
-  `*_preview` / about / experience / education
+<ParamField body="section" type="string" default="*_preview">
+  `*_preview` 查看概要，`about` 查看简介，`experience` 查看工作经历，`education` 查看教育经历。
 </ParamField>
+
+[MCP · `revor_get_linkedin_relationship`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/relationship" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "identifier": "alex-example"
+}'
+```
+
+</RequestExample>

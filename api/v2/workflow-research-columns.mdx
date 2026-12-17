@@ -24,7 +24,7 @@ List the existing research column keys for a table. Use the returned field keys 
 ## Path parameters
 
 <ParamField path="websetId" type="string" required>
-  Table UUID.
+  Use `items[].id` from [Prospect lists](/api/v2/websets-list).
 </ParamField>
 
 ## Response
@@ -34,4 +34,21 @@ Returns research column definitions, including standard and custom field keys. U
 ```bash cURL
 curl -X GET "https://revor.ai/api/v2/websets/{websetId}/research/columns" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
+```
+
+## Example result
+
+To [read contacts](/api/v2/workflow-contacts-get), use `snovio_key_contacts` as `fieldKey`. The label is for display.
+
+Selected fields from a sample response.
+
+```json
+{
+  "items": [
+    {
+      "field_key": "snovio_key_contacts",
+      "label": "Key contacts"
+    }
+  ]
+}
 ```

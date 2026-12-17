@@ -1,32 +1,68 @@
 ---
 title: "发送好友邀请"
+description: "向指定用户发送 LinkedIn 好友邀请，可以附上一段简短的自我介绍。"
 api: "POST https://revor.ai/api/v2/connect/linkedin/invitations"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-按公开标识或服务商用户 ID 发送邀请，可附言。
+<Warning>对方会收到来自所选账号的好友邀请。请先核对对方的个人资料和邀请附言。</Warning>
 
-所需权限 `connect.social:write + outreach.jobs:read` · [MCP · `revor_invite_linkedin_connection`](/mcp/cn/tools)
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.linkedin_social_write` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+先核对[好友关系](/cn/api/v2/get-linkedin-relationship)和[已发邀请](/cn/api/v2/list-linkedin-invitations)。邀请处理完成后，对方仍需接受邀请才能成为好友。
 
-<Warning>该操作可能实际联系客户。提交前请确认账号、目标与内容。</Warning>
+所需权限 `connect.social:write` 和 `outreach.jobs:read`
+
+运行示例前，将 `REVOR_API_KEY` 设为你的密钥，`IDEMPOTENCY_KEY` 设为本次请求的唯一标识。仅在原样重试时复用该标识。
+
+## 响应示例
+
+下面是提交请求后收到的响应。
+
+```json
+{
+  "item": {
+    "id": "6200e286-9550-43e4-b651-f0273d912386",
+    "status": "queued"
+  }
+}
+```
+
+HTTP `202` 表示已受理。用 `item.id` [查询任务](/cn/api/v2/jobs)。当 `item.status` 为 `succeeded` 时，继续检查 `item.result.status` 是否为 `completed`。如果看到 `pending_confirmation` 或 `outcome_unknown`，请先到 LinkedIn 核实，避免重复操作。
+
+## 请求参数
 
 <ParamField header="Idempotency-Key" type="string" required>
-  仅在原样重试时复用，最长 200 个字符。
+  每次新操作使用唯一的键，最长 200 个字符。仅在原样重试同一请求时复用。
 </ParamField>
 
-使用 `item.id` [查询任务](/cn/api/v2/jobs)。检查 `result.status`，状态为 `pending_confirmation` 或 `outcome_unknown` 时禁止自动重发。
-
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="identifier" type="string" required>
-  public_identifier / provider_id
+  填写[人物搜索](/cn/api/v2/search-linkedin-people)返回的 `public_identifier` 或 `provider_id`，请勿填写个人主页网址。
 </ParamField>
 
 <ParamField body="message" type="string">
-  0–200
+  好友邀请附言，最多 200 个字符。
 </ParamField>
+
+[MCP · `revor_invite_linkedin_connection`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/invitations" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Idempotency-Key: $IDEMPOTENCY_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "identifier": "alex-example",
+  "message": "你好，读了你关于包装的帖子，希望能继续交流。"
+}'
+```
+
+</RequestExample>

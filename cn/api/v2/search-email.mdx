@@ -1,52 +1,94 @@
 ---
-title: "搜索实时邮箱"
+title: "搜索邮箱中的邮件"
+description: "直接在邮箱里按发件人、主题或收信日期搜索，尚未同步到 Revor 的邮件也能查。"
 api: "POST https://revor.ai/api/v2/connect/email/search"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-即使 items 为空也要检查 next_before_uid，配合 uidvalidity 翻页。邮箱标识变化时重新查询。结束日期当天不包含在内。
+先在[已连接账号](/cn/api/v2/connect-accounts)中选择一个连接正常、`native_capabilities.imap_read` 为 `true` 的账号，用它的 `account_id` 替换示例值。
 
-所需权限 `connect.messages:read` · [MCP · `revor_search_email`](/mcp/cn/tools)
+先选[邮箱文件夹](/cn/api/v2/list-email-folders)。要[查看正文](/cn/api/v2/read-email)，请同时保留这封邮件的 `uid`、文件夹名和 `uidvalidity`。继续查更早的邮件时，将 `next_before_uid` 作为 `before_uid`，并带上同一份 `uidvalidity`。即使本页为空，也要等游标为 `null` 才结束。
 
-选择有效的[已连接账号](/cn/api/v2/connect-accounts)，检查 `native_capabilities`。
+所需权限 `connect.messages:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "mailbox": "INBOX",
+  "uidvalidity": "17355",
+  "items": [
+    {
+      "uid": 214,
+      "subject": "报价",
+      "unread": true
+    }
+  ],
+  "next_before_uid": null
+}
+```
+
+## 请求参数
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
 <ParamField body="mailbox" type="string" required>
-  INBOX
+  使用[邮箱文件夹](/cn/api/v2/list-email-folders)返回的 `path` 原值，例如 `INBOX`。
 </ParamField>
 
 <ParamField body="since" type="string">
-  YYYY-MM-DD
+  起始收信日期，含当天，例如 `2026-12-01`。
 </ParamField>
 
 <ParamField body="before" type="string">
-  YYYY-MM-DD
+  只查此日期之前的邮件，不含当天。格式为 `YYYY-MM-DD`。
 </ParamField>
 
 <ParamField body="from" type="string">
-  1–320
+  按发件人过滤，最多 320 个字符。
 </ParamField>
 
 <ParamField body="subject" type="string">
-  1–300
+  邮件主题关键词，最多 300 个字符。
 </ParamField>
 
 <ParamField body="unread" type="boolean">
-  按已读状态筛选。
+  传 `true` 只查询未读内容，省略时不限已读状态。
 </ParamField>
 
 <ParamField body="before_uid" type="integer">
-  next_before_uid
+  查询更早来信时传入上一页的 `next_before_uid`，必须同时传 `uidvalidity`。
 </ParamField>
 
 <ParamField body="uidvalidity" type="string">
-  IMAP UIDVALIDITY (string)
+  搜索结果里的邮箱版本标识，请按字符串传入，和同一次查询的邮件编号配套使用。
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  每页请求的结果数，可填 1 到 50。
 </ParamField>
+
+[MCP · `revor_search_email`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/email/search" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "mailbox": "INBOX",
+  "subject": "报价",
+  "limit": 10
+}'
+```
+
+</RequestExample>

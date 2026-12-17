@@ -1,26 +1,60 @@
 ---
 title: "List sent invitations"
+description: "Review invitations sent by your LinkedIn account before sending another one."
 api: "POST https://revor.ai/api/v2/connect/linkedin/invitations/list"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-List invitations sent from the selected account.
+Choose an active [connected account](/api/v2/connect-accounts) with `native_capabilities.linkedin_social_read` set to `true`. Replace the sample `account_id` with its ID.
 
-Required access `connect.social:read` · [MCP · `revor_list_linkedin_invitations`](/mcp/tools)
+Match `invited_user_public_id` or `invited_user_id` to the person you searched for. To check whether they are now a connection, [look up the relationship](/api/v2/get-linkedin-relationship).
 
-Select an active [connected account](/api/v2/connect-accounts) and check `native_capabilities`.
+Required access `connect.social:read`
 
-Pass `next_cursor` as `cursor` with unchanged filters for the next page.
+Set `REVOR_API_KEY` to your API key before running the example.
+
+## Example response
+
+Example response, showing selected fields only.
+
+```json
+{
+  "items": [
+    {
+      "invited_user_public_id": "alex-example"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+## Request parameters
 
 <ParamField body="account_id" type="string" required>
-  UUID
+  Copy `account_id` from [Connected accounts](/api/v2/connect-accounts).
 </ParamField>
 
-<ParamField body="limit" type="integer">
-  1–50 (20)
+<ParamField body="limit" type="integer" default="20">
+  Results per page, from 1 to 50.
 </ParamField>
 
 <ParamField body="cursor" type="string">
-  next_cursor
+  Omit on the first request. Pass `next_cursor` unchanged with the same account and filters until it is empty.
 </ParamField>
+
+[MCP · `revor_list_linkedin_invitations`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/connect/linkedin/invitations/list" \
+  -H "Authorization: Bearer $REVOR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "account_id": "6200e286-9550-43e4-b651-f0273d912381",
+  "limit": 20
+}'
+```
+
+</RequestExample>

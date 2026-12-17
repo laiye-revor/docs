@@ -109,4 +109,30 @@ curl -X POST "https://revor.ai/api/v2/search/companies" \
 
 ## MCP
 
-`revor_search_companies` 使用相同参数并增加 `idempotency_key`。工具可能直接返回终态，否则按 `next_action` 调用 `revor_get_job`。不要重复创建任务来检查进度。
+`revor_quick_search_companies` 使用相同参数并增加 `idempotency_key`。工具可能直接返回终态，否则按 `next_action` 调用 `revor_get_job`。不要重复创建任务来检查进度。
+
+## 如何使用结果
+
+[查询任务](/cn/api/v2/jobs)成功后，候选结果在 `item.result.items`，实际返回数量看 `returned_count`。需要长期保存并评分时，请[创建潜客名单](/cn/api/v2/websets-create)。
+
+以下示例仅展示关键字段。
+
+```json
+{
+  "item": {
+    "status": "succeeded",
+    "result": {
+      "returned_count": 1,
+      "items": [
+        {
+          "target_kind": "company",
+          "entity": {
+            "name": "Example Packaging",
+            "website": "https://example.com"
+          }
+        }
+      ]
+    }
+  }
+}
+```

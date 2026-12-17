@@ -1,22 +1,54 @@
 ---
-title: "查看已同步来信"
+title: "查看已同步的来信"
+description: "查看某个邮箱已经同步到 Revor 的来信，最新的排在前面。"
 api: "GET https://revor.ai/api/v2/outreach/inbound-emails"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-按最新优先读取 items 中的已同步来信，使用 next_page 翻页。未同步邮件请使用实时邮箱搜索。
+从[已连接账号](/cn/api/v2/connect-accounts)复制邮箱的 `account_id`。即使来信还没有关联会话，也能在这里查看主题和正文。如果邮箱里有某封邮件，这里却找不到，请[直接搜索邮箱](/cn/api/v2/search-email)。
 
-所需权限 `outreach.conversations:read` · [MCP · `revor_list_inbound_email`](/mcp/cn/tools)
+所需权限 `outreach.conversations:read`
+
+运行示例前，请将 `REVOR_API_KEY` 设为你的 API 密钥。
+
+## 响应示例
+
+以下示例只展示关键字段。
+
+```json
+{
+  "items": [
+    {
+      "subject": "报价",
+      "text_content": "请问 500 件的报价是多少？"
+    }
+  ],
+  "next_page": null
+}
+```
+
+## 请求参数
 
 <ParamField query="account_id" type="string" required>
-  UUID
+  从[已连接账号](/cn/api/v2/connect-accounts)复制 `account_id`，请勿填写邮箱地址或账号名称。
 </ParamField>
 
-<ParamField query="page" type="integer">
-  1–100000
+<ParamField query="page" type="integer" default="1">
+  首次从第 1 页开始，下一次传入 `next_page` 的值，返回 `null` 时结束。最大页码 100000。
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–100 (30)
+<ParamField query="limit" type="integer" default="30">
+  每页请求的结果数，可填 1 到 100。
 </ParamField>
+
+[MCP · `revor_list_inbound_email`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/outreach/inbound-emails?account_id=6200e286-9550-43e4-b651-f0273d912381&limit=10" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

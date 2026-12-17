@@ -10,7 +10,7 @@ keywords:
   - "列出智能体"
 ---
 
-分页读取当前用户的智能体摘要，返回智能体列表、总数及分页信息。
+要[查看智能体配置](/cn/api/v2/agents-get)，请在列表里按名称找到目标智能体，把它的 `items[].id` 填入详情接口的路径。
 
 使用每个智能体的 `links.detail` 或 `links.detail_zh` 打开配置页面。
 
@@ -90,4 +90,4 @@ curl -X GET "https://revor.ai/api/v2/agents?page=1&limit=20&status=active" \
 ## 行为说明
 
 - 资源只限 API Key 所属用户。
-- 默认用户 Key 随滚动 preset 获得这些权限；只读 preset 仅获得 `agents:read`，显式拒绝权限继续生效。
+- 操作前可[检查密钥权限](/cn/api/v2/whoami)。只读密钥可以查看智能体，不能修改配置。
