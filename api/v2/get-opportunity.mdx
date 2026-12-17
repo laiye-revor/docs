@@ -1,28 +1,75 @@
 ---
 title: "Get an opportunity"
+description: "Read the latest customer reply and see whether the AI recommends following up."
 api: "GET https://revor.ai/api/v2/opportunities/{conversationId}"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Use conversation_id from the list. Read item.summary, tags, score, analyzed_at, analysis_status and latest_reply_preview. Use messages_url with outreach.conversations:read for full messages. Missing or inaccessible conversations return 404.
+Start with [List opportunities](/api/v2/list-opportunities). Copy `conversation_id` from the conversation you want to review and use it as `{conversationId}` in the URL. You only need the conversation ID.
 
-Required access `opportunities:read` · [MCP · `revor_get_opportunity`](/mcp/tools)
+## Request parameters
+
+Your API key needs `opportunities:read`.
 
 <ParamField path="conversationId" type="string" required>
-  UUID
+  The UUID from `items[].conversation_id`. Replace the sample ID in the cURL request with your own.
 </ParamField>
 
-<ParamField query="locale" type="string">
-  en / zh
+<ParamField query="locale" type="string" default="en">
+  Choose `en` or `zh` for the summary and tags. The reply preview stays in the customer's language.
 </ParamField>
 
-## Example request
+## Read the response
 
-Set `CONVERSATION_ID` to the `conversation_id` from [List opportunities](/api/v2/list-opportunities).
+In this example, a customer asked about price and delivery. Here are the relevant fields from the response.
 
-```bash
-curl "https://revor.ai/api/v2/opportunities/$CONVERSATION_ID?locale=en" -H "Authorization: Bearer $REVOR_API_KEY"
+```json
+{
+  "item": {
+    "conversation_id": "6200e286-9550-43e4-b651-f0273d91238a",
+    "channel": "email",
+    "analysis_status": "completed",
+    "disposition": "follow_up",
+    "latest_reply_preview": "Could you send a quote for 500 units? Can you deliver next month?",
+    "summary": "The customer asked for a quote for 500 units and wants delivery next month.",
+    "tags": [
+      "Pricing",
+      "Delivery"
+    ],
+    "analyzed_at": "2026-12-16T10:15:00+08:00"
+  },
+  "messages_url": "/api/v2/outreach/conversations/6200e286-9550-43e4-b651-f0273d91238a/messages"
+}
 ```
 
-To read the original messages, use [Read conversation messages](/api/v2/read-outreach-conversation).
+The customer’s own words appear in `item.latest_reply_preview` (up to 500 characters). The AI summary and tags help you spot the request for a quote. Here, `follow_up` means the conversation is worth following up on. Reading this record sends no message.
+
+### Is the assessment current?
+
+Check `item.analysis_status` before using the recommendation.
+
+| Status | What it means |
+| --- | --- |
+| `completed` | The assessment covers the latest reply. Check `disposition` for the recommendation. |
+| `pending` | No assessment is available yet. |
+| `stale` | The customer replied after the last analysis. Read the new reply before deciding what to do. |
+
+For `pending` and `stale`, the recommendation, score, summary and tags are `null`. Only `disposition=no_signal` means the analysis found no signal. `analyzed_at` records the last analysis time.
+
+## Read the full conversation
+
+Append `messages_url` to `https://revor.ai` and send a GET request with a key that has `outreach.conversations:read`. See [Read conversation messages](/api/v2/read-outreach-conversation) for pagination.
+
+If the detail request returns `404`, check that the same key can still find the conversation in [List opportunities](/api/v2/list-opportunities).
+
+[MCP tool · `revor_get_opportunity`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/opportunities/6200e286-9550-43e4-b651-f0273d91238a?locale=en" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

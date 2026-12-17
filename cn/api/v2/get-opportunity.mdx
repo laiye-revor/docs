@@ -1,28 +1,75 @@
 ---
 title: "获取商机详情"
+description: "查看客户最近一次回复，了解客户想要什么，以及是否值得跟进。"
 api: "GET https://revor.ai/api/v2/opportunities/{conversationId}"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-使用列表中的 conversation_id。查看 item 内的 summary、tags、score、analyzed_at、analysis_status 和 latest_reply_preview。使用 messages_url 读取完整消息需另有 outreach.conversations:read 权限。商机不存在或不可访问时返回 404。
+先调用[获取商机列表](/cn/api/v2/list-opportunities)，找到你想查看的那条会话。把它的 `conversation_id` 填到请求地址的 `{conversationId}` 位置。商机和会话共用这一个 ID。
 
-所需权限 `opportunities:read` · [MCP · `revor_get_opportunity`](/mcp/cn/tools)
+## 请求参数
+
+API 密钥需要 `opportunities:read` 权限。
 
 <ParamField path="conversationId" type="string" required>
-  UUID
+  会话 ID，格式为 UUID。请用列表返回的 `items[].conversation_id` 替换请求示例中的 ID。
 </ParamField>
 
-<ParamField query="locale" type="string">
-  en / zh
+<ParamField query="locale" type="string" default="en">
+  传 `zh` 获取中文摘要和标签，传 `en` 获取英文。客户回复预览保留原文。
 </ParamField>
 
-## 请求示例
+## 怎么看返回结果
 
-将 `CONVERSATION_ID` 设为[商机列表](/cn/api/v2/list-opportunities)返回的 `conversation_id`。
+假设客户发来一封询价邮件，想知道下个月能否交货。下面是响应中的关键字段。
 
-```bash
-curl "https://revor.ai/api/v2/opportunities/$CONVERSATION_ID?locale=zh" -H "Authorization: Bearer $REVOR_API_KEY"
+```json
+{
+  "item": {
+    "conversation_id": "6200e286-9550-43e4-b651-f0273d91238a",
+    "channel": "email",
+    "analysis_status": "completed",
+    "disposition": "follow_up",
+    "latest_reply_preview": "请发一份 500 件的报价单。下个月能交货吗？",
+    "summary": "客户询价 500 件，希望下个月交货。",
+    "tags": [
+      "询价",
+      "交期"
+    ],
+    "analyzed_at": "2026-12-16T10:15:00+08:00"
+  },
+  "messages_url": "/api/v2/outreach/conversations/6200e286-9550-43e4-b651-f0273d91238a/messages"
+}
 ```
 
-如需查看原始消息，请调用[读取会话消息](/cn/api/v2/read-outreach-conversation)。
+这条商机值得跟进。客户原话在 `item.latest_reply_preview` 中，最多显示 500 个字符。`summary` 和 `tags` 是 AI 整理的摘要和标签。`follow_up` 表示建议跟进，查询详情不会自动给客户发消息。
+
+### 分析结果是否包含最新回复？
+
+先看 `item.analysis_status`，再决定能否使用跟进建议。
+
+| 状态 | 含义 |
+| --- | --- |
+| `completed` | 已分析最新回复，可查看 `disposition` 中的跟进建议。 |
+| `pending` | 还没有分析结果。 |
+| `stale` | 上次分析后客户又发来了消息，请先查看最新回复。 |
+
+当状态为 `pending` 或 `stale` 时，跟进建议、评分、摘要和标签都为 `null`。只有 `disposition` 明确返回 `no_signal`，才表示分析后暂未发现商机信号。`analyzed_at` 是上次分析的时间。
+
+## 如何查看完整对话？
+
+将 `messages_url` 拼到 `https://revor.ai` 后面，使用具有 `outreach.conversations:read` 权限的密钥发起 GET 请求。翻页方法见[读取会话消息](/cn/api/v2/read-outreach-conversation)。
+
+如果查询商机详情时返回 `404`，请用同一把密钥重新查询[商机列表](/cn/api/v2/list-opportunities)，确认这条会话仍然可见。
+
+[MCP 工具 · `revor_get_opportunity`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/opportunities/6200e286-9550-43e4-b651-f0273d91238a?locale=zh" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

@@ -1,58 +1,92 @@
 ---
 title: "List opportunities"
+description: "Find customer replies worth following up on and get the conversation ID for each opportunity."
 api: "GET https://revor.ai/api/v2/opportunities"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-Read items, total, counts and scope. Pass next_page as page until null. Counts use all matching conversations before pagination. Pending counts include stale assessments. Only conversations with Revor participation and a customer reply qualify.
+This list includes conversations where Revor participated and a customer replied. Your API key needs `opportunities:read`.
 
-Required access `opportunities:read` · [MCP · `revor_list_opportunities`](/mcp/tools)
+## Find customers worth following up with
 
-Dates include both endpoints in Asia/Shanghai and refer to the latest customer message. Omit dates for all history. A pending or stale assessment has no current conclusion.
+Set `disposition=follow_up` to see conversations recommended for follow-up. Omit the date filters to search all history. In this example, one conversation matches. The response is abbreviated.
 
-```bash
-curl "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=en" -H "Authorization: Bearer $REVOR_API_KEY"
+```json
+{
+  "items": [
+    {
+      "conversation_id": "6200e286-9550-43e4-b651-f0273d91238a",
+      "channel": "email",
+      "analysis_status": "completed",
+      "disposition": "follow_up",
+      "latest_reply_preview": "Could you send a quote for 500 units? Can you deliver next month?"
+    }
+  ],
+  "total": 1,
+  "next_page": null
+}
 ```
 
-Use `items[].conversation_id` to [read the saved assessment](/api/v2/get-opportunity). Keep your filters unchanged when passing `next_page` as `page`. Stop when `next_page` is `null`.
+The customer asked for a quote. Copy `items[0].conversation_id` into [Get an opportunity](/api/v2/get-opportunity) to see the summary and tags. If `items` is empty, remove the filters to check for other replies.
 
-<ParamField query="channel" type="string">
-  email / linkedin / whatsapp
-</ParamField>
+## Filters
 
-<ParamField query="agent_id" type="string">
-  UUID
-</ParamField>
-
-<ParamField query="account_id" type="string">
-  UUID
-</ParamField>
-
-<ParamField query="date_from" type="string">
-  YYYY-MM-DD
-</ParamField>
-
-<ParamField query="date_to" type="string">
-  YYYY-MM-DD
-</ParamField>
+All parameters are optional.
 
 <ParamField query="disposition" type="string">
-  `follow_up` for conversations worth following up, `initial_signal` for early interest, or `no_signal` for no current signal.
+  Use `follow_up` for conversations worth pursuing, `initial_signal` for early interest, or `no_signal` for no current signal.
 </ParamField>
 
 <ParamField query="analysis_status" type="string">
-  `pending` awaits analysis, `stale` has a newer reply, and `completed` has a current assessment.
+  Use `completed` for current assessments, `pending` for replies awaiting analysis, or `stale` for conversations with a newer reply.
 </ParamField>
 
-<ParamField query="page" type="integer">
-  1–100000
+<ParamField query="channel" type="string">
+  Filter by `email`, `linkedin` or `whatsapp`.
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–50 (20)
+<ParamField query="agent_id" type="string">
+  Agent UUID from [List agents](/api/v2/agents-list).
 </ParamField>
 
-<ParamField query="locale" type="string">
-  en / zh
+<ParamField query="account_id" type="string">
+  Use the UUID from [Connected accounts](/api/v2/connect-accounts). Includes conversations before reconnection.
 </ParamField>
+
+<ParamField query="date_from" type="string">
+  Earliest date of the latest customer reply, inclusive. Use `YYYY-MM-DD` in Shanghai time.
+</ParamField>
+
+<ParamField query="date_to" type="string">
+  Latest date, inclusive. Use `YYYY-MM-DD` in Shanghai time.
+</ParamField>
+
+<ParamField query="locale" type="string" default="en">
+  Choose `zh` for Chinese summaries and tags or `en` for English.
+</ParamField>
+
+<ParamField query="page" type="integer" default="1">
+  Page number, from 1 to 100000.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Return 1 to 50 conversations per page.
+</ParamField>
+
+## Pagination and counts
+
+Keep the filters unchanged and pass `next_page` as `page` until `next_page` is `null`. The example above has no further pages.
+
+`total` and `counts` cover all matching conversations across pages. A customer with two conversations counts twice. `counts.pending` includes both `pending` and `stale`.
+
+[MCP tool · `revor_list_opportunities`](/mcp/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=en" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>

@@ -1,58 +1,92 @@
 ---
 title: "获取商机列表"
+description: "筛选值得跟进的客户回复，获取查看商机详情所需的会话 ID。"
 api: "GET https://revor.ai/api/v2/opportunities"
 authMethod: "bearer"
 playground: "simple"
 ---
 
-读取 items、total、counts 和 scope。将 next_page 传给 page 直到为空。按分页前所有匹配会话计数，待分析统计包含过期结果。仅包含 Revor 参与且客户已回复的会话。
+这里列出的是 Revor 参与过、且客户已经回复的会话。API 密钥需要 `opportunities:read` 权限。
 
-所需权限 `opportunities:read` · [MCP · `revor_list_opportunities`](/mcp/cn/tools)
+## 找出值得跟进的客户
 
-按上海时区客户最后来信日期筛选，含首尾两天。省略日期可查全部历史。待处理或过期的分析没有当前结论。
+如果你想先处理最有希望的回复，传入 `disposition=follow_up`。不传日期时，系统会搜索全部历史会话。假设只有一条会话符合条件，响应中的关键字段如下。
 
-```bash
-curl "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=zh" -H "Authorization: Bearer $REVOR_API_KEY"
+```json
+{
+  "items": [
+    {
+      "conversation_id": "6200e286-9550-43e4-b651-f0273d91238a",
+      "channel": "email",
+      "analysis_status": "completed",
+      "disposition": "follow_up",
+      "latest_reply_preview": "请发一份 500 件的报价单。下个月能交货吗？"
+    }
+  ],
+  "total": 1,
+  "next_page": null
+}
 ```
 
-将 `items[].conversation_id` 传给[商机详情接口](/cn/api/v2/get-opportunity)。翻页时保留原筛选条件，`next_page` 为 `null` 时结束。
+这位客户正在询价。复制 `items[0].conversation_id`，调用[获取商机详情](/cn/api/v2/get-opportunity)查看摘要和标签。如果 `items` 为空，可以先去掉筛选条件，查看是否有其他回复。
 
-<ParamField query="channel" type="string">
-  email / linkedin / whatsapp
-</ParamField>
+## 筛选条件
 
-<ParamField query="agent_id" type="string">
-  UUID
-</ParamField>
-
-<ParamField query="account_id" type="string">
-  UUID
-</ParamField>
-
-<ParamField query="date_from" type="string">
-  YYYY-MM-DD
-</ParamField>
-
-<ParamField query="date_to" type="string">
-  YYYY-MM-DD
-</ParamField>
+所有参数均可省略。
 
 <ParamField query="disposition" type="string">
-  `follow_up` 值得跟进，`initial_signal` 初步意向，`no_signal` 暂无信号。
+  按跟进建议筛选。`follow_up` 表示值得跟进，`initial_signal` 表示初步意向，`no_signal` 表示暂未发现商机信号。
 </ParamField>
 
 <ParamField query="analysis_status" type="string">
-  `pending` 待分析，`stale` 表示客户有更新的回复，`completed` 表示分析已完成。
+  按分析进度筛选。`completed` 已分析最新回复，`pending` 待分析，`stale` 表示上次分析后客户又发来了消息。
 </ParamField>
 
-<ParamField query="page" type="integer">
-  1–100000
+<ParamField query="channel" type="string">
+  只查看指定渠道的会话。可选 `email`、`linkedin` 或 `whatsapp`。
 </ParamField>
 
-<ParamField query="limit" type="integer">
-  1–50 (20)
+<ParamField query="agent_id" type="string">
+  按智能体筛选。使用[智能体列表](/cn/api/v2/agents-list)中的智能体 ID。
 </ParamField>
 
-<ParamField query="locale" type="string">
-  en / zh
+<ParamField query="account_id" type="string">
+  使用[已连接账号](/cn/api/v2/connect-accounts)返回的账号 ID。结果包含该账号重新连接前的会话。
 </ParamField>
+
+<ParamField query="date_from" type="string">
+  客户最后一次回复的起始日期，含当天。按上海时间填写，例如 `2026-12-01`。
+</ParamField>
+
+<ParamField query="date_to" type="string">
+  客户最后一次回复的截止日期，含当天。按上海时间填写，例如 `2026-12-16`。
+</ParamField>
+
+<ParamField query="locale" type="string" default="en">
+  摘要和标签的语言。中文传 `zh`，英文传 `en`。
+</ParamField>
+
+<ParamField query="page" type="integer" default="1">
+  页码，从 1 开始，最大为 100000。
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  每页返回的会话数，可选 1 到 50。
+</ParamField>
+
+## 翻页与统计
+
+如果 `next_page` 返回 `2`，下一次请求就传 `page=2`，其他筛选条件保持不变。示例中的 `next_page` 为 `null`，表示已经是最后一页。
+
+`total` 是符合条件的会话总数，`counts` 是这些会话的分类统计，均包含所有页。同一客户有两条会话就计为两条。`counts.pending` 同时包含待分析和分析已过期的会话。
+
+[MCP 工具 · `revor_list_opportunities`](/mcp/cn/tools)
+
+<RequestExample>
+
+```bash cURL
+curl -sS "https://revor.ai/api/v2/opportunities?disposition=follow_up&limit=20&locale=zh" \
+  -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+</RequestExample>
