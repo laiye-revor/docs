@@ -1,0 +1,38 @@
+---
+title: "Import questions as JSON"
+api: "POST https://revor.ai/api/v2/reception/import_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Append pairs to a table knowledge base without uploading a file. Each pair requires question and answer and can include category. Check ids before retrying to avoid duplicate entries.
+
+Permission `knowledge:write` · MCP `revor_import_knowledge_qa`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="pairs" type="object[]" required>
+  Each entry accepts question (1–1,000 characters), answer (1–10,000) and optional category (up to 32). 1–1000 entries.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "pairs": [
+    {
+      "question": "When does standard shipping arrive?",
+      "answer": "Standard delivery takes 3–5 business days."
+    }
+  ]
+}
+```
+
+## Response fields
+
+On success, check `ids`, `alt_questions` alongside `ok` and `request_id`.
+
+[Test knowledge retrieval](/api/v2/search-knowledge-base)

@@ -38,7 +38,7 @@ curl -X GET "https://revor.ai/api/v2/websets/{websetId}/research/columns" \
 
 ## Example result
 
-To [read contacts](/api/v2/workflow-contacts-get), use `snovio_key_contacts` as `fieldKey`. The label is for display.
+To [read contacts](/api/v2/workflow-contacts-get), use `key_contacts` as `fieldKey`. The label is for display.
 
 Selected fields from a sample response.
 
@@ -46,9 +46,18 @@ Selected fields from a sample response.
 {
   "items": [
     {
-      "field_key": "snovio_key_contacts",
+      "field_key": "key_contacts",
       "label": "Key contacts"
     }
   ]
 }
 ```
+
+Use public column keys in new requests and when reading results. Existing requests with older keys remain supported. Custom keys stay unchanged.
+
+| Column | Public key |
+| --- | --- |
+| Key contacts | `key_contacts` |
+| Work email | `work_email_lookup` |
+| Person email | `person_email_lookup` |
+| Person phone | `person_phone_lookup` |

@@ -1,0 +1,24 @@
+---
+title: "列出通知渠道"
+api: "POST https://revor.ai/api/v2/reception/list_notification_channels"
+authMethod: "bearer"
+playground: "simple"
+---
+
+读取不含凭据的通知渠道。将已启用的渠道 ID 填入 autoreply_stop_settings.notificationChannelIds。
+
+权限 `notifications:read` · MCP `revor_list_notification_channels`.
+
+提交空 JSON 对象。
+
+## 请求体示例
+
+```json
+{}
+```
+
+## 响应字段
+
+成功时查看 `items`。响应还包含 `ok` 和 `request_id`。
+
+[创建通知渠道](/cn/api/v2/create-notification-channel)

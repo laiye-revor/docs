@@ -1,0 +1,67 @@
+---
+title: "预览再激活消息"
+api: "POST https://revor.ai/api/v2/reception/preview_agent_reactivation"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用已保存且已启用的配置及最新版本。prior 按顺序提供此前每轮的模拟回复，首轮传空数组。预览不会发信。
+
+权限 `agents:write` · MCP `revor_preview_agent_reactivation`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="agent_id" type="string" required>
+  已保存的智能体 ID。
+</ParamField>
+
+<ParamField body="round" type="integer" required>
+  0–2.
+</ParamField>
+
+<ParamField body="version" type="integer" required>
+  从 get_agent_reactivation 复制 version。
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  `whatsapp`, `linkedin`.
+</ParamField>
+
+<ParamField body="recipient_name" type="string" required>
+  0–200 字符。
+</ParamField>
+
+<ParamField body="history" type="object[]" required>
+  按时间顺序提供 role（customer 或 agent）和 text。 1–40 项。
+</ParamField>
+
+<ParamField body="prior" type="string[]" required>
+  按轮次排列的字符串，每个前序轮次一条。 0–2 项。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "round": 0,
+  "version": 1,
+  "channel": "whatsapp",
+  "recipient_name": "Sample buyer",
+  "history": [
+    {
+      "role": "customer",
+      "text": "When does standard shipping arrive?"
+    },
+    {
+      "role": "agent",
+      "text": "Standard delivery takes 3–5 business days."
+    }
+  ],
+  "prior": []
+}
+```
+
+## 响应字段
+
+成功时查看 `body`, `attachments`。响应还包含 `ok` 和 `request_id`。
+
+[获取客户再激活配置](/cn/api/v2/get-agent-reactivation)

@@ -1,0 +1,28 @@
+---
+title: "List credit transactions"
+api: "GET https://revor.ai/api/v2/credits/transactions"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read signed changes to your credit balance, newest first. Times are UTC. For the current balance, see [Credits](/api/v2/credits).
+
+`billing.credits:read` · MCP `revor_list_credit_transactions`
+
+<ParamField query="page" type="integer">
+  Page number, starting at 1. Maximum 1,000,000.
+</ParamField>
+
+<ParamField query="page_size" type="integer">
+  1–50 entries. Defaults to 20.
+</ParamField>
+
+<ParamField query="include_detail" type="boolean">
+  Set to true to include linked usage and settlement details. Defaults to false.
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/credits/transactions?page=1&page_size=20&include_detail=true" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+Read `items[].reference`, `created_at`, `type` and signed `credits`. Increment page while `has_more` is true. An empty `detail` means no linked task is available. Check `phase`, `status`, `requested_units` and `billable_units`. A task can span several entries, so never add `task_final_credits` across rows.

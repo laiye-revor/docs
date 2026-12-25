@@ -1,0 +1,33 @@
+---
+title: "Delete a knowledge base"
+api: "POST https://revor.ai/api/v2/reception/delete_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Permanently delete the knowledge base and unlink it from agents. Verify the ID and obtain confirmation before setting confirm to true.
+
+Permission `knowledge:write` · MCP `revor_delete_knowledge_base`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="confirm" type="boolean" required>
+  `true`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "confirm": true
+}
+```
+
+## Response fields
+
+On success, check `deleted` alongside `ok` and `request_id`.
+
+[Get a knowledge base](/api/v2/get-knowledge-base)

@@ -1,0 +1,30 @@
+---
+title: "列出知识库"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_bases"
+authMethod: "bearer"
+playground: "simple"
+---
+
+分页获取知识库。将 items[].id 用作 kb_id，并把选中的 ID 加入智能体的 knowledge_settings.kb_ids。
+
+权限 `knowledge:read` · MCP `revor_list_knowledge_bases`.
+
+<ParamField body="page" type="integer">
+  默认值 `1`. 1–100000.
+</ParamField>
+
+<ParamField body="page_size" type="integer">
+  默认值 `20`. 1–100.
+</ParamField>
+
+## 请求体示例
+
+```json
+{}
+```
+
+## 响应字段
+
+成功时查看 `items`, `total`, `page`, `page_size`。响应还包含 `ok` 和 `request_id`。
+
+[查询知识库](/cn/api/v2/get-knowledge-base)

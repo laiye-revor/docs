@@ -1,0 +1,41 @@
+---
+title: "更新知识库"
+api: "POST https://revor.ai/api/v2/reception/update_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+至少修改一项。可重命名，或按原类型替换文本或网站来源。更改来源后需另行生成问答。
+
+权限 `knowledge:write` · MCP `revor_update_knowledge_base`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="name" type="string">
+  1–200 字符。
+</ParamField>
+
+<ParamField body="source_text" type="string">
+  40–200000 字符。
+</ParamField>
+
+<ParamField body="seed_urls" type="string[]">
+  1–50 项。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "name": "Shipping guide"
+}
+```
+
+## 响应字段
+
+成功时查看 `kb_id`。响应还包含 `ok` 和 `request_id`。
+
+[生成并发布问答](/cn/api/v2/generate-knowledge-qa)

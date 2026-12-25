@@ -42,6 +42,8 @@ curl --get \
   --data-urlencode "can_send=true"
 ```
 
+REST uses `provider: "third_party"` for third-party connections. MCP omits provider for these accounts. Select accounts by `native_capabilities` and connection state.
+
 ## Example response
 
 ```json 200

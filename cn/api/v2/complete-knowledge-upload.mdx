@@ -1,0 +1,33 @@
+---
+title: "校验并解析知识库文件"
+api: "POST https://revor.ai/api/v2/reception/complete_knowledge_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+PUT 成功后，向同一知识库提交票据并检查 item.parse_status。材料就绪后另行启动问答生成。
+
+权限 `knowledge:write` · MCP `revor_complete_knowledge_upload`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="ticket" type="string" required>
+  初始化上传时返回的私密票据。 0–5000 字符。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "ticket": "REPLACE_WITH_UPLOAD_TICKET"
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[生成并发布问答](/cn/api/v2/generate-knowledge-qa)

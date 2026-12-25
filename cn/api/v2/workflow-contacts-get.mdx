@@ -37,7 +37,7 @@ keywords:
 ## 支持的 fieldKey
 
 - `imported_contacts`
-- `snovio_key_contacts`
+- `key_contacts`
 - `company_social_contacts`
 - 实际自定义联系人列 key（可先查 [`/research/columns`](/cn/api/v2/workflow-research-columns)）
 
@@ -46,7 +46,7 @@ keywords:
 ## 各来源联系人字段格式
 
 <AccordionGroup>
-  <Accordion title="Snovio 联系人">
+  <Accordion title="关键联系人">
     - `email`
     - `firstName`
     - `lastName`
@@ -79,6 +79,6 @@ keywords:
 ## 请求示例
 
 ```bash cURL
-curl "https://revor.ai/api/v2/websets/webset-uuid/items/item-uuid/contacts/snovio_key_contacts" \
+curl "https://revor.ai/api/v2/websets/webset-uuid/items/item-uuid/contacts/key_contacts" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
 ```

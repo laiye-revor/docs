@@ -1,0 +1,28 @@
+---
+title: "获取客户再激活配置"
+api: "POST https://revor.ai/api/v2/reception/get_agent_reactivation"
+authMethod: "bearer"
+playground: "simple"
+---
+
+保存前读取当前 version 和 settings。当 template_required 为 true 时，使用返回的已批准模板 ID 绑定。
+
+权限 `agents:read` · MCP `revor_get_agent_reactivation`.
+
+<ParamField body="agent_id" type="string" required>
+  已保存的智能体 ID。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## 响应字段
+
+成功时查看 `version`, `settings`, `template_required`, `templates`。响应还包含 `ok` 和 `request_id`。
+
+[保存客户再激活配置](/cn/api/v2/update-agent-reactivation)

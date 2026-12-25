@@ -1,0 +1,33 @@
+---
+title: "Remove the first reply attachment"
+api: "POST https://revor.ai/api/v2/reception/remove_first_reply_attachment"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read the agent’s latest updated_at and check its current attachment before removal. Inspect the saved agent after the change.
+
+Permission `agents:write` · MCP `revor_remove_first_reply_attachment`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="expected_updated_at" type="string" required>
+  Copy item.updated_at from the latest agent read.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "expected_updated_at": "2026-12-01T08:30:00.000Z"
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[Prepare an agent attachment](/api/v2/initialize-agent-upload)

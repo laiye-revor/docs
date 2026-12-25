@@ -1,0 +1,43 @@
+---
+title: "确认智能体附件"
+api: "POST https://revor.ai/api/v2/reception/complete_agent_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+PUT 后沿用原 purpose 和票据。完成 first_reply 会立即保存并启用附件，返回 item。选择 reactivation 时将返回的 attachment 加入轮次再保存配置。
+
+权限 `agents:write` · MCP `revor_complete_agent_upload`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="agent_id" type="string" required>
+  已保存的智能体 ID。
+</ParamField>
+
+<ParamField body="expected_updated_at" type="string" required>
+  从最新智能体详情复制 item.updated_at。
+</ParamField>
+
+<ParamField body="purpose" type="string" required>
+  `first_reply`, `reactivation`.
+</ParamField>
+
+<ParamField body="ticket" type="string" required>
+  初始化上传时返回的私密票据。 0–5000 字符。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "expected_updated_at": "2026-12-01T08:30:00.000Z",
+  "purpose": "first_reply",
+  "ticket": "REPLACE_WITH_UPLOAD_TICKET"
+}
+```
+
+## 响应字段
+
+成功时查看 `item / attachment`。响应还包含 `ok` 和 `request_id`。
+
+[移除首次回复附件](/cn/api/v2/remove-first-reply-attachment) · [保存客户再激活配置](/cn/api/v2/update-agent-reactivation)

@@ -1,0 +1,30 @@
+---
+title: "Generate and publish answers"
+api: "POST https://revor.ai/api/v2/reception/generate_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Start generation from saved sources after confirming that published answers may be replaced. Check status and poll the knowledge job with kb_id and job_id. A job ID alone does not guarantee publication.
+
+Permission `knowledge:write` · MCP `revor_generate_knowledge_qa`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+Use a text or website source, or a document source with at least one uploaded material. For a table, [import JSON pairs](/api/v2/import-knowledge-qa) directly.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## Response fields
+
+On success, check `job_id`, `status` alongside `ok` and `request_id`.
+
+[Check knowledge generation](/api/v2/get-knowledge-job)

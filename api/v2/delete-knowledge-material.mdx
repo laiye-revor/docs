@@ -1,0 +1,33 @@
+---
+title: "Delete a knowledge material"
+api: "POST https://revor.ai/api/v2/reception/delete_knowledge_material"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Remove one material from the source collection. Review existing answers separately because deleting the material leaves previously generated pairs in place.
+
+Permission `knowledge:write` · MCP `revor_delete_knowledge_material`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="material_id" type="string" required>
+  Use items[].id from list_knowledge_materials.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "material_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741"
+}
+```
+
+## Response fields
+
+On success, check `deleted` alongside `ok` and `request_id`.
+
+[List questions and answers](/api/v2/list-knowledge-qa)

@@ -1,0 +1,41 @@
+---
+title: "Test knowledge retrieval"
+api: "POST https://revor.ai/api/v2/reception/search_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Search published answers with a sample customer question. Inspect items and their scores. This test sends no messages and generates no new pairs.
+
+Permission `knowledge:read` · MCP `revor_search_knowledge_base`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="q" type="string" required>
+  Customer question to match against published answers. 1–2000 characters.
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–20.
+</ParamField>
+
+<ParamField body="locale" type="string">
+  `en`, `zh`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "q": "When does standard shipping arrive?"
+}
+```
+
+## Response fields
+
+On success, check `items` alongside `ok` and `request_id`.
+
+[Simulate an inbound message](/api/v2/preview-autoreply)

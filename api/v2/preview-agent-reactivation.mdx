@@ -1,0 +1,67 @@
+---
+title: "Preview a reactivation message"
+api: "POST https://revor.ai/api/v2/reception/preview_agent_reactivation"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use a saved enabled configuration and its latest version. Include one simulated reply per earlier round in prior. Use an empty array for round 0. The preview sends nothing.
+
+Permission `agents:write` · MCP `revor_preview_agent_reactivation`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="round" type="integer" required>
+  0–2.
+</ParamField>
+
+<ParamField body="version" type="integer" required>
+  Copy version from get_agent_reactivation.
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  `whatsapp`, `linkedin`.
+</ParamField>
+
+<ParamField body="recipient_name" type="string" required>
+  0–200 characters.
+</ParamField>
+
+<ParamField body="history" type="object[]" required>
+  Chronological messages with role (customer or agent) and text. 1–40 entries.
+</ParamField>
+
+<ParamField body="prior" type="string[]" required>
+  Ordered strings, one for each preceding round. 0–2 entries.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "round": 0,
+  "version": 1,
+  "channel": "whatsapp",
+  "recipient_name": "Sample buyer",
+  "history": [
+    {
+      "role": "customer",
+      "text": "When does standard shipping arrive?"
+    },
+    {
+      "role": "agent",
+      "text": "Standard delivery takes 3–5 business days."
+    }
+  ],
+  "prior": []
+}
+```
+
+## Response fields
+
+On success, check `body`, `attachments` alongside `ok` and `request_id`.
+
+[Get customer reactivation settings](/api/v2/get-agent-reactivation)

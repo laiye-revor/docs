@@ -1,0 +1,41 @@
+---
+title: "Update a knowledge base"
+api: "POST https://revor.ai/api/v2/reception/update_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Change the name or replace the matching source field for text or website. Supply at least one change. Regenerate answers separately after changing a source.
+
+Permission `knowledge:write` · MCP `revor_update_knowledge_base`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="name" type="string">
+  1–200 characters.
+</ParamField>
+
+<ParamField body="source_text" type="string">
+  40–200000 characters.
+</ParamField>
+
+<ParamField body="seed_urls" type="string[]">
+  1–50 entries.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "name": "Shipping guide"
+}
+```
+
+## Response fields
+
+On success, check `kb_id` alongside `ok` and `request_id`.
+
+[Generate and publish answers](/api/v2/generate-knowledge-qa)

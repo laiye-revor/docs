@@ -1,0 +1,52 @@
+---
+title: "预览通知"
+api: "POST https://revor.ai/api/v2/reception/preview_notification"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用虚构的智能体和联系人名称渲染示例。转人工或停止时可提供 reason。预览不会发送通知。
+
+权限 `notifications:read` · MCP `revor_preview_notification`.
+
+<ParamField body="type" type="string" required>
+  `new_lead`, `handoff`, `stop`, `max_turns`.
+</ParamField>
+
+<ParamField body="locale" type="string" required>
+  `en`, `zh`.
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  `linkedin`, `whatsapp`.
+</ParamField>
+
+<ParamField body="agent" type="string" required>
+  1–200 字符。
+</ParamField>
+
+<ParamField body="contact" type="string" required>
+  1–200 字符。
+</ParamField>
+
+<ParamField body="reason" type="string">
+  1–200 字符。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "type": "handoff",
+  "locale": "zh",
+  "channel": "whatsapp",
+  "agent": "OrbitDesk",
+  "contact": "Sample buyer"
+}
+```
+
+## 响应字段
+
+成功时查看 `sent`, `text`。响应还包含 `ok` 和 `request_id`。
+
+[发送测试通知](/cn/api/v2/test-notification-channel)

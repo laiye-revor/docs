@@ -1,0 +1,51 @@
+---
+title: "创建通知渠道"
+api: "POST https://revor.ai/api/v2/reception/create_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+确认目标后使用该服务对应的 Webhook 地址。请保密完整地址，响应不返回凭据。
+
+权限 `notifications:write` · MCP `revor_create_notification_channel`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="name" type="string" required>
+  1–200 字符。
+</ParamField>
+
+<ParamField body="webhook_url" type="string" required>
+  对应服务的私密 HTTPS 地址。 0–4096 字符。
+</ParamField>
+
+<ParamField body="provider" type="string" required>
+  `feishu_bot`, `wecom_bot`, `dingtalk_bot`, `custom_webhook`.
+</ParamField>
+
+<ParamField body="enabled" type="boolean">
+  `enabled`.
+</ParamField>
+
+<ParamField body="is_default" type="boolean">
+  `is_default`.
+</ParamField>
+
+<ParamField body="notification_language" type="string">
+  `zh`, `en`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "name": "OrbitDesk",
+  "webhook_url": "https://example.com/replace-with-webhook",
+  "provider": "custom_webhook",
+  "enabled": false
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[预览通知](/cn/api/v2/preview-notification) · [发送测试通知](/cn/api/v2/test-notification-channel)

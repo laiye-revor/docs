@@ -1,6 +1,6 @@
 ---
 title: "REVOR AI MCP 工具说明"
-description: "查找商机、客户会话、收件箱、LinkedIn、潜客名单、调研、智能体、触达和任务相关的 MCP 工具。"
+description: "查找商机、客户会话、收件箱、LinkedIn、潜客名单、调研、询盘接待、知识库、通知、积分和触达相关的 MCP 工具。"
 sidebarTitle: "工具说明"
 keywords:
   - "REVOR AI"
@@ -49,10 +49,10 @@ REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于�
 
 | 工具 | 用途 |
 | --- | --- |
-| `revor_list_outreach_conversations` | 按潜客、智能体或渠道筛选。用 `pending_handoff=true` 查找待人工接手的会话。 |
-| `revor_read_outreach_conversation` | 按顺序读取消息，使用 `next_after_seq_no` 继续翻页。 |
+| `revor_list_outreach_conversations` | 可按 item_id、item_ids（1–100 行）、渠道或智能体筛选。pending_handoff=true 查看待人工处理的会话。同时传 date_from 和 date_to 按天和渠道聚合，上海日期含首尾最多 31 天，缺失日期补零，结果不分页。 |
+| `revor_read_outreach_conversation` | 单会话传 conversation_id 并按 next_after_seq_no 翻页。批量传 1–30 个 conversation_ids，省略 recent 获取短摘，或传 recent=1–5 按最新优先读取消息。检查 has_more 和 text_truncated。 |
 | `revor_list_inbound_email` | 按 `account_id` 查看已同步的来信，用 `next_page` 翻页。 |
-| `revor_preview_outreach_retry` | 检查指定行和渠道的失败原因、重试资格和 `run_target_id`。 |
+| `revor_preview_outreach_retry` | 预检同一渠道的一个 item_id 或 1–20 个 item_ids。可按 issue 过滤并沿 next_offset 分页。送达状态不明时先核实。 |
 | `revor_retry_failed_outreach` | 经确认后将可重试的 `run_target_ids` 重新入队，随后单独核对发送状态。 |
 
 ## 原生收件箱与 LinkedIn
@@ -84,15 +84,19 @@ REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于�
 | --- | --- |
 | `revor_whoami` | 检查当前账户和授权权限。 |
 | `revor_get_credits` | 查看可用积分。 |
-| `revor_list_connect_accounts` | 查看已连接的 Email、LinkedIn 或 WhatsApp 账号。 |
+| `revor_list_connect_accounts` | 查看已连接的 Email、LinkedIn 或 WhatsApp 账号。 第三方账号省略 provider，请按 native_capabilities 选择。 |
 | `revor_research_public_web` | 从公开信息研究企业、市场和近期动态。 |
 | `revor_find_contacts` | 按已验证的企业域名和职位寻找联系人。 |
-| `revor_create_prospect_list` | 创建企业或人物潜客名单。 |
+| `revor_create_prospect_list` | 创建企业或人物潜客名单。 公司来源支持 ces2027 和 nrf2027。excluded_webset_ids 按优先顺序排除最多 10 个名单中的公司，合计最多 1200 条符合条件的记录。 |
 | `revor_expand_prospect_list` | 在已有名单中寻找更多潜客。 |
 | `revor_list_prospect_lists` | 分页查看潜客名单。 |
 | `revor_get_prospect_list` | 查询名单状态、进度和条件。 |
 | `revor_get_prospect_search_plan` | 查看搜索条件与策略。 |
 | `revor_list_prospects` | 分页查看排序后的潜客结果。 |
+| `revor_update_prospects` | 需要 `websets:read` 和 `websets:write`。传入 `webset_id` 和含 1 到 100 个元素的 `updates`，每项包含唯一的 `item_id` 和 `patch.description`。修改一条时传一个元素，任一项失败则整批回滚。[请求示例](/cn/api/v2/update-prospects) |
+| `revor_list_credit_transactions` | [查询积分流水](/cn/api/v2/credit-transactions) 使用 page、page_size（最多 50）分页，include_detail 获取相关用量。 |
+| `revor_get_company_completion` | [预估或查询企业画像补全](/cn/api/v2/get-company-completion) 传 webset_id 预估费用，带 run_id 查询进度。 |
+| `revor_complete_company_profiles` | [补全企业画像](/cn/api/v2/complete-company-profiles) 确认预算后传 webset_id、max_credits 和 idempotency_key。处理全部符合条件的行，未找到结果也计费。 |
 | `revor_customs_company_candidates` | 确认可用于海关查询的企业名称。 |
 | `revor_customs_discover_companies` | 发现进口商或出口商。 |
 | `revor_customs_full_report` | 创建海关贸易综合报告。 |
@@ -120,7 +124,7 @@ REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于�
 | `revor_research_website_contacts` | 从企业官网查找邮箱、WhatsApp 或电话。 |
 | `revor_research_custom_column` | 将自定义问题的调研结果写入独立列。 |
 | `revor_get_table_research` | 轮询调研进度，用 `query.view=results` 查看当前结果。 |
-| `revor_get_prospect_contacts` | 读取指定行和字段的完整联系人集合。 |
+| `revor_get_prospect_contacts` | 支持单个 item_id、1–100 个 item_ids 或从 offset=0 分页。match 默认 qualified，limit 默认 50、最多 100。按 next_offset 继续。关键联系人使用 key_contacts。 |
 | `revor_update_prospect_contacts` | 整体替换联系人集合，需提交所有想要保留的联系人。 |
 
 搜索 CES 2027 参展商时，调用 `revor_create_prospect_list`，传入 `source` 为 `ces2027`、`target_kind` 为 `company`。按套餐可选 50（默认）、100、500 或 1000 条。免费账户可选 50 或 100 条。每个完全匹配或部分匹配的结果消耗 1 积分。常规搜索省略 `source`。`revor_expand_prospect_list` 沿用原来源，默认新增 25 条。
@@ -144,13 +148,68 @@ REVOR AI MCP 按业务能力发布工具。客户端能看到的工具取决于�
 | `revor_update_agent_sequence` | 使用 `expected_version` 替换多轮配置，变更会影响运行中的计划。 |
 | `revor_generate_agent_sequence_content` | 生成跟进内容，不保存也不发送。 |
 | `revor_preview_agent_sequence` | 付费预览已启用的跟进轮次。 |
-| `revor_get_smart_outreach` | 查询计划归属、版本和排期。 |
+| `revor_get_smart_outreach` | 查询当前排期和版本。传 include_archived=true 后，archived_schedules 包含各渠道最近可见归档、停止原因及来源。活动排期可同时存在。 |
 | `revor_start_smart_outreach` | 经授权后向指定 `item_ids` 和渠道启动真实触达。原样重试时复用 `start_request_id`。 |
 | `revor_stop_smart_outreach` | 停止待执行的触达和跟进，已发送的消息无法撤回。 |
 | `revor_get_smart_outreach_statuses` | 批量查询所选行的进度。 |
-| `revor_get_smart_outreach_item` | 查询指定行和渠道的收件人与目标 ID。 |
-| `revor_get_smart_outreach_draft` | 读取待发送草稿、排期与可编辑状态。 |
-| `revor_update_smart_outreach_draft` | 编辑仍可修改的待发送消息。 |
+| `revor_get_smart_outreach_item` | 单行传 item_id 和 input.channel。批量用 item_ids（1–100）或 offset，配合 input.channel 或 input.channels。按 next_offset 继续，读取目标 ID 和 target_excluded。 |
+| `revor_get_smart_outreach_draft` | 传 target_id 或 1–100 个 target_ids。核对 editable、排期与 updated_at，保持选择范围并沿 next_offset 翻页。 |
+| `revor_update_smart_outreach_draft` | 获得授权后传 target_id 和 input，或用 updates 批量修改 1–20 个不同目标。每项带 target_id、expected_updated_at 和 input。重试前检查每项结果。 |
+| `revor_manage_outreach_targets` | 传 webset_id、input.action（exclude 或 restore）和 input.target_ids（跨渠道 1–100 个）。停止期间可排除。恢复只移除规则，不重新排队。检查 changed_count 和 target_excluded。 |
+
+## 询盘接待
+
+点击链接查看 JSON 参数。除初始化上传外，写入操作原样重试时可复用 idempotency_key。回复间隔与转人工规则见[智能体配置](/cn/api/v2/agents-update)。
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_create_agent` | [创建询盘接待智能体](/cn/api/v2/create-agent) 无需网站或已关联账号即可创建草稿。default_mode 固定为 autoreply。保存 item.id 和 item.updated_at 供编辑使用，发布需另行操作。 |
+| `revor_preview_autoreply` | [模拟客户来信](/cn/api/v2/preview-autoreply) 使用已保存的智能体模拟一轮对话，不向客户发消息或通知。message 与 messages 二选一，立即处理，跳过配置的等待间隔。后续轮次沿用 conversation_id。stopped 为 true 时结束，检查 handoff 和 reason。结果不明时避免重复提交。 |
+| `revor_initialize_agent_upload` | [初始化智能体附件上传](/cn/api/v2/initialize-agent-upload) 为询盘接待智能体选择 first_reply 或 reactivation。支持 PNG、JPEG、GIF、WebP、PDF、MP4，上限 15 MiB。按返回的 headers 将原始字节 PUT 到 upload_url。请保密地址和票据。 |
+| `revor_complete_agent_upload` | [确认智能体附件](/cn/api/v2/complete-agent-upload) PUT 后沿用原 purpose 和票据。完成 first_reply 会立即保存并启用附件，返回 item。选择 reactivation 时将返回的 attachment 加入轮次再保存配置。 |
+| `revor_remove_first_reply_attachment` | [移除首次回复附件](/cn/api/v2/remove-first-reply-attachment) 移除前读取智能体最新的 updated_at 并核对附件。修改后检查保存的智能体。 |
+
+## 知识库
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_knowledge_bases` | [列出知识库](/cn/api/v2/list-knowledge-bases) 分页获取知识库。将 items[].id 用作 kb_id，并把选中的 ID 加入智能体的 knowledge_settings.kb_ids。 |
+| `revor_get_knowledge_base` | [查询知识库](/cn/api/v2/get-knowledge-base) 导入或生成问答前检查 item.source_type 和 item.published_count。文本来源还会返回 source_text。 |
+| `revor_create_knowledge_base` | [创建知识库](/cn/api/v2/create-knowledge-base) 纯 JSON 导入选 table，上传文件选 document。text 必须传 source_text，website 必须传 seed_urls，其他类型省略这两个字段。将 item.id 用作 kb_id。 |
+| `revor_update_knowledge_base` | [更新知识库](/cn/api/v2/update-knowledge-base) 至少修改一项。可重命名，或按原类型替换文本或网站来源。更改来源后需另行生成问答。 |
+| `revor_delete_knowledge_base` | [删除知识库](/cn/api/v2/delete-knowledge-base) 永久删除知识库并解除智能体关联。核对 ID 并获得确认后再将 confirm 设为 true。 |
+| `revor_list_knowledge_qa` | [列出知识库问答](/cn/api/v2/list-knowledge-qa) 默认读取已发布问答。选择 draft 可检查草稿，将 items[].id 用作 pair_id。 |
+| `revor_search_knowledge_base` | [测试知识库检索](/cn/api/v2/search-knowledge-base) 用客户问题检索已发布的问答，检查 items 中的结果与分数。测试不会发送消息或生成新问答。 |
+| `revor_create_knowledge_qa` | [发布单条问答](/cn/api/v2/create-knowledge-qa) 直接发布一条问答。alt_questions 表示相似问法的后台处理情况，可直接检索原问题。 |
+| `revor_import_knowledge_qa` | [用 JSON 导入问答](/cn/api/v2/import-knowledge-qa) 向 table 类型知识库追加问答，无需上传文件。每项必填 question 和 answer，可选 category。重试前核对 ids，避免重复追加。 |
+| `revor_update_knowledge_qa` | [编辑问答](/cn/api/v2/update-knowledge-qa) 至少提供 question 或 answer 之一。未提供的字段保持原值，从 item 检查保存结果。 |
+| `revor_delete_knowledge_qa` | [删除单条问答](/cn/api/v2/delete-knowledge-qa) 先核对所属知识库和问题，再删除整条问答。 |
+| `revor_generate_knowledge_qa` | [生成并发布问答](/cn/api/v2/generate-knowledge-qa) 从已保存来源生成问答，操作可能替换已发布内容，需提前确认。检查 status 并使用 kb_id 和 job_id 查询知识库任务。收到任务 ID 后仍需确认发布结果。 |
+| `revor_get_knowledge_job` | [查询知识库生成进度](/cn/api/v2/get-knowledge-job) 使用生成接口返回的 job_id 和同一个知识库 ID。根据 status、latest_step 和 finished_at 检查进度，再读取已发布问答。 |
+| `revor_initialize_knowledge_upload` | [初始化知识库文件上传](/cn/api/v2/initialize-knowledge-upload) 使用 document 知识库，支持最多 30 页的文本 PDF 或 DOCX，文件上限 15 MiB。过期前按返回的 headers 向 upload_url 发起 PUT，直接传原始字节。妥善保管地址和票据。 |
+| `revor_complete_knowledge_upload` | [校验并解析知识库文件](/cn/api/v2/complete-knowledge-upload) PUT 成功后，向同一知识库提交票据并检查 item.parse_status。材料就绪后另行启动问答生成。 |
+| `revor_list_knowledge_materials` | [列出知识库材料](/cn/api/v2/list-knowledge-materials) 查看 file_name、file_size_bytes 和 parse_status。用 items[].id 选择材料。列表不包含原始文件和存储路径。 |
+| `revor_delete_knowledge_material` | [删除知识库材料](/cn/api/v2/delete-knowledge-material) 移除一份来源材料。之前生成的问答仍会保留，请另行检查。 |
+
+## 通知管理
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_list_notification_channels` | [列出通知渠道](/cn/api/v2/list-notification-channels) 读取不含凭据的通知渠道。将已启用的渠道 ID 填入 autoreply_stop_settings.notificationChannelIds。 |
+| `revor_create_notification_channel` | [创建通知渠道](/cn/api/v2/create-notification-channel) 确认目标后使用该服务对应的 Webhook 地址。请保密完整地址，响应不返回凭据。 |
+| `revor_update_notification_channel` | [更新通知渠道](/cn/api/v2/update-notification-channel) 至少提供一项修改。将 is_default 设为 true 可选为默认渠道。修改 webhook_url 会改变后续通知的接收位置。 |
+| `revor_delete_notification_channel` | [删除通知渠道](/cn/api/v2/delete-notification-channel) 先解除智能体对该渠道的引用。确认目标后删除闲置渠道。 |
+| `revor_test_notification_channel` | [发送测试通知](/cn/api/v2/test-notification-channel) 此操作会真实发送通知。明确获得许可后才将 confirm_send 设为 true。如只需查看文案，请使用 preview_notification。 |
+| `revor_preview_notification` | [预览通知](/cn/api/v2/preview-notification) 使用虚构的智能体和联系人名称渲染示例。转人工或停止时可提供 reason。预览不会发送通知。 |
+
+## 客户再激活
+
+| 工具 | 用途 |
+| --- | --- |
+| `revor_get_agent_reactivation` | [获取客户再激活配置](/cn/api/v2/get-agent-reactivation) 保存前读取当前 version 和 settings。当 template_required 为 true 时，使用返回的已批准模板 ID 绑定。 |
+| `revor_update_agent_reactivation` | [保存客户再激活配置](/cn/api/v2/update-agent-reactivation) 提交最新版本和全部轮次。启用后可能联系真实客户，示例保持关闭。再次更新前重新读取版本。 |
+| `revor_generate_agent_reactivation` | [生成再激活指令](/cn/api/v2/generate-agent-reactivation) 根据提交的配置为某轮生成指令，不保存也不发送。首轮编号为 0。 |
+| `revor_preview_agent_reactivation` | [预览再激活消息](/cn/api/v2/preview-agent-reactivation) 使用已保存且已启用的配置及最新版本。prior 按顺序提供此前每轮的模拟回复，首轮传空数组。预览不会发信。 |
 
 ## 异步结果与费用
 

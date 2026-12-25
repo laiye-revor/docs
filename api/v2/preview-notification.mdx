@@ -1,0 +1,52 @@
+---
+title: "Preview a notification"
+api: "POST https://revor.ai/api/v2/reception/preview_notification"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Render sample text with fictional agent and contact names. Include reason for a handoff or stop. No notification is sent.
+
+Permission `notifications:read` · MCP `revor_preview_notification`.
+
+<ParamField body="type" type="string" required>
+  `new_lead`, `handoff`, `stop`, `max_turns`.
+</ParamField>
+
+<ParamField body="locale" type="string" required>
+  `en`, `zh`.
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  `linkedin`, `whatsapp`.
+</ParamField>
+
+<ParamField body="agent" type="string" required>
+  1–200 characters.
+</ParamField>
+
+<ParamField body="contact" type="string" required>
+  1–200 characters.
+</ParamField>
+
+<ParamField body="reason" type="string">
+  1–200 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "type": "handoff",
+  "locale": "en",
+  "channel": "whatsapp",
+  "agent": "OrbitDesk",
+  "contact": "Sample buyer"
+}
+```
+
+## Response fields
+
+On success, check `sent`, `text` alongside `ok` and `request_id`.
+
+[Send a test notification](/api/v2/test-notification-channel)

@@ -1,0 +1,28 @@
+---
+title: "Get customer reactivation settings"
+api: "POST https://revor.ai/api/v2/reception/get_agent_reactivation"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read the current version and settings before saving. When template_required is true, use a returned approved template ID for the binding.
+
+Permission `agents:read` · MCP `revor_get_agent_reactivation`.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## Response fields
+
+On success, check `version`, `settings`, `template_required`, `templates` alongside `ok` and `request_id`.
+
+[Save customer reactivation settings](/api/v2/update-agent-reactivation)

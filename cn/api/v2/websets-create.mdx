@@ -33,12 +33,16 @@ playground: "simple"
   名单名称，最长 200 字符。
 </ParamField>
 
+<ParamField body="excluded_webset_ids" type="string[]">
+  按优先顺序传入本人最多 10 个名单的 UUID，排除其中的公司，合计最多取 1200 条符合条件的记录。
+</ParamField>
+
 <ParamField body="source" type="string">
-  常规搜索请省略。唯一可选值 `ces2027` 用于搜索 CES 2027 参展商，仅支持 `target_kind` 为 `company`（默认）。每个完全匹配或部分匹配的结果消耗 1 积分。
+  常规搜索请省略。使用 `ces2027` 搜索 CES 2027 参展商，使用 `nrf2027` 搜索 NRF 2027 参展商，仅支持 `target_kind` 为 `company`（默认）。每个完全匹配或部分匹配的结果消耗 1 积分。
 </ParamField>
 
 <ParamField body="count" default="25" type="integer">
-  常规搜索支持 `25`（默认）、`100`、`500` 或 `1000`。CES 支持 `50`（默认）、`100`、`500` 或 `1000`。数量受套餐限制，免费账户每次可请求 50 或 100 条 CES 结果。
+  常规搜索支持 `25`（默认）、`100`、`500` 或 `1000`。展商搜索支持 `50`（默认）、`100`、`500` 或 `1000`。数量受套餐限制，免费账户每次可请求 50 或 100 条展商结果。
 </ParamField>
 
 <ParamField body="target_kind" default="company" type="string">
@@ -79,7 +83,13 @@ curl -X POST "https://revor.ai/api/v2/prospect-lists" \
 {"query": "Smart glasses brands", "source": "ces2027", "count": 50}
 ```
 
-CES 创建和详情响应包含 `search_source`，值为 `ces2027`。切换来源时请更换 `Idempotency-Key`。
+响应包含选定的 `search_source`。切换来源时请更换幂等键。
+
+### 搜索 NRF 2027 参展商并排除已有名单
+
+```json
+{"query":"Retail analytics","target_kind":"company","source":"nrf2027","count":50,"excluded_webset_ids":["950db9a0-1e44-4498-a527-62444f9ee876"]}
+```
 
 ## 响应
 
@@ -111,7 +121,7 @@ HTTP `202` 已接受：
 | HTTP | Code | 说明 |
 | --- | --- | --- |
 | `400` | `webset_query_required` / `webset_query_too_long` | 搜索条件缺失或过长。 |
-| `400` | `webset_source_unsupported` | 省略 `source` 或使用 `ces2027`。 |
+| `400` | `webset_source_unsupported` | 省略 `source` 或使用 `ces2027`、`nrf2027`。 |
 | `400` | `webset_count_invalid` | 数量不是允许值。 |
 | `400` | `webset_target_kind_unsupported` | 目标类型无效。 |
 | `403` | `webset_count_not_available_for_tier` | 当前会员档位不支持该数量。 |

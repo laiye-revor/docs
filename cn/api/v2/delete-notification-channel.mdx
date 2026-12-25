@@ -1,0 +1,33 @@
+---
+title: "删除通知渠道"
+api: "POST https://revor.ai/api/v2/reception/delete_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+先解除智能体对该渠道的引用。确认目标后删除闲置渠道。
+
+权限 `notifications:write` · MCP `revor_delete_notification_channel`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="channel_id" type="string" required>
+  list_notification_channels 返回的通知渠道 ID。
+</ParamField>
+
+<ParamField body="confirm" type="boolean" required>
+  `true`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "confirm": true
+}
+```
+
+## 响应字段
+
+成功时查看 `deleted`, `default_channel_id`。响应还包含 `ok` 和 `request_id`。
+
+[列出通知渠道](/cn/api/v2/list-notification-channels)

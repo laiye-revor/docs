@@ -175,7 +175,7 @@ curl -X PATCH "https://revor.ai/api/v2/agents/{agentId}" \
 </Note>
 
 <Warning>
-  Attachment uploads, advanced model settings, and whole `channel_settings` objects are outside this public contract. Internal metadata, scraping snapshots, and credentials are excluded from public output.
+  Advanced model settings, and whole `channel_settings` objects are outside this public contract. Internal metadata, scraping snapshots, and credentials are excluded from public output.
 </Warning>
 
 ## Errors
@@ -189,3 +189,44 @@ curl -X PATCH "https://revor.ai/api/v2/agents/{agentId}" \
 | `409` | `agent_config_conflict` | Version expired or concurrent modification |
 | `409` | `agent_knowledge_base_not_found` | Linked knowledge base is unavailable |
 | `500` | `agent_operation_failed` | Operation failed. Read current state before retrying |
+
+## Leads qualification settings
+
+Use [Create a draft](/api/v2/create-agent) first. Copy the latest agent updated_at into expected_updated_at. The example shows the editable fields. Replace the IDs with your own.
+
+```json
+{
+  "autoreply_plugins": {
+    "manual_reply_stop": {
+      "enabled": true
+    },
+    "knowledge_search": {
+      "enabled": true
+    },
+    "auto_stop": {
+      "enabled": true
+    }
+  },
+  "autoreply_block_prior_platform_conversation": true,
+  "autoreply_batch_buffer": {
+    "enabled": true,
+    "min_seconds": 10,
+    "max_seconds": 30
+  },
+  "autoreply_stop_settings": {
+    "maxAutoReplyTurns": 8,
+    "notifyMaxAutoReplyTurns": true,
+    "notificationLanguage": "en",
+    "notificationChannelIds": [
+      "c220637b-d237-4004-925a-39ba2b72bf83"
+    ]
+  },
+  "knowledge_settings": {
+    "kb_ids": [
+      "e85b51b9-1160-4321-b55a-ace175135bd3"
+    ]
+  }
+}
+```
+
+Pause after a manual reply, skip prior conversations and stop at the configured turn limit. Set the reply delay between 0 and 300 seconds with min_seconds no higher than max_seconds. Check timezone and work_time_preset after saving. Use [enabled destinations](/api/v2/list-notification-channels), [manage first reply attachments](/api/v2/initialize-agent-upload) separately and [simulate a message](/api/v2/preview-autoreply) before activation.

@@ -1,0 +1,54 @@
+---
+title: "Prepare an agent attachment"
+api: "POST https://revor.ai/api/v2/reception/initialize_agent_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Select first_reply or reactivation for an autoreply agent. Use PNG, JPEG, GIF, WebP, PDF or MP4 up to 15 MiB. PUT the original bytes to upload_url with the returned headers. Keep the URL and ticket private.
+
+Permission `agents:write` · MCP `revor_initialize_agent_upload`.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="size" type="integer" required>
+  File size in bytes. 1–15728640.
+</ParamField>
+
+<ParamField body="sha256" type="string" required>
+  SHA-256 of the original bytes as 64 lowercase hex characters.
+</ParamField>
+
+<ParamField body="purpose" type="string" required>
+  `first_reply`, `reactivation`.
+</ParamField>
+
+<ParamField body="file_name" type="string" required>
+  Original file name with its extension. 0–255 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "size": 15360,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "purpose": "first_reply",
+  "file_name": "shipping.pdf"
+}
+```
+
+Replace the example size and digest with values from your file. Use the returned upload URL only for the file PUT. Keep your Revor Bearer token off the storage request.
+
+```bash
+curl --fail --request PUT "$UPLOAD_URL" -H "Content-Disposition: attachment" -H "Content-Type: application/octet-stream" --data-binary "@$FILE"
+```
+
+## Response fields
+
+On success, check `upload_url`, `method`, `headers`, `ticket`, `expires_in` alongside `ok` and `request_id`.
+
+[Verify an agent attachment](/api/v2/complete-agent-upload)

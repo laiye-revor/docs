@@ -38,6 +38,31 @@ curl "https://revor.ai/api/v2/credits" \
 
 使用 `opportunities:read` 权限[查询商机列表](/cn/api/v2/list-opportunities)和[获取详情](/cn/api/v2/get-opportunity)。完整消息需另有 `outreach.conversations:read` 权限。
 
+## 询盘接待
+
+1. [创建 table 知识库](/cn/api/v2/create-knowledge-base)后[导入 JSON 问答](/cn/api/v2/import-knowledge-qa)。文件方式请依次[上传材料](/cn/api/v2/initialize-knowledge-upload)、[确认解析](/cn/api/v2/complete-knowledge-upload)并[生成问答](/cn/api/v2/generate-knowledge-qa)。
+2. [测试检索](/cn/api/v2/search-knowledge-base)，然后使用知识库 ID [创建接待草稿](/cn/api/v2/create-agent)。
+3. [设置回复限制](/cn/api/v2/agents-update)并[模拟客户来信](/cn/api/v2/preview-autoreply)。预览不会向客户发送消息。
+
+接待操作均用 POST，读取操作也一样。使用 Bearer 认证，请求体为最多 2 MiB 的 JSON，文件字节另传上传地址。知识库生成进度使用 get_knowledge_job 查询。
+
+### 无需文件即可导入并测试问答
+
+本例依赖 curl 和 jq。设置 REVOR_API_KEY 后运行一次，会新建表格知识库并发布一条问答。后续检索请复用返回的 ID。
+
+```bash
+set -euo pipefail
+post_reception() {
+  curl --fail --silent --show-error "https://revor.ai/api/v2/reception/$1" \
+    -H "Authorization: Bearer $REVOR_API_KEY" \
+    -H "Content-Type: application/json" --data "$2"
+}
+kb_id=$(post_reception create_knowledge_base '{"name":"OrbitDesk support","source_type":"table"}' | jq -er '.item.id')
+printf 'kb_id=%s\n' "$kb_id"
+post_reception import_knowledge_qa "$(jq -nc --arg id "$kb_id" '{kb_id:$id,pairs:[{question:"How long does delivery take?",answer:"3 to 5 business days."}]}')" | jq '.ids'
+post_reception search_knowledge_base "$(jq -nc --arg id "$kb_id" '{kb_id:$id,q:"How long does delivery take?"}')" | jq '.items'
+```
+
 ## Base URL
 
 ```api
@@ -149,6 +174,49 @@ POST /prospect-lists
 Job 表示某个异步操作是否执行完成；潜客名单状态表示目标发现业务本身进行到哪个阶段。因此 `preparation_job.status=succeeded` 只说明名单已成功启动，不代表名单已经生成完成。
 
 ## 接口列表
+
+### 询盘接待、积分与名单操作
+
+| 文档 | 方法和路径 | MCP 工具 |
+| --- | --- | --- |
+| [查询积分流水](/cn/api/v2/credit-transactions) | `GET /api/v2/credits/transactions` | `revor_list_credit_transactions` |
+| [编辑潜客描述](/cn/api/v2/update-prospects) | `PATCH /api/v2/prospect-lists/{webset_id}/prospects` | `revor_update_prospects` |
+| [预估或查询企业画像补全](/cn/api/v2/get-company-completion) | `GET /api/v2/websets/{webset_id}/company-completion` | `revor_get_company_completion` |
+| [补全企业画像](/cn/api/v2/complete-company-profiles) | `POST /api/v2/websets/{webset_id}/company-completion` | `revor_complete_company_profiles` |
+| [创建询盘接待智能体](/cn/api/v2/create-agent) | `POST /api/v2/reception/create_agent` | `revor_create_agent` |
+| [模拟客户来信](/cn/api/v2/preview-autoreply) | `POST /api/v2/reception/preview_autoreply` | `revor_preview_autoreply` |
+| [列出知识库](/cn/api/v2/list-knowledge-bases) | `POST /api/v2/reception/list_knowledge_bases` | `revor_list_knowledge_bases` |
+| [查询知识库](/cn/api/v2/get-knowledge-base) | `POST /api/v2/reception/get_knowledge_base` | `revor_get_knowledge_base` |
+| [创建知识库](/cn/api/v2/create-knowledge-base) | `POST /api/v2/reception/create_knowledge_base` | `revor_create_knowledge_base` |
+| [更新知识库](/cn/api/v2/update-knowledge-base) | `POST /api/v2/reception/update_knowledge_base` | `revor_update_knowledge_base` |
+| [删除知识库](/cn/api/v2/delete-knowledge-base) | `POST /api/v2/reception/delete_knowledge_base` | `revor_delete_knowledge_base` |
+| [列出知识库问答](/cn/api/v2/list-knowledge-qa) | `POST /api/v2/reception/list_knowledge_qa` | `revor_list_knowledge_qa` |
+| [测试知识库检索](/cn/api/v2/search-knowledge-base) | `POST /api/v2/reception/search_knowledge_base` | `revor_search_knowledge_base` |
+| [发布单条问答](/cn/api/v2/create-knowledge-qa) | `POST /api/v2/reception/create_knowledge_qa` | `revor_create_knowledge_qa` |
+| [用 JSON 导入问答](/cn/api/v2/import-knowledge-qa) | `POST /api/v2/reception/import_knowledge_qa` | `revor_import_knowledge_qa` |
+| [编辑问答](/cn/api/v2/update-knowledge-qa) | `POST /api/v2/reception/update_knowledge_qa` | `revor_update_knowledge_qa` |
+| [删除单条问答](/cn/api/v2/delete-knowledge-qa) | `POST /api/v2/reception/delete_knowledge_qa` | `revor_delete_knowledge_qa` |
+| [生成并发布问答](/cn/api/v2/generate-knowledge-qa) | `POST /api/v2/reception/generate_knowledge_qa` | `revor_generate_knowledge_qa` |
+| [查询知识库生成进度](/cn/api/v2/get-knowledge-job) | `POST /api/v2/reception/get_knowledge_job` | `revor_get_knowledge_job` |
+| [初始化知识库文件上传](/cn/api/v2/initialize-knowledge-upload) | `POST /api/v2/reception/initialize_knowledge_upload` | `revor_initialize_knowledge_upload` |
+| [校验并解析知识库文件](/cn/api/v2/complete-knowledge-upload) | `POST /api/v2/reception/complete_knowledge_upload` | `revor_complete_knowledge_upload` |
+| [列出知识库材料](/cn/api/v2/list-knowledge-materials) | `POST /api/v2/reception/list_knowledge_materials` | `revor_list_knowledge_materials` |
+| [删除知识库材料](/cn/api/v2/delete-knowledge-material) | `POST /api/v2/reception/delete_knowledge_material` | `revor_delete_knowledge_material` |
+| [列出通知渠道](/cn/api/v2/list-notification-channels) | `POST /api/v2/reception/list_notification_channels` | `revor_list_notification_channels` |
+| [创建通知渠道](/cn/api/v2/create-notification-channel) | `POST /api/v2/reception/create_notification_channel` | `revor_create_notification_channel` |
+| [更新通知渠道](/cn/api/v2/update-notification-channel) | `POST /api/v2/reception/update_notification_channel` | `revor_update_notification_channel` |
+| [删除通知渠道](/cn/api/v2/delete-notification-channel) | `POST /api/v2/reception/delete_notification_channel` | `revor_delete_notification_channel` |
+| [发送测试通知](/cn/api/v2/test-notification-channel) | `POST /api/v2/reception/test_notification_channel` | `revor_test_notification_channel` |
+| [预览通知](/cn/api/v2/preview-notification) | `POST /api/v2/reception/preview_notification` | `revor_preview_notification` |
+| [获取客户再激活配置](/cn/api/v2/get-agent-reactivation) | `POST /api/v2/reception/get_agent_reactivation` | `revor_get_agent_reactivation` |
+| [保存客户再激活配置](/cn/api/v2/update-agent-reactivation) | `POST /api/v2/reception/update_agent_reactivation` | `revor_update_agent_reactivation` |
+| [生成再激活指令](/cn/api/v2/generate-agent-reactivation) | `POST /api/v2/reception/generate_agent_reactivation` | `revor_generate_agent_reactivation` |
+| [预览再激活消息](/cn/api/v2/preview-agent-reactivation) | `POST /api/v2/reception/preview_agent_reactivation` | `revor_preview_agent_reactivation` |
+| [初始化智能体附件上传](/cn/api/v2/initialize-agent-upload) | `POST /api/v2/reception/initialize_agent_upload` | `revor_initialize_agent_upload` |
+| [确认智能体附件](/cn/api/v2/complete-agent-upload) | `POST /api/v2/reception/complete_agent_upload` | `revor_complete_agent_upload` |
+| [移除首次回复附件](/cn/api/v2/remove-first-reply-attachment) | `POST /api/v2/reception/remove_first_reply_attachment` | `revor_remove_first_reply_attachment` |
+
+### 其他接口
 
 | 能力 | 方法与路径 | 说明 |
 | --- | --- | --- |

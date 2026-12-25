@@ -1,0 +1,40 @@
+---
+title: "列出知识库问答"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+默认读取已发布问答。选择 draft 可检查草稿，将 items[].id 用作 pair_id。
+
+权限 `knowledge:read` · MCP `revor_list_knowledge_qa`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="page" type="integer">
+  默认值 `1`. 1–100000.
+</ParamField>
+
+<ParamField body="page_size" type="integer">
+  默认值 `20`. 1–100.
+</ParamField>
+
+<ParamField body="lifecycle_status" type="string">
+  `published`, `draft`. 默认值 `published`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## 响应字段
+
+成功时查看 `items`。响应还包含 `ok` 和 `request_id`。
+
+[编辑问答](/cn/api/v2/update-knowledge-qa)

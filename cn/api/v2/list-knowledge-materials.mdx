@@ -1,0 +1,28 @@
+---
+title: "列出知识库材料"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_materials"
+authMethod: "bearer"
+playground: "simple"
+---
+
+查看 file_name、file_size_bytes 和 parse_status。用 items[].id 选择材料。列表不包含原始文件和存储路径。
+
+权限 `knowledge:read` · MCP `revor_list_knowledge_materials`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## 响应字段
+
+成功时查看 `items`。响应还包含 `ok` 和 `request_id`。
+
+[删除知识库材料](/cn/api/v2/delete-knowledge-material)

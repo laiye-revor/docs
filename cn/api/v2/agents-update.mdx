@@ -154,7 +154,7 @@ curl -X PATCH "https://revor.ai/api/v2/agents/{agentId}" \
 - 保存后[重新读取智能体](/cn/api/v2/agents-get)，核对修改结果，并保存新的 `updated_at` 供下次编辑使用。
 - 模式、生成版本不可通过此接口转换。
 - 新增独立内容草稿 `icebreaker_ai_content`、`icebreaker_fixed_template` 可编辑。
-- 附件上传、模型高级设置、`channel_settings` 整体对象不属于本批公共契约；未知字段明确拒绝。
+- 模型高级设置、`channel_settings` 整体对象不属于本批公共契约；未知字段明确拒绝。
 
 <Note>
   数据库内部 metadata、抓取快照及凭据不在公共响应中。
@@ -172,3 +172,44 @@ curl -X PATCH "https://revor.ai/api/v2/agents/{agentId}" \
 | `409` | `agent_knowledge_base_not_found` | 关联知识库不可用 |
 | `409` | `agent_account_already_bound` | 账号占用冲突 |
 | `500` | `agent_operation_failed` | 操作失败，需读取当前配置核对是否已保存 |
+
+## 询盘接待设置
+
+先[创建草稿](/cn/api/v2/create-agent)。将智能体最新 updated_at 复制到 expected_updated_at。以下仅展示可编辑字段，使用时请替换 ID。
+
+```json
+{
+  "autoreply_plugins": {
+    "manual_reply_stop": {
+      "enabled": true
+    },
+    "knowledge_search": {
+      "enabled": true
+    },
+    "auto_stop": {
+      "enabled": true
+    }
+  },
+  "autoreply_block_prior_platform_conversation": true,
+  "autoreply_batch_buffer": {
+    "enabled": true,
+    "min_seconds": 10,
+    "max_seconds": 30
+  },
+  "autoreply_stop_settings": {
+    "maxAutoReplyTurns": 8,
+    "notifyMaxAutoReplyTurns": true,
+    "notificationLanguage": "zh",
+    "notificationChannelIds": [
+      "c220637b-d237-4004-925a-39ba2b72bf83"
+    ]
+  },
+  "knowledge_settings": {
+    "kb_ids": [
+      "e85b51b9-1160-4321-b55a-ace175135bd3"
+    ]
+  }
+}
+```
+
+示例开启人工回复后暂停、跳过历史会话和达到轮次上限后停止。回复间隔范围为 0–300 秒，最小值不能大于最大值。保存后核对 timezone 和 work_time_preset。选择[已启用的通知渠道](/cn/api/v2/list-notification-channels)，单独[上传首次回复附件](/cn/api/v2/initialize-agent-upload)，启用前先[模拟来信](/cn/api/v2/preview-autoreply)。

@@ -1,0 +1,41 @@
+---
+title: "Create a knowledge base"
+api: "POST https://revor.ai/api/v2/reception/create_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Choose table for JSON imports without files or document for uploads. For text, include source_text. For website, include seed_urls. Omit both source fields for other types. Use item.id as kb_id.
+
+Permission `knowledge:write` · MCP `revor_create_knowledge_base`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="name" type="string" required>
+  1–200 characters.
+</ParamField>
+
+<ParamField body="source_type" type="string" required>
+  `text`, `table`, `website`, `document`.
+</ParamField>
+
+<ParamField body="source_text" type="string">
+  40–200000 characters.
+</ParamField>
+
+<ParamField body="seed_urls" type="string[]">
+  1–50 entries.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "name": "OrbitDesk",
+  "source_type": "table"
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[Import questions as JSON](/api/v2/import-knowledge-qa) · [Prepare a knowledge file upload](/api/v2/initialize-knowledge-upload) · [Generate and publish answers](/api/v2/generate-knowledge-qa)

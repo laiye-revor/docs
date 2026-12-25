@@ -1,0 +1,24 @@
+---
+title: "List notification channels"
+api: "POST https://revor.ai/api/v2/reception/list_notification_channels"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read destinations without credentials. Use enabled channel IDs in autoreply_stop_settings.notificationChannelIds.
+
+Permission `notifications:read` · MCP `revor_list_notification_channels`.
+
+Send an empty JSON object.
+
+## Request body example
+
+```json
+{}
+```
+
+## Response fields
+
+On success, check `items` alongside `ok` and `request_id`.
+
+[Create a notification channel](/api/v2/create-notification-channel)

@@ -1,0 +1,49 @@
+---
+title: "Prepare a knowledge file upload"
+api: "POST https://revor.ai/api/v2/reception/initialize_knowledge_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use a document knowledge base. Upload a text PDF of up to 30 pages or a DOCX, up to 15 MiB. PUT the original bytes to upload_url with the returned headers before expiry. Keep the URL and ticket private.
+
+Permission `knowledge:write` · MCP `revor_initialize_knowledge_upload`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="file_name" type="string" required>
+  Original file name with its extension. 0–255 characters.
+</ParamField>
+
+<ParamField body="size" type="integer" required>
+  File size in bytes. 1–15728640.
+</ParamField>
+
+<ParamField body="sha256" type="string" required>
+  SHA-256 of the original bytes as 64 lowercase hex characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "file_name": "shipping.pdf",
+  "size": 15360,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
+```
+
+Replace the example size and digest with values from your file. Use the returned upload URL only for the file PUT. Keep your Revor Bearer token off the storage request.
+
+```bash
+curl --fail --request PUT "$UPLOAD_URL" -H "Content-Disposition: attachment" -H "Content-Type: application/octet-stream" --data-binary "@$FILE"
+```
+
+## Response fields
+
+On success, check `upload_url`, `method`, `headers`, `ticket`, `expires_in` alongside `ok` and `request_id`.
+
+[Verify and parse a knowledge file](/api/v2/complete-knowledge-upload)

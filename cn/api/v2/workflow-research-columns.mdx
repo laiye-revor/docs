@@ -38,7 +38,7 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/research/columns" \
 返回调研列列表。常见列 key 包括：
 
 - `imported_contacts`
-- `snovio_key_contacts`
+- `key_contacts`
 - `company_social_contacts`
 - 自定义调研列的 `field_key`
 
@@ -46,7 +46,7 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/research/columns" \
 
 ## 如何使用结果
 
-要[读取联系人](/cn/api/v2/workflow-contacts-get)，将 `snovio_key_contacts` 填入 `fieldKey`。`label` 只用于界面显示。
+要[读取联系人](/cn/api/v2/workflow-contacts-get)，将 `key_contacts` 填入 `fieldKey`。`label` 只用于界面显示。
 
 以下示例仅展示关键字段。
 
@@ -54,9 +54,18 @@ curl "https://revor.ai/api/v2/websets/webset-uuid/research/columns" \
 {
   "items": [
     {
-      "field_key": "snovio_key_contacts",
+      "field_key": "key_contacts",
       "label": "关键联系人"
     }
   ]
 }
 ```
+
+新请求和解析结果时请使用公开列名。旧参数仍可用于请求，自定义列名保持不变。
+
+| 列 | 公开字段 |
+| --- | --- |
+| 关键联系人 | `key_contacts` |
+| 工作邮箱 | `work_email_lookup` |
+| 个人邮箱 | `person_email_lookup` |
+| 电话 | `person_phone_lookup` |

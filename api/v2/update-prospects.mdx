@@ -1,0 +1,42 @@
+---
+title: "Update prospect descriptions"
+description: "Update descriptions for 1 to 100 companies or people in one list."
+api: "PATCH https://revor.ai/api/v2/prospect-lists/{webset_id}/prospects"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Requires `websets:write`. Use `websets:read` to look up rows. Get `items[].id` from [List prospect items](/api/v2/websets-items). Use `detail=standard` or `detail=full` to check `entity.description`.
+
+<ParamField path="webset_id" type="string" required>
+  List UUID. Supply it only in the path.
+</ParamField>
+
+<ParamField body="updates" type="object[]" required>
+  Each entry requires a distinct `item_id` and a `patch.description`. For one edit, send a one-element array. The body is limited to 256 KiB.
+</ParamField>
+
+Each description replaces the previous text. After trimming, supply 1 to 10,000 characters. NUL and the reserved value `__PENDING__` are invalid.
+
+```json
+{
+  "updates": [
+    {
+      "item_id": "bea6a96a-1122-499d-8317-8229f22c24ea",
+      "patch": {
+        "description": "Industrial pump manufacturer."
+      }
+    },
+    {
+      "item_id": "0a906747-f328-489e-878b-305ee589c9a0",
+      "patch": {
+        "description": "Precision sensor distributor."
+      }
+    }
+  ]
+}
+```
+
+A `200` response includes `webset_id`, `updated_count` and `item_ids` in request order. Duplicate IDs return `400`. An unavailable list or row returns `404`. If any row fails validation, the entire batch stays unchanged.
+
+[OpenAPI JSON](/openapi/prospect-updates.json)

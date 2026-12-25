@@ -1,0 +1,54 @@
+---
+title: "初始化智能体附件上传"
+api: "POST https://revor.ai/api/v2/reception/initialize_agent_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+为询盘接待智能体选择 first_reply 或 reactivation。支持 PNG、JPEG、GIF、WebP、PDF、MP4，上限 15 MiB。按返回的 headers 将原始字节 PUT 到 upload_url。请保密地址和票据。
+
+权限 `agents:write` · MCP `revor_initialize_agent_upload`.
+
+<ParamField body="agent_id" type="string" required>
+  已保存的智能体 ID。
+</ParamField>
+
+<ParamField body="size" type="integer" required>
+  文件字节数。 1–15728640.
+</ParamField>
+
+<ParamField body="sha256" type="string" required>
+  原始文件内容的 SHA-256，使用 64 位小写十六进制字符串。
+</ParamField>
+
+<ParamField body="purpose" type="string" required>
+  `first_reply`, `reactivation`.
+</ParamField>
+
+<ParamField body="file_name" type="string" required>
+  包含扩展名的原始文件名。 0–255 字符。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "size": 15360,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "purpose": "first_reply",
+  "file_name": "shipping.pdf"
+}
+```
+
+请按实际文件替换示例大小和摘要。将上传地址用于文件 PUT，请勿向存储服务转发 Revor 的 Bearer 令牌。
+
+```bash
+curl --fail --request PUT "$UPLOAD_URL" -H "Content-Disposition: attachment" -H "Content-Type: application/octet-stream" --data-binary "@$FILE"
+```
+
+## 响应字段
+
+成功时查看 `upload_url`, `method`, `headers`, `ticket`, `expires_in`。响应还包含 `ok` 和 `request_id`。
+
+[确认智能体附件](/cn/api/v2/complete-agent-upload)

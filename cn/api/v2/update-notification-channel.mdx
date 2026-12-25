@@ -1,0 +1,49 @@
+---
+title: "更新通知渠道"
+api: "POST https://revor.ai/api/v2/reception/update_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+至少提供一项修改。将 is_default 设为 true 可选为默认渠道。修改 webhook_url 会改变后续通知的接收位置。
+
+权限 `notifications:write` · MCP `revor_update_notification_channel`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="channel_id" type="string" required>
+  list_notification_channels 返回的通知渠道 ID。
+</ParamField>
+
+<ParamField body="name" type="string">
+  1–200 字符。
+</ParamField>
+
+<ParamField body="webhook_url" type="string">
+  对应服务的私密 HTTPS 地址。 0–4096 字符。
+</ParamField>
+
+<ParamField body="enabled" type="boolean">
+  `enabled`.
+</ParamField>
+
+<ParamField body="is_default" type="boolean">
+  `true`.
+</ParamField>
+
+<ParamField body="notification_language" type="string">
+  `zh`, `en`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "name": "Support team"
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[列出通知渠道](/cn/api/v2/list-notification-channels)

@@ -1,0 +1,51 @@
+---
+title: "Save customer reactivation settings"
+api: "POST https://revor.ai/api/v2/reception/update_agent_reactivation"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Pass the latest version and all rounds. Enabling this feature may contact real customers. The example keeps it disabled. Re-read the version before the next update.
+
+Permission `agents:write` · MCP `revor_update_agent_reactivation`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="settings" type="object" required>
+  Include enabled and 1–3 rounds. Supply every field shown in the example for each round. Modes are history_context, reference_guided and fixed_template. Use fixed_content for fixed_template. Set wait_unit to minutes, hours or days.
+</ParamField>
+
+<ParamField body="version" type="integer" required>
+  Copy version from get_agent_reactivation.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "settings": {
+    "enabled": false,
+    "rounds": [
+      {
+        "wait_value": 3,
+        "wait_unit": "days",
+        "mode": "history_context",
+        "reference": "",
+        "instruction": "Ask whether the buyer needs help choosing a delivery option.",
+        "template_binding_id": "",
+        "attachments": []
+      }
+    ]
+  },
+  "version": 1
+}
+```
+
+## Response fields
+
+On success, check `version`, `settings` alongside `ok` and `request_id`.
+
+[Get customer reactivation settings](/api/v2/get-agent-reactivation) · [Preview a reactivation message](/api/v2/preview-agent-reactivation)

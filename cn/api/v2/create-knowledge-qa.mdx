@@ -1,0 +1,38 @@
+---
+title: "发布单条问答"
+api: "POST https://revor.ai/api/v2/reception/create_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+直接发布一条问答。alt_questions 表示相似问法的后台处理情况，可直接检索原问题。
+
+权限 `knowledge:write` · MCP `revor_create_knowledge_qa`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="question" type="string" required>
+  1–1000 字符。
+</ParamField>
+
+<ParamField body="answer" type="string" required>
+  1–10000 字符。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "question": "When does standard shipping arrive?",
+  "answer": "Standard delivery takes 3–5 business days."
+}
+```
+
+## 响应字段
+
+成功时查看 `item`, `alt_questions`。响应还包含 `ok` 和 `request_id`。
+
+[测试知识库检索](/cn/api/v2/search-knowledge-base)

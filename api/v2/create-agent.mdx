@@ -1,0 +1,130 @@
+---
+title: "Create a Leads qualification agent"
+api: "POST https://revor.ai/api/v2/reception/create_agent"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Create a draft without a website or connected account. Set default_mode to autoreply. Save item.id and item.updated_at for edits. Publishing is a separate step.
+
+Permission `agents:write` · MCP `revor_create_agent`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="name" type="string" required>
+  1–200 characters.
+</ParamField>
+
+<ParamField body="autoreply_system_prompt" type="string" required>
+  1–100000 characters.
+</ParamField>
+
+<ParamField body="default_mode" type="string" required>
+  `autoreply`.
+</ParamField>
+
+<ParamField body="description" type="string">
+  Short description of the agent’s role.
+</ParamField>
+
+<ParamField body="sender_name" type="string">
+  Name the agent uses when replying.
+</ParamField>
+
+<ParamField body="sender_title" type="string">
+  Sender’s job title.
+</ParamField>
+
+<ParamField body="sender_company_name" type="string">
+  Company represented by the sender.
+</ParamField>
+
+<ParamField body="sender_company_website" type="string">
+  Company website URL.
+</ParamField>
+
+<ParamField body="sender_company_summary" type="string">
+  Company background for replies.
+</ParamField>
+
+<ParamField body="sender_bio" type="string">
+  Brief professional background for the sender.
+</ParamField>
+
+<ParamField body="style_tags" type="string[]">
+  0–100 entries.
+</ParamField>
+
+<ParamField body="autoreply_goal_prompt" type="string">
+  Describe the goal of the conversation.
+</ParamField>
+
+<ParamField body="autoreply_reference_template" type="string">
+  Example response for tone and wording.
+</ParamField>
+
+<ParamField body="autoreply_stop_settings" type="object">
+  See [agent settings](/api/v2/agents-update).
+</ParamField>
+
+<ParamField body="autoreply_first_reply_settings" type="object">
+  Use enabled, channels (linkedin or whatsapp), fixed_welcome_enabled and fixed_welcome_message for the first reply.
+</ParamField>
+
+<ParamField body="autoreply_plugins" type="object">
+  Use objects with an enabled flag for manual_reply_stop, knowledge_search, first_reply_image or auto_stop.
+</ParamField>
+
+<ParamField body="autoreply_batch_buffer" type="object">
+  Set enabled, min_seconds and max_seconds. Both bounds must be 0–300 seconds, with the minimum no higher than the maximum.
+</ParamField>
+
+<ParamField body="autoreply_block_prior_platform_conversation" type="boolean">
+  Skip contacts with a prior conversation on this platform.
+</ParamField>
+
+<ParamField body="knowledge_settings" type="object">
+  Pass kb_ids as an array of knowledge base IDs.
+</ParamField>
+
+<ParamField body="send_language" type="string">
+  1–100 characters.
+</ParamField>
+
+<ParamField body="extra_context" type="string">
+  Additional business context for replies.
+</ParamField>
+
+<ParamField body="linkedin_enabled" type="boolean">
+  Enable LinkedIn for this draft. Bind the account separately.
+</ParamField>
+
+<ParamField body="whatsapp_enabled" type="boolean">
+  Enable WhatsApp for this draft. Bind the account separately.
+</ParamField>
+
+Replace the example knowledge base ID with your own or omit both knowledge settings and the search plugin.
+
+## Request body example
+
+```json
+{
+  "name": "OrbitDesk",
+  "autoreply_system_prompt": "Answer shipping questions from the knowledge base and ask for clarification when details are missing.",
+  "default_mode": "autoreply",
+  "knowledge_settings": {
+    "kb_ids": [
+      "e85b51b9-1160-4321-b55a-ace175135bd3"
+    ]
+  },
+  "autoreply_plugins": {
+    "knowledge_search": {
+      "enabled": true
+    }
+  }
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[Simulate an inbound message](/api/v2/preview-autoreply)

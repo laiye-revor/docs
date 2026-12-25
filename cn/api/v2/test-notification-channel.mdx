@@ -1,0 +1,33 @@
+---
+title: "发送测试通知"
+api: "POST https://revor.ai/api/v2/reception/test_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+此操作会真实发送通知。明确获得许可后才将 confirm_send 设为 true。如只需查看文案，请使用 preview_notification。
+
+权限 `notifications:write` · MCP `revor_test_notification_channel`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="channel_id" type="string" required>
+  list_notification_channels 返回的通知渠道 ID。
+</ParamField>
+
+<ParamField body="confirm_send" type="boolean" required>
+  `true`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "confirm_send": true
+}
+```
+
+## 响应字段
+
+成功时查看 `sent`。响应还包含 `ok` 和 `request_id`。
+
+[预览通知](/cn/api/v2/preview-notification)

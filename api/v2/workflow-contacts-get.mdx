@@ -38,14 +38,14 @@ Read the contacts associated with a specific table item and field key.
 ### Supported field keys
 
 - `imported_contacts`
-- `snovio_key_contacts`
+- `key_contacts`
 - `company_social_contacts`
 - Custom contact column keys (discover with `/research/columns`)
 
 ## Contact field formats by source
 
 <AccordionGroup>
-  <Accordion title="Snovio contacts">
+  <Accordion title="Key contacts">
     - `email`
     - `firstName`
     - `lastName`
@@ -80,6 +80,6 @@ Unsupported fields are rejected. Read responses contain `contacts` and `channels
 </Tip>
 
 ```bash cURL
-curl -X GET "https://revor.ai/api/v2/websets/{websetId}/items/{itemId}/contacts/snovio_key_contacts" \
+curl -X GET "https://revor.ai/api/v2/websets/{websetId}/items/{itemId}/contacts/key_contacts" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME"
 ```

@@ -1,0 +1,33 @@
+---
+title: "查询知识库生成进度"
+api: "POST https://revor.ai/api/v2/reception/get_knowledge_job"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用生成接口返回的 job_id 和同一个知识库 ID。根据 status、latest_step 和 finished_at 检查进度，再读取已发布问答。
+
+权限 `knowledge:read` · MCP `revor_get_knowledge_job`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="job_id" type="string" required>
+  使用 generate_knowledge_qa 返回的 job_id。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "job_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741"
+}
+```
+
+## 响应字段
+
+成功时查看 `job_id`, `status`, `latest_step`, `finished_at`。响应还包含 `ok` 和 `request_id`。
+
+[列出知识库问答](/cn/api/v2/list-knowledge-qa)

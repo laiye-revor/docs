@@ -1,0 +1,38 @@
+---
+title: "用 JSON 导入问答"
+api: "POST https://revor.ai/api/v2/reception/import_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+向 table 类型知识库追加问答，无需上传文件。每项必填 question 和 answer，可选 category。重试前核对 ids，避免重复追加。
+
+权限 `knowledge:write` · MCP `revor_import_knowledge_qa`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="pairs" type="object[]" required>
+  每项包含 question（1–1000 字符）、answer（1–10000 字符）和可选的 category（最多 32 字符）。 1–1000 项。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "pairs": [
+    {
+      "question": "When does standard shipping arrive?",
+      "answer": "Standard delivery takes 3–5 business days."
+    }
+  ]
+}
+```
+
+## 响应字段
+
+成功时查看 `ids`, `alt_questions`。响应还包含 `ok` 和 `request_id`。
+
+[测试知识库检索](/cn/api/v2/search-knowledge-base)

@@ -35,8 +35,20 @@ Example response, showing selected fields only.
   Use the `id` of the [prospect list](/api/v2/websets-list) containing the failed attempt.
 </ParamField>
 
-<ParamField body="item_id" type="string" required>
-  Row ID from [List prospects](/api/v2/websets-items).
+<ParamField body="item_id" type="string">
+  Supply a single row UUID or use item_ids. Choose exactly one.
+</ParamField>
+
+<ParamField body="item_ids" type="string[]">
+  1–20 row UUIDs on one channel.
+</ParamField>
+
+<ParamField body="issue" type="string">
+  Exact issue from a previous result.
+</ParamField>
+
+<ParamField body="offset" type="integer">
+  0–1000. Continue with next_offset. If candidate_cap_reached is true, request fewer rows.
 </ParamField>
 
 <ParamField body="channel" type="string" required>

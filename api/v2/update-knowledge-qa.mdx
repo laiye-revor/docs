@@ -1,0 +1,42 @@
+---
+title: "Edit a question or answer"
+api: "POST https://revor.ai/api/v2/reception/update_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Supply question, answer or both. Fields you omit stay unchanged. Read the saved pair in item.
+
+Permission `knowledge:write` · MCP `revor_update_knowledge_qa`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="pair_id" type="string" required>
+  Use items[].id from list_knowledge_qa.
+</ParamField>
+
+<ParamField body="question" type="string">
+  1–1000 characters.
+</ParamField>
+
+<ParamField body="answer" type="string">
+  1–10000 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "pair_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741",
+  "answer": "Standard delivery takes 3–5 business days."
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[List questions and answers](/api/v2/list-knowledge-qa)

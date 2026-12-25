@@ -1,0 +1,40 @@
+---
+title: "List questions and answers"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Read published pairs by default. Select draft to review unpublished pairs. Use items[].id as pair_id.
+
+Permission `knowledge:read` · MCP `revor_list_knowledge_qa`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="page" type="integer">
+  Default `1`. 1–100000.
+</ParamField>
+
+<ParamField body="page_size" type="integer">
+  Default `20`. 1–100.
+</ParamField>
+
+<ParamField body="lifecycle_status" type="string">
+  `published`, `draft`. Default `published`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## Response fields
+
+On success, check `items` alongside `ok` and `request_id`.
+
+[Edit a question or answer](/api/v2/update-knowledge-qa)

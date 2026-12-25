@@ -1,0 +1,28 @@
+---
+title: "查询知识库"
+api: "POST https://revor.ai/api/v2/reception/get_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+导入或生成问答前检查 item.source_type 和 item.published_count。文本来源还会返回 source_text。
+
+权限 `knowledge:read` · MCP `revor_get_knowledge_base`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[列出知识库问答](/cn/api/v2/list-knowledge-qa)

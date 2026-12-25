@@ -1,0 +1,30 @@
+---
+title: "List knowledge bases"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_bases"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Page through your knowledge bases. Use items[].id as kb_id and add selected IDs to the agent’s knowledge_settings.kb_ids.
+
+Permission `knowledge:read` · MCP `revor_list_knowledge_bases`.
+
+<ParamField body="page" type="integer">
+  Default `1`. 1–100000.
+</ParamField>
+
+<ParamField body="page_size" type="integer">
+  Default `20`. 1–100.
+</ParamField>
+
+## Request body example
+
+```json
+{}
+```
+
+## Response fields
+
+On success, check `items`, `total`, `page`, `page_size` alongside `ok` and `request_id`.
+
+[Get a knowledge base](/api/v2/get-knowledge-base)

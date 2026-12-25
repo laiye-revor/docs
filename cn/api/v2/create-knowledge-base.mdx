@@ -1,0 +1,41 @@
+---
+title: "创建知识库"
+api: "POST https://revor.ai/api/v2/reception/create_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+纯 JSON 导入选 table，上传文件选 document。text 必须传 source_text，website 必须传 seed_urls，其他类型省略这两个字段。将 item.id 用作 kb_id。
+
+权限 `knowledge:write` · MCP `revor_create_knowledge_base`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="name" type="string" required>
+  1–200 字符。
+</ParamField>
+
+<ParamField body="source_type" type="string" required>
+  `text`, `table`, `website`, `document`.
+</ParamField>
+
+<ParamField body="source_text" type="string">
+  40–200000 字符。
+</ParamField>
+
+<ParamField body="seed_urls" type="string[]">
+  1–50 项。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "name": "OrbitDesk",
+  "source_type": "table"
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[用 JSON 导入问答](/cn/api/v2/import-knowledge-qa) · [初始化知识库文件上传](/cn/api/v2/initialize-knowledge-upload) · [生成并发布问答](/cn/api/v2/generate-knowledge-qa)

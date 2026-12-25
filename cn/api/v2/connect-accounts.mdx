@@ -42,6 +42,8 @@ curl --get \
   --data-urlencode "can_send=true"
 ```
 
+第三方账号的 REST 响应返回 `provider: "third_party"`，MCP 省略这类账号的 provider。请按 native_capabilities 和连接状态选择账号。
+
 ## 响应示例
 
 ```json 200

@@ -89,6 +89,7 @@
                   "api/v2/prospect-workflow",
                   "api/v2/rate-limits",
                   "api/v2/credits",
+                  "api/v2/credit-transactions",
                   "api/v2/jobs"
                 ]
               },
@@ -151,6 +152,9 @@
                   "api/v2/websets-detail",
                   "api/v2/websets-strategy",
                   "api/v2/websets-items",
+                  "api/v2/update-prospects",
+                  "api/v2/get-company-completion",
+                  "api/v2/complete-company-profiles",
                   "api/v2/websets-items-stream",
                   "api/v2/websets-find-more",
                   "api/v2/websets-find-more-stream",
@@ -206,6 +210,58 @@
                   "api/v2/customs",
                   "api/v2/customs-company-candidates",
                   "api/v2/customs-companies-search"
+                ]
+              },
+              {
+                "group": "Leads qualification",
+                "pages": [
+                  "api/v2/create-agent",
+                  "api/v2/preview-autoreply",
+                  "api/v2/initialize-agent-upload",
+                  "api/v2/complete-agent-upload",
+                  "api/v2/remove-first-reply-attachment"
+                ]
+              },
+              {
+                "group": "Knowledge base",
+                "pages": [
+                  "api/v2/list-knowledge-bases",
+                  "api/v2/get-knowledge-base",
+                  "api/v2/create-knowledge-base",
+                  "api/v2/update-knowledge-base",
+                  "api/v2/delete-knowledge-base",
+                  "api/v2/list-knowledge-qa",
+                  "api/v2/search-knowledge-base",
+                  "api/v2/create-knowledge-qa",
+                  "api/v2/import-knowledge-qa",
+                  "api/v2/update-knowledge-qa",
+                  "api/v2/delete-knowledge-qa",
+                  "api/v2/generate-knowledge-qa",
+                  "api/v2/get-knowledge-job",
+                  "api/v2/initialize-knowledge-upload",
+                  "api/v2/complete-knowledge-upload",
+                  "api/v2/list-knowledge-materials",
+                  "api/v2/delete-knowledge-material"
+                ]
+              },
+              {
+                "group": "Notifications",
+                "pages": [
+                  "api/v2/list-notification-channels",
+                  "api/v2/create-notification-channel",
+                  "api/v2/update-notification-channel",
+                  "api/v2/delete-notification-channel",
+                  "api/v2/test-notification-channel",
+                  "api/v2/preview-notification"
+                ]
+              },
+              {
+                "group": "Customer reactivation",
+                "pages": [
+                  "api/v2/get-agent-reactivation",
+                  "api/v2/update-agent-reactivation",
+                  "api/v2/generate-agent-reactivation",
+                  "api/v2/preview-agent-reactivation"
                 ]
               },
               {
@@ -334,6 +390,7 @@
                   "cn/api/v2/prospect-workflow",
                   "cn/api/v2/rate-limits",
                   "cn/api/v2/credits",
+                  "cn/api/v2/credit-transactions",
                   "cn/api/v2/jobs"
                 ]
               },
@@ -396,6 +453,9 @@
                   "cn/api/v2/websets-detail",
                   "cn/api/v2/websets-strategy",
                   "cn/api/v2/websets-items",
+                  "cn/api/v2/update-prospects",
+                  "cn/api/v2/get-company-completion",
+                  "cn/api/v2/complete-company-profiles",
                   "cn/api/v2/websets-items-stream",
                   "cn/api/v2/websets-find-more",
                   "cn/api/v2/websets-find-more-stream",
@@ -451,6 +511,58 @@
                   "cn/api/v2/customs",
                   "cn/api/v2/customs-company-candidates",
                   "cn/api/v2/customs-companies-search"
+                ]
+              },
+              {
+                "group": "询盘接待",
+                "pages": [
+                  "cn/api/v2/create-agent",
+                  "cn/api/v2/preview-autoreply",
+                  "cn/api/v2/initialize-agent-upload",
+                  "cn/api/v2/complete-agent-upload",
+                  "cn/api/v2/remove-first-reply-attachment"
+                ]
+              },
+              {
+                "group": "知识库",
+                "pages": [
+                  "cn/api/v2/list-knowledge-bases",
+                  "cn/api/v2/get-knowledge-base",
+                  "cn/api/v2/create-knowledge-base",
+                  "cn/api/v2/update-knowledge-base",
+                  "cn/api/v2/delete-knowledge-base",
+                  "cn/api/v2/list-knowledge-qa",
+                  "cn/api/v2/search-knowledge-base",
+                  "cn/api/v2/create-knowledge-qa",
+                  "cn/api/v2/import-knowledge-qa",
+                  "cn/api/v2/update-knowledge-qa",
+                  "cn/api/v2/delete-knowledge-qa",
+                  "cn/api/v2/generate-knowledge-qa",
+                  "cn/api/v2/get-knowledge-job",
+                  "cn/api/v2/initialize-knowledge-upload",
+                  "cn/api/v2/complete-knowledge-upload",
+                  "cn/api/v2/list-knowledge-materials",
+                  "cn/api/v2/delete-knowledge-material"
+                ]
+              },
+              {
+                "group": "通知管理",
+                "pages": [
+                  "cn/api/v2/list-notification-channels",
+                  "cn/api/v2/create-notification-channel",
+                  "cn/api/v2/update-notification-channel",
+                  "cn/api/v2/delete-notification-channel",
+                  "cn/api/v2/test-notification-channel",
+                  "cn/api/v2/preview-notification"
+                ]
+              },
+              {
+                "group": "客户再激活",
+                "pages": [
+                  "cn/api/v2/get-agent-reactivation",
+                  "cn/api/v2/update-agent-reactivation",
+                  "cn/api/v2/generate-agent-reactivation",
+                  "cn/api/v2/preview-agent-reactivation"
                 ]
               },
               {

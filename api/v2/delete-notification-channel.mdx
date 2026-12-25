@@ -1,0 +1,33 @@
+---
+title: "Delete a notification channel"
+api: "POST https://revor.ai/api/v2/reception/delete_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Remove references from agents first. Confirm the destination before deleting the unused channel.
+
+Permission `notifications:write` · MCP `revor_delete_notification_channel`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="channel_id" type="string" required>
+  Notification channel ID from list_notification_channels.
+</ParamField>
+
+<ParamField body="confirm" type="boolean" required>
+  `true`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "confirm": true
+}
+```
+
+## Response fields
+
+On success, check `deleted`, `default_channel_id` alongside `ok` and `request_id`.
+
+[List notification channels](/api/v2/list-notification-channels)

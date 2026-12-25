@@ -1,0 +1,33 @@
+---
+title: "Send a test notification"
+api: "POST https://revor.ai/api/v2/reception/test_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+This sends a real notification to the selected destination. Obtain explicit approval before setting confirm_send to true. Use preview_notification to review the text safely.
+
+Permission `notifications:write` · MCP `revor_test_notification_channel`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="channel_id" type="string" required>
+  Notification channel ID from list_notification_channels.
+</ParamField>
+
+<ParamField body="confirm_send" type="boolean" required>
+  `true`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "confirm_send": true
+}
+```
+
+## Response fields
+
+On success, check `sent` alongside `ok` and `request_id`.
+
+[Preview a notification](/api/v2/preview-notification)

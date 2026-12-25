@@ -1,0 +1,33 @@
+---
+title: "Check knowledge generation"
+api: "POST https://revor.ai/api/v2/reception/get_knowledge_job"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use the job_id returned by generate_knowledge_qa with the same knowledge base. Check status, latest_step and finished_at before reading published pairs.
+
+Permission `knowledge:read` · MCP `revor_get_knowledge_job`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="job_id" type="string" required>
+  Use the job_id returned by generate_knowledge_qa.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "job_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741"
+}
+```
+
+## Response fields
+
+On success, check `job_id`, `status`, `latest_step`, `finished_at` alongside `ok` and `request_id`.
+
+[List questions and answers](/api/v2/list-knowledge-qa)

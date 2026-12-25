@@ -1,0 +1,46 @@
+---
+title: "Simulate an inbound message"
+api: "POST https://revor.ai/api/v2/reception/preview_autoreply"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Simulate a turn on a saved agent without sending messages or notifications. Supply either message or messages. Processing starts immediately without the configured reply delay. Reuse conversation_id until stopped is true. Check handoff and reason before continuing. Avoid repeating a turn if its outcome is unknown.
+
+Permission `agents:write` · MCP `revor_preview_autoreply`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="channel" type="string" required>
+  `linkedin`, `whatsapp`.
+</ParamField>
+
+<ParamField body="conversation_id" type="string">
+  Reuse the previous preview’s ID to continue that simulation.
+</ParamField>
+
+<ParamField body="message" type="string">
+  1–12000 characters.
+</ParamField>
+
+<ParamField body="messages" type="string[]">
+  1–20 entries.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "channel": "whatsapp",
+  "message": "When does standard shipping arrive?"
+}
+```
+
+## Response fields
+
+On success, check `conversation_id`, `replies`, `knowledge`, `stopped`, `reason`, `handoff`, `preview_only` alongside `ok` and `request_id`.
+
+[Create a Leads qualification agent](/api/v2/create-agent)

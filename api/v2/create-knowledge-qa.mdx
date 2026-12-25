@@ -1,0 +1,38 @@
+---
+title: "Publish a question and answer"
+api: "POST https://revor.ai/api/v2/reception/create_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Publish a single pair immediately. The alt_questions field reports background processing for alternative phrasings. You can test the original question directly.
+
+Permission `knowledge:write` · MCP `revor_create_knowledge_qa`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="question" type="string" required>
+  1–1000 characters.
+</ParamField>
+
+<ParamField body="answer" type="string" required>
+  1–10000 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "question": "When does standard shipping arrive?",
+  "answer": "Standard delivery takes 3–5 business days."
+}
+```
+
+## Response fields
+
+On success, check `item`, `alt_questions` alongside `ok` and `request_id`.
+
+[Test knowledge retrieval](/api/v2/search-knowledge-base)

@@ -1,0 +1,28 @@
+---
+title: "List knowledge materials"
+api: "POST https://revor.ai/api/v2/reception/list_knowledge_materials"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Review file_name, file_size_bytes and parse_status. Use items[].id to select a material. The list excludes raw files and storage paths.
+
+Permission `knowledge:read` · MCP `revor_list_knowledge_materials`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## Response fields
+
+On success, check `items` alongside `ok` and `request_id`.
+
+[Delete a knowledge material](/api/v2/delete-knowledge-material)

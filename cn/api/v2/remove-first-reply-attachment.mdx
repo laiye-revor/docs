@@ -1,0 +1,33 @@
+---
+title: "移除首次回复附件"
+api: "POST https://revor.ai/api/v2/reception/remove_first_reply_attachment"
+authMethod: "bearer"
+playground: "simple"
+---
+
+移除前读取智能体最新的 updated_at 并核对附件。修改后检查保存的智能体。
+
+权限 `agents:write` · MCP `revor_remove_first_reply_attachment`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="agent_id" type="string" required>
+  已保存的智能体 ID。
+</ParamField>
+
+<ParamField body="expected_updated_at" type="string" required>
+  从最新智能体详情复制 item.updated_at。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "expected_updated_at": "2026-12-01T08:30:00.000Z"
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[初始化智能体附件上传](/cn/api/v2/initialize-agent-upload)

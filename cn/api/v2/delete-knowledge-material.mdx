@@ -1,0 +1,33 @@
+---
+title: "删除知识库材料"
+api: "POST https://revor.ai/api/v2/reception/delete_knowledge_material"
+authMethod: "bearer"
+playground: "simple"
+---
+
+移除一份来源材料。之前生成的问答仍会保留，请另行检查。
+
+权限 `knowledge:write` · MCP `revor_delete_knowledge_material`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="material_id" type="string" required>
+  使用 list_knowledge_materials 返回的 items[].id。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "material_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741"
+}
+```
+
+## 响应字段
+
+成功时查看 `deleted`。响应还包含 `ok` 和 `request_id`。
+
+[列出知识库问答](/cn/api/v2/list-knowledge-qa)

@@ -1,0 +1,28 @@
+---
+title: "查询积分流水"
+api: "GET https://revor.ai/api/v2/credits/transactions"
+authMethod: "bearer"
+playground: "simple"
+---
+
+按时间倒序查看积分增减，时间使用 UTC。查询当前余额请使用[积分余额](/cn/api/v2/credits)。
+
+`billing.credits:read` · MCP `revor_list_credit_transactions`
+
+<ParamField query="page" type="integer">
+  从 1 开始，最大 1000000。
+</ParamField>
+
+<ParamField query="page_size" type="integer">
+  每页 1–50 条，默认 20。
+</ParamField>
+
+<ParamField query="include_detail" type="boolean">
+  设为 true 返回关联用量和结算明细，默认 false。
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/credits/transactions?page=1&page_size=20&include_detail=true" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+读取每项的 reference、created_at、type 和带正负号的 credits。has_more 为 true 时继续下一页。detail 为空表示无可查看的关联任务。可检查 phase、status、requested_units 与 billable_units。同一任务可能关联多条流水，请勿跨行累加 task_final_credits。

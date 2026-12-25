@@ -1,0 +1,28 @@
+---
+title: "补全导入的企业画像"
+api: "POST https://revor.ai/api/v2/websets/{webset_id}/company-completion"
+authMethod: "bearer"
+playground: "simple"
+---
+
+为全部符合条件的行补全公司名称、网站和简介。请先[预估费用](/cn/api/v2/get-company-completion)并获得预算授权。未找到结果的行也会计费。此操作不会查找联系人或启动触达。
+
+`websets.research:write` · MCP `revor_complete_company_profiles`
+
+<ParamField path="webset_id" type="string" required>
+  已完成导入的公司名单 UUID，请使用名单 ID。
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  长度 1–200 个字符。仅在原样重试时复用相同的键。MCP 使用 idempotency_key。
+</ParamField>
+
+<ParamField body="max_credits" type="integer" required>
+  正整数积分上限。预算不足时拒绝启动，不会只处理部分行。
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion" -H "Authorization: Bearer $REVOR_API_KEY" -H "Content-Type: application/json" -H "Idempotency-Key: $REQUEST_KEY" --data '{"max_credits":100}'
+```
+
+HTTP 202 表示已受理。保存 run.id，作为 GET 接口的 run_id 查询进度。使用更新后的行前先检查 run.status。

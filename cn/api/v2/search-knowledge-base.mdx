@@ -1,0 +1,41 @@
+---
+title: "测试知识库检索"
+api: "POST https://revor.ai/api/v2/reception/search_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+用客户问题检索已发布的问答，检查 items 中的结果与分数。测试不会发送消息或生成新问答。
+
+权限 `knowledge:read` · MCP `revor_search_knowledge_base`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="q" type="string" required>
+  用于匹配已发布问答的客户问题。 1–2000 字符。
+</ParamField>
+
+<ParamField body="limit" type="integer">
+  1–20.
+</ParamField>
+
+<ParamField body="locale" type="string">
+  `en`, `zh`.
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "q": "When does standard shipping arrive?"
+}
+```
+
+## 响应字段
+
+成功时查看 `items`。响应还包含 `ok` 和 `request_id`。
+
+[模拟客户来信](/cn/api/v2/preview-autoreply)

@@ -1,0 +1,130 @@
+---
+title: "创建询盘接待智能体"
+api: "POST https://revor.ai/api/v2/reception/create_agent"
+authMethod: "bearer"
+playground: "simple"
+---
+
+无需网站或已关联账号即可创建草稿。default_mode 固定为 autoreply。保存 item.id 和 item.updated_at 供编辑使用，发布需另行操作。
+
+权限 `agents:write` · MCP `revor_create_agent`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+<ParamField body="name" type="string" required>
+  1–200 字符。
+</ParamField>
+
+<ParamField body="autoreply_system_prompt" type="string" required>
+  1–100000 字符。
+</ParamField>
+
+<ParamField body="default_mode" type="string" required>
+  `autoreply`.
+</ParamField>
+
+<ParamField body="description" type="string">
+  智能体职责简介。
+</ParamField>
+
+<ParamField body="sender_name" type="string">
+  回复时使用的发件人名称。
+</ParamField>
+
+<ParamField body="sender_title" type="string">
+  发件人职位。
+</ParamField>
+
+<ParamField body="sender_company_name" type="string">
+  发件人代表的公司。
+</ParamField>
+
+<ParamField body="sender_company_website" type="string">
+  公司网站地址。
+</ParamField>
+
+<ParamField body="sender_company_summary" type="string">
+  用于回复的公司背景。
+</ParamField>
+
+<ParamField body="sender_bio" type="string">
+  发件人的职业背景。
+</ParamField>
+
+<ParamField body="style_tags" type="string[]">
+  0–100 项。
+</ParamField>
+
+<ParamField body="autoreply_goal_prompt" type="string">
+  描述接待目标。
+</ParamField>
+
+<ParamField body="autoreply_reference_template" type="string">
+  提供回复语气和措辞示例。
+</ParamField>
+
+<ParamField body="autoreply_stop_settings" type="object">
+  参见[智能体配置](/cn/api/v2/agents-update).
+</ParamField>
+
+<ParamField body="autoreply_first_reply_settings" type="object">
+  通过 enabled、channels（linkedin 或 whatsapp）、fixed_welcome_enabled 和 fixed_welcome_message 设置首次回复。
+</ParamField>
+
+<ParamField body="autoreply_plugins" type="object">
+  为 manual_reply_stop、knowledge_search、first_reply_image 或 auto_stop 分别传入带 enabled 的对象。
+</ParamField>
+
+<ParamField body="autoreply_batch_buffer" type="object">
+  传入 enabled、min_seconds 和 max_seconds。上下限均为 0–300 秒，最小值不能超过最大值。
+</ParamField>
+
+<ParamField body="autoreply_block_prior_platform_conversation" type="boolean">
+  跳过在此平台已有历史对话的联系人。
+</ParamField>
+
+<ParamField body="knowledge_settings" type="object">
+  kb_ids 为知识库 ID 数组。
+</ParamField>
+
+<ParamField body="send_language" type="string">
+  1–100 字符。
+</ParamField>
+
+<ParamField body="extra_context" type="string">
+  补充接待时的业务背景。
+</ParamField>
+
+<ParamField body="linkedin_enabled" type="boolean">
+  为草稿启用 LinkedIn，账号另行绑定。
+</ParamField>
+
+<ParamField body="whatsapp_enabled" type="boolean">
+  为草稿启用 WhatsApp，账号另行绑定。
+</ParamField>
+
+将示例中的知识库 ID 替换为自己的 ID，也可以同时省略知识库设置和检索插件。
+
+## 请求体示例
+
+```json
+{
+  "name": "OrbitDesk",
+  "autoreply_system_prompt": "Answer shipping questions from the knowledge base and ask for clarification when details are missing.",
+  "default_mode": "autoreply",
+  "knowledge_settings": {
+    "kb_ids": [
+      "e85b51b9-1160-4321-b55a-ace175135bd3"
+    ]
+  },
+  "autoreply_plugins": {
+    "knowledge_search": {
+      "enabled": true
+    }
+  }
+}
+```
+
+## 响应字段
+
+成功时查看 `item`。响应还包含 `ok` 和 `request_id`。
+
+[模拟客户来信](/cn/api/v2/preview-autoreply)

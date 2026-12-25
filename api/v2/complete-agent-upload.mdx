@@ -1,0 +1,43 @@
+---
+title: "Verify an agent attachment"
+api: "POST https://revor.ai/api/v2/reception/complete_agent_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Use the original purpose and ticket after PUT. Completing first_reply immediately saves and enables the attachment and returns item. For reactivation, add the returned attachment to a round before saving settings.
+
+Permission `agents:write` · MCP `revor_complete_agent_upload`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="agent_id" type="string" required>
+  Saved agent ID.
+</ParamField>
+
+<ParamField body="expected_updated_at" type="string" required>
+  Copy item.updated_at from the latest agent read.
+</ParamField>
+
+<ParamField body="purpose" type="string" required>
+  `first_reply`, `reactivation`.
+</ParamField>
+
+<ParamField body="ticket" type="string" required>
+  Private ticket returned by the upload initialization step. 0–5000 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "agent_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "expected_updated_at": "2026-12-01T08:30:00.000Z",
+  "purpose": "first_reply",
+  "ticket": "REPLACE_WITH_UPLOAD_TICKET"
+}
+```
+
+## Response fields
+
+On success, check `item / attachment` alongside `ok` and `request_id`.
+
+[Remove the first reply attachment](/api/v2/remove-first-reply-attachment) · [Save customer reactivation settings](/api/v2/update-agent-reactivation)

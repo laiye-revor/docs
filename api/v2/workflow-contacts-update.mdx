@@ -39,7 +39,7 @@ Replace the entire contact collection for a specific table item and field key.
 ### Supported field keys
 
 - `imported_contacts`
-- `snovio_key_contacts`
+- `key_contacts`
 - `company_social_contacts`
 - Custom contact column keys (discover with `/research/columns`)
 
@@ -68,7 +68,7 @@ Replace the entire contact collection for a specific table item and field key.
 ## Contact field formats by source
 
 <AccordionGroup>
-  <Accordion title="Snovio contacts">
+  <Accordion title="Key contacts">
     - `email`
     - `firstName`
     - `lastName`
@@ -103,7 +103,7 @@ Unsupported fields are rejected. Read responses contain `contacts` and `channels
 </Tip>
 
 ```bash cURL
-curl -X PATCH "https://revor.ai/api/v2/websets/{websetId}/items/{itemId}/contacts/snovio_key_contacts" \
+curl -X PATCH "https://revor.ai/api/v2/websets/{websetId}/items/{itemId}/contacts/key_contacts" \
   -H "Authorization: Bearer sk-revor-REPLACE_ME" \
   -H "Idempotency-Key: contacts-update-001" \
   -H "Content-Type: application/json" \

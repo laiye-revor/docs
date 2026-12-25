@@ -1,0 +1,49 @@
+---
+title: "初始化知识库文件上传"
+api: "POST https://revor.ai/api/v2/reception/initialize_knowledge_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+使用 document 知识库，支持最多 30 页的文本 PDF 或 DOCX，文件上限 15 MiB。过期前按返回的 headers 向 upload_url 发起 PUT，直接传原始字节。妥善保管地址和票据。
+
+权限 `knowledge:write` · MCP `revor_initialize_knowledge_upload`.
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+<ParamField body="file_name" type="string" required>
+  包含扩展名的原始文件名。 0–255 字符。
+</ParamField>
+
+<ParamField body="size" type="integer" required>
+  文件字节数。 1–15728640.
+</ParamField>
+
+<ParamField body="sha256" type="string" required>
+  原始文件内容的 SHA-256，使用 64 位小写十六进制字符串。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "file_name": "shipping.pdf",
+  "size": 15360,
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
+```
+
+请按实际文件替换示例大小和摘要。将上传地址用于文件 PUT，请勿向存储服务转发 Revor 的 Bearer 令牌。
+
+```bash
+curl --fail --request PUT "$UPLOAD_URL" -H "Content-Disposition: attachment" -H "Content-Type: application/octet-stream" --data-binary "@$FILE"
+```
+
+## 响应字段
+
+成功时查看 `upload_url`, `method`, `headers`, `ticket`, `expires_in`。响应还包含 `ok` 和 `request_id`。
+
+[校验并解析知识库文件](/cn/api/v2/complete-knowledge-upload)

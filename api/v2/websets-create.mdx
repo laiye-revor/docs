@@ -33,12 +33,16 @@ The existing `POST /api/v2/websets` endpoint remains supported with the same par
   List name, up to 200 characters.
 </ParamField>
 
+<ParamField body="excluded_webset_ids" type="string[]">
+  Exclude companies from up to 10 lists you own. Pass list UUIDs in priority order. The combined limit is 1,200 eligible entries.
+</ParamField>
+
 <ParamField body="source" type="string">
-  Omit for regular search. Use only `ces2027` to search CES 2027 exhibitors. Requires `target_kind` set to `company` (default). Each full or partial match costs 1 credit.
+  Omit for regular search. Use `ces2027` for CES 2027 or `nrf2027` for NRF 2027 exhibitors. Requires `target_kind` set to `company` (default). Each full or partial match costs 1 credit.
 </ParamField>
 
 <ParamField body="count" default="25" type="integer">
-  Regular search accepts `25` (default), `100`, `500` or `1000`. CES accepts `50` (default), `100`, `500` or `1000`. Plan limits apply. Free accounts can request 50 or 100 CES results per run.
+  Regular search accepts `25` (default), `100`, `500` or `1000`. Exhibitor search accepts `50` (default), `100`, `500` or `1000`. Plan limits apply. Free accounts can request 50 or 100 exhibitor results per run.
 </ParamField>
 
 <ParamField body="target_kind" default="company" type="string">
@@ -79,7 +83,13 @@ curl -X POST "https://revor.ai/api/v2/prospect-lists" \
 {"query": "Smart glasses brands", "source": "ces2027", "count": 50}
 ```
 
-CES creation and detail responses include `search_source` set to `ces2027`. Use a new `Idempotency-Key` when changing the source.
+The response includes the selected `search_source`. Change the idempotency key when changing the source.
+
+### NRF 2027 with exclusions
+
+```json
+{"query":"Retail analytics","target_kind":"company","source":"nrf2027","count":50,"excluded_webset_ids":["950db9a0-1e44-4498-a527-62444f9ee876"]}
+```
 
 ## Response
 
@@ -111,7 +121,7 @@ HTTP `202` accepted:
 | HTTP | Code | Description |
 | --- | --- | --- |
 | `400` | `webset_query_required` / `webset_query_too_long` | The query is missing or too long. |
-| `400` | `webset_source_unsupported` | Omit `source` or use `ces2027`. |
+| `400` | `webset_source_unsupported` | Omit `source` or use `ces2027` or `nrf2027`. |
 | `400` | `webset_count_invalid` | The requested count is not allowed. |
 | `400` | `webset_target_kind_unsupported` | The target kind is invalid. |
 | `403` | `webset_count_not_available_for_tier` | The current plan does not allow this count. |

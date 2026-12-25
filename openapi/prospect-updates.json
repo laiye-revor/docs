@@ -1,0 +1,178 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Revor AI prospect updates",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://revor.ai"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/api/v2/prospect-lists/{webset_id}/prospects": {
+      "patch": {
+        "operationId": "updateProspects",
+        "summary": "Update prospect descriptions",
+        "description": "Requires websets:write. Use websets:read to look up rows. All changes commit together. Maximum body size is 256 KiB.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "webset_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "updates": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "item_id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "patch": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "description": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 10000,
+                              "description": "Trimmed. Blank text, NUL and __PENDING__ are invalid."
+                            }
+                          },
+                          "required": [
+                            "description"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "item_id",
+                        "patch"
+                      ]
+                    },
+                    "description": "Use distinct item IDs."
+                  }
+                },
+                "required": [
+                  "updates"
+                ]
+              },
+              "example": {
+                "updates": [
+                  {
+                    "item_id": "bea6a96a-1122-499d-8317-8229f22c24ea",
+                    "patch": {
+                      "description": "Industrial pump manufacturer."
+                    }
+                  },
+                  {
+                    "item_id": "0a906747-f328-489e-878b-305ee589c9a0",
+                    "patch": {
+                      "description": "Precision sensor distributor."
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "400": {
+            "description": "Invalid request or duplicate ID"
+          },
+          "401": {
+            "description": "Invalid API key"
+          },
+          "403": {
+            "description": "Insufficient permissions"
+          },
+          "404": {
+            "description": "List or row unavailable"
+          },
+          "413": {
+            "description": "Body exceeds 256 KiB"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          },
+          "500": {
+            "description": "Update failed"
+          },
+          "200": {
+            "description": "All rows updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "const": true
+                    },
+                    "request_id": {
+                      "type": "string"
+                    },
+                    "webset_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "updated_count": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100
+                    },
+                    "item_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "request_id",
+                    "webset_id",
+                    "updated_count",
+                    "item_ids"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

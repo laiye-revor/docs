@@ -1,0 +1,33 @@
+---
+title: "Delete a question and answer"
+api: "POST https://revor.ai/api/v2/reception/delete_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Check the question and its knowledge base before deleting the pair. This removes the selected question and answer together.
+
+Permission `knowledge:write` · MCP `revor_delete_knowledge_qa`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="pair_id" type="string" required>
+  Use items[].id from list_knowledge_qa.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "pair_id": "a4bf65a1-9e05-48fa-b2d5-380468dd7741"
+}
+```
+
+## Response fields
+
+On success, check `deleted` alongside `ok` and `request_id`.
+
+[List questions and answers](/api/v2/list-knowledge-qa)

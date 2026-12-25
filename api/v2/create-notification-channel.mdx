@@ -1,0 +1,51 @@
+---
+title: "Create a notification channel"
+api: "POST https://revor.ai/api/v2/reception/create_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Confirm the destination and use the webhook URL for the chosen provider. Keep the full URL private. The response omits credentials.
+
+Permission `notifications:write` · MCP `revor_create_notification_channel`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="name" type="string" required>
+  1–200 characters.
+</ParamField>
+
+<ParamField body="webhook_url" type="string" required>
+  Private HTTPS endpoint for the selected provider. 0–4096 characters.
+</ParamField>
+
+<ParamField body="provider" type="string" required>
+  `feishu_bot`, `wecom_bot`, `dingtalk_bot`, `custom_webhook`.
+</ParamField>
+
+<ParamField body="enabled" type="boolean">
+  `enabled`.
+</ParamField>
+
+<ParamField body="is_default" type="boolean">
+  `is_default`.
+</ParamField>
+
+<ParamField body="notification_language" type="string">
+  `zh`, `en`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "name": "OrbitDesk",
+  "webhook_url": "https://example.com/replace-with-webhook",
+  "provider": "custom_webhook",
+  "enabled": false
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[Preview a notification](/api/v2/preview-notification) · [Send a test notification](/api/v2/test-notification-channel)

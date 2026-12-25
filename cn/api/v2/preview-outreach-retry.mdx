@@ -35,8 +35,20 @@ playground: "simple"
   从[潜客名单](/cn/api/v2/websets-list)取得触达失败的那份名单的 `id`。
 </ParamField>
 
-<ParamField body="item_id" type="string" required>
-  [名单明细](/cn/api/v2/websets-items)返回的行 ID，填入目标行的 `id`。
+<ParamField body="item_id" type="string">
+  单行 UUID，与 item_ids 二选一。
+</ParamField>
+
+<ParamField body="item_ids" type="string[]">
+  同一渠道的 1–20 个行 UUID。
+</ParamField>
+
+<ParamField body="issue" type="string">
+  精确匹配上次返回的 issue。
+</ParamField>
+
+<ParamField body="offset" type="integer">
+  范围 0–1000，使用 next_offset 继续。candidate_cap_reached 为 true 时请缩小行数。
 </ParamField>
 
 <ParamField body="channel" type="string" required>

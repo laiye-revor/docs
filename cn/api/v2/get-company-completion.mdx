@@ -1,0 +1,25 @@
+---
+title: "预估费用或查询企业画像补全进度"
+api: "GET https://revor.ai/api/v2/websets/{webset_id}/company-completion"
+authMethod: "bearer"
+playground: "simple"
+---
+
+对 CSV、XLSX 或记录导入的公司名单预估费用。省略 run_id 可读取 eligible_count、unit_credits、estimated_credits 和 latest_run。
+
+`websets.research:read` · MCP `revor_get_company_completion`
+
+<ParamField path="webset_id" type="string" required>
+  已完成导入的公司名单 UUID，请使用名单 ID。
+</ParamField>
+
+<ParamField query="run_id" type="string">
+  查询指定任务时传入启动响应的 run.id。
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion" -H "Authorization: Bearer $REVOR_API_KEY"
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion?run_id=$RUN_ID" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+指定 run_id 后检查 run 中的 status、completed_count、no_result_count 和 failed_count，以及可用时的 billing.reserved_credits 与 billing.final_credits。[启动补全](/cn/api/v2/complete-company-profiles) · [读取更新后的行](/cn/api/v2/websets-items)

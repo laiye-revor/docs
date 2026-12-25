@@ -1,0 +1,42 @@
+---
+title: "批量修改潜客描述"
+description: "在同一份名单中一次更新 1 到 100 家企业或个人的描述。"
+api: "PATCH https://revor.ai/api/v2/prospect-lists/{webset_id}/prospects"
+authMethod: "bearer"
+playground: "simple"
+---
+
+修改需要 `websets:write`，查询名单行使用 `websets:read`。先通过[查看潜客](/cn/api/v2/websets-items)获取 `items[].id`。使用 `detail=standard` 或 `detail=full` 查看当前的 `entity.description`。
+
+<ParamField path="webset_id" type="string" required>
+  名单 UUID，只在路径中传入。
+</ParamField>
+
+<ParamField body="updates" type="object[]" required>
+  每个元素包含唯一的 `item_id` 和 `patch.description`。更新一条时传一个元素。请求体最多 256 KiB。
+</ParamField>
+
+新描述会完整替换原文。去掉首尾空白后，长度须为 1 到 10,000，不能包含空字符或使用保留值 `__PENDING__`。
+
+```json
+{
+  "updates": [
+    {
+      "item_id": "bea6a96a-1122-499d-8317-8229f22c24ea",
+      "patch": {
+        "description": "Industrial pump manufacturer."
+      }
+    },
+    {
+      "item_id": "0a906747-f328-489e-878b-305ee589c9a0",
+      "patch": {
+        "description": "Precision sensor distributor."
+      }
+    }
+  ]
+}
+```
+
+成功时返回 `200`，包含 `webset_id`、`updated_count` 和按请求顺序排列的 `item_ids`。重复 ID 返回 `400`，名单或任意行不可见返回 `404`。任一行校验失败，整批都不会修改。
+
+[OpenAPI JSON](/openapi/prospect-updates.json)

@@ -1,0 +1,28 @@
+---
+title: "Complete imported company profiles"
+api: "POST https://revor.ai/api/v2/websets/{webset_id}/company-completion"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Fill missing company names, websites and descriptions across all eligible rows. [Check the estimate](/api/v2/get-company-completion) and get budget approval first. Rows without results also cost credits. This action leaves contacts and outreach unchanged.
+
+`websets.research:write` · MCP `revor_complete_company_profiles`
+
+<ParamField path="webset_id" type="string" required>
+  UUID of a completed imported company list. Use the list ID, not the import ID.
+</ParamField>
+
+<ParamField header="Idempotency-Key" type="string" required>
+  Supply 1–200 characters. Reuse the same key only for exact retries. Pass idempotency_key in MCP.
+</ParamField>
+
+<ParamField body="max_credits" type="integer" required>
+  Positive credit ceiling. An insufficient budget stops the request before a partial run can begin.
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion" -H "Authorization: Bearer $REVOR_API_KEY" -H "Content-Type: application/json" -H "Idempotency-Key: $REQUEST_KEY" --data '{"max_credits":100}'
+```
+
+HTTP 202 means the run was accepted. Save `run.id` and use it as `run_id` on the GET endpoint. Check `run.status` before using the updated rows.

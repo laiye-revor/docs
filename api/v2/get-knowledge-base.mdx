@@ -1,0 +1,28 @@
+---
+title: "Get a knowledge base"
+api: "POST https://revor.ai/api/v2/reception/get_knowledge_base"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Check item.source_type and item.published_count before importing or generating answers. Text sources also expose source_text.
+
+Permission `knowledge:read` · MCP `revor_get_knowledge_base`.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[List questions and answers](/api/v2/list-knowledge-qa)

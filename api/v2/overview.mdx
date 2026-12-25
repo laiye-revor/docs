@@ -40,6 +40,31 @@ Current paths and fields use `websets` / `webset` for prospect discovery. A webs
 
 Use [List opportunities](/api/v2/list-opportunities) and [Get an opportunity](/api/v2/get-opportunity) with `opportunities:read`. Full messages require `outreach.conversations:read`.
 
+## Leads qualification
+
+1. [Create a table knowledge base](/api/v2/create-knowledge-base) and [import JSON pairs](/api/v2/import-knowledge-qa). For documents, [upload a file](/api/v2/initialize-knowledge-upload), [confirm parsing](/api/v2/complete-knowledge-upload) and [generate answers](/api/v2/generate-knowledge-qa).
+2. [Test retrieval](/api/v2/search-knowledge-base), then [create a draft agent](/api/v2/create-agent) with the saved knowledge base ID.
+3. [Configure reply limits](/api/v2/agents-update) and [simulate an inbound message](/api/v2/preview-autoreply). A preview never delivers messages to customers.
+
+All reception operations use POST, including reads. Send a JSON body up to 2 MiB with your Bearer token. Use the upload URL for file bytes. For generation jobs, use get_knowledge_job.
+
+### Import and test a question without files
+
+With curl and jq installed, export REVOR_API_KEY and run the example once. It creates a table knowledge base and publishes a question. Reuse the returned ID for subsequent searches.
+
+```bash
+set -euo pipefail
+post_reception() {
+  curl --fail --silent --show-error "https://revor.ai/api/v2/reception/$1" \
+    -H "Authorization: Bearer $REVOR_API_KEY" \
+    -H "Content-Type: application/json" --data "$2"
+}
+kb_id=$(post_reception create_knowledge_base '{"name":"OrbitDesk support","source_type":"table"}' | jq -er '.item.id')
+printf 'kb_id=%s\n' "$kb_id"
+post_reception import_knowledge_qa "$(jq -nc --arg id "$kb_id" '{kb_id:$id,pairs:[{question:"How long does delivery take?",answer:"3 to 5 business days."}]}')" | jq '.ids'
+post_reception search_knowledge_base "$(jq -nc --arg id "$kb_id" '{kb_id:$id,q:"How long does delivery take?"}')" | jq '.items'
+```
+
 ## Base URL
 
 ```api
@@ -151,6 +176,49 @@ POST /prospect-lists
 The job reports whether one asynchronous operation finished. The prospect-list status reports the stage of discovery. Therefore, `preparation_job.status=succeeded` only means the list started successfully, not that discovery is complete.
 
 ## Endpoint reference
+
+### Leads qualification, billing and list operations
+
+| Guide | Method and path | MCP tool |
+| --- | --- | --- |
+| [List credit transactions](/api/v2/credit-transactions) | `GET /api/v2/credits/transactions` | `revor_list_credit_transactions` |
+| [Edit prospect descriptions](/api/v2/update-prospects) | `PATCH /api/v2/prospect-lists/{webset_id}/prospects` | `revor_update_prospects` |
+| [Estimate or check company completion](/api/v2/get-company-completion) | `GET /api/v2/websets/{webset_id}/company-completion` | `revor_get_company_completion` |
+| [Complete company profiles](/api/v2/complete-company-profiles) | `POST /api/v2/websets/{webset_id}/company-completion` | `revor_complete_company_profiles` |
+| [Create a Leads qualification agent](/api/v2/create-agent) | `POST /api/v2/reception/create_agent` | `revor_create_agent` |
+| [Simulate an inbound message](/api/v2/preview-autoreply) | `POST /api/v2/reception/preview_autoreply` | `revor_preview_autoreply` |
+| [List knowledge bases](/api/v2/list-knowledge-bases) | `POST /api/v2/reception/list_knowledge_bases` | `revor_list_knowledge_bases` |
+| [Get a knowledge base](/api/v2/get-knowledge-base) | `POST /api/v2/reception/get_knowledge_base` | `revor_get_knowledge_base` |
+| [Create a knowledge base](/api/v2/create-knowledge-base) | `POST /api/v2/reception/create_knowledge_base` | `revor_create_knowledge_base` |
+| [Update a knowledge base](/api/v2/update-knowledge-base) | `POST /api/v2/reception/update_knowledge_base` | `revor_update_knowledge_base` |
+| [Delete a knowledge base](/api/v2/delete-knowledge-base) | `POST /api/v2/reception/delete_knowledge_base` | `revor_delete_knowledge_base` |
+| [List questions and answers](/api/v2/list-knowledge-qa) | `POST /api/v2/reception/list_knowledge_qa` | `revor_list_knowledge_qa` |
+| [Test knowledge retrieval](/api/v2/search-knowledge-base) | `POST /api/v2/reception/search_knowledge_base` | `revor_search_knowledge_base` |
+| [Publish a question and answer](/api/v2/create-knowledge-qa) | `POST /api/v2/reception/create_knowledge_qa` | `revor_create_knowledge_qa` |
+| [Import questions as JSON](/api/v2/import-knowledge-qa) | `POST /api/v2/reception/import_knowledge_qa` | `revor_import_knowledge_qa` |
+| [Edit a question or answer](/api/v2/update-knowledge-qa) | `POST /api/v2/reception/update_knowledge_qa` | `revor_update_knowledge_qa` |
+| [Delete a question and answer](/api/v2/delete-knowledge-qa) | `POST /api/v2/reception/delete_knowledge_qa` | `revor_delete_knowledge_qa` |
+| [Generate and publish answers](/api/v2/generate-knowledge-qa) | `POST /api/v2/reception/generate_knowledge_qa` | `revor_generate_knowledge_qa` |
+| [Check knowledge generation](/api/v2/get-knowledge-job) | `POST /api/v2/reception/get_knowledge_job` | `revor_get_knowledge_job` |
+| [Prepare a knowledge file upload](/api/v2/initialize-knowledge-upload) | `POST /api/v2/reception/initialize_knowledge_upload` | `revor_initialize_knowledge_upload` |
+| [Verify and parse a knowledge file](/api/v2/complete-knowledge-upload) | `POST /api/v2/reception/complete_knowledge_upload` | `revor_complete_knowledge_upload` |
+| [List knowledge materials](/api/v2/list-knowledge-materials) | `POST /api/v2/reception/list_knowledge_materials` | `revor_list_knowledge_materials` |
+| [Delete a knowledge material](/api/v2/delete-knowledge-material) | `POST /api/v2/reception/delete_knowledge_material` | `revor_delete_knowledge_material` |
+| [List notification channels](/api/v2/list-notification-channels) | `POST /api/v2/reception/list_notification_channels` | `revor_list_notification_channels` |
+| [Create a notification channel](/api/v2/create-notification-channel) | `POST /api/v2/reception/create_notification_channel` | `revor_create_notification_channel` |
+| [Update a notification channel](/api/v2/update-notification-channel) | `POST /api/v2/reception/update_notification_channel` | `revor_update_notification_channel` |
+| [Delete a notification channel](/api/v2/delete-notification-channel) | `POST /api/v2/reception/delete_notification_channel` | `revor_delete_notification_channel` |
+| [Send a test notification](/api/v2/test-notification-channel) | `POST /api/v2/reception/test_notification_channel` | `revor_test_notification_channel` |
+| [Preview a notification](/api/v2/preview-notification) | `POST /api/v2/reception/preview_notification` | `revor_preview_notification` |
+| [Get customer reactivation settings](/api/v2/get-agent-reactivation) | `POST /api/v2/reception/get_agent_reactivation` | `revor_get_agent_reactivation` |
+| [Save customer reactivation settings](/api/v2/update-agent-reactivation) | `POST /api/v2/reception/update_agent_reactivation` | `revor_update_agent_reactivation` |
+| [Draft a reactivation instruction](/api/v2/generate-agent-reactivation) | `POST /api/v2/reception/generate_agent_reactivation` | `revor_generate_agent_reactivation` |
+| [Preview a reactivation message](/api/v2/preview-agent-reactivation) | `POST /api/v2/reception/preview_agent_reactivation` | `revor_preview_agent_reactivation` |
+| [Prepare an agent attachment](/api/v2/initialize-agent-upload) | `POST /api/v2/reception/initialize_agent_upload` | `revor_initialize_agent_upload` |
+| [Verify an agent attachment](/api/v2/complete-agent-upload) | `POST /api/v2/reception/complete_agent_upload` | `revor_complete_agent_upload` |
+| [Remove the first reply attachment](/api/v2/remove-first-reply-attachment) | `POST /api/v2/reception/remove_first_reply_attachment` | `revor_remove_first_reply_attachment` |
+
+### Other endpoints
 
 | Capability | Method and path | Description |
 | --- | --- | --- |

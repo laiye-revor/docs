@@ -1,0 +1,49 @@
+---
+title: "Update a notification channel"
+api: "POST https://revor.ai/api/v2/reception/update_notification_channel"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Supply at least one change. Set is_default to true to select the default destination. Changing webhook_url redirects future notifications.
+
+Permission `notifications:write` · MCP `revor_update_notification_channel`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="channel_id" type="string" required>
+  Notification channel ID from list_notification_channels.
+</ParamField>
+
+<ParamField body="name" type="string">
+  1–200 characters.
+</ParamField>
+
+<ParamField body="webhook_url" type="string">
+  Private HTTPS endpoint for the selected provider. 0–4096 characters.
+</ParamField>
+
+<ParamField body="enabled" type="boolean">
+  `enabled`.
+</ParamField>
+
+<ParamField body="is_default" type="boolean">
+  `true`.
+</ParamField>
+
+<ParamField body="notification_language" type="string">
+  `zh`, `en`.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "channel_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "name": "Support team"
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[List notification channels](/api/v2/list-notification-channels)

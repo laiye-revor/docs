@@ -1,0 +1,30 @@
+---
+title: "生成并发布问答"
+api: "POST https://revor.ai/api/v2/reception/generate_knowledge_qa"
+authMethod: "bearer"
+playground: "simple"
+---
+
+从已保存来源生成问答，操作可能替换已发布内容，需提前确认。检查 status 并使用 kb_id 和 job_id 查询知识库任务。收到任务 ID 后仍需确认发布结果。
+
+权限 `knowledge:write` · MCP `revor_generate_knowledge_qa`. 完全相同的请求重试时沿用原 `Idempotency-Key` 请求头。
+
+支持文本、网站或已添加材料的文档知识库。表格知识库请直接[导入 JSON 问答](/cn/api/v2/import-knowledge-qa)。
+
+<ParamField body="kb_id" type="string" required>
+  创建时返回的知识库 item.id。
+</ParamField>
+
+## 请求体示例
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3"
+}
+```
+
+## 响应字段
+
+成功时查看 `job_id`, `status`。响应还包含 `ok` 和 `request_id`。
+
+[查询知识库生成进度](/cn/api/v2/get-knowledge-job)

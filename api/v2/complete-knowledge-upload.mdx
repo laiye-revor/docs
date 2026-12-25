@@ -1,0 +1,33 @@
+---
+title: "Verify and parse a knowledge file"
+api: "POST https://revor.ai/api/v2/reception/complete_knowledge_upload"
+authMethod: "bearer"
+playground: "simple"
+---
+
+After PUT succeeds, submit the ticket for the same knowledge base. Check item.parse_status. Start generation separately when your materials are ready.
+
+Permission `knowledge:write` · MCP `revor_complete_knowledge_upload`. For an exact retry, reuse the same `Idempotency-Key` header.
+
+<ParamField body="kb_id" type="string" required>
+  Knowledge base ID returned as item.id on creation.
+</ParamField>
+
+<ParamField body="ticket" type="string" required>
+  Private ticket returned by the upload initialization step. 0–5000 characters.
+</ParamField>
+
+## Request body example
+
+```json
+{
+  "kb_id": "e85b51b9-1160-4321-b55a-ace175135bd3",
+  "ticket": "REPLACE_WITH_UPLOAD_TICKET"
+}
+```
+
+## Response fields
+
+On success, check `item` alongside `ok` and `request_id`.
+
+[Generate and publish answers](/api/v2/generate-knowledge-qa)

@@ -1,0 +1,25 @@
+---
+title: "Estimate or check company profile completion"
+api: "GET https://revor.ai/api/v2/websets/{webset_id}/company-completion"
+authMethod: "bearer"
+playground: "simple"
+---
+
+Preview a CSV, XLSX or records import before starting a paid run. Omit run_id to read eligible_count, unit_credits, estimated_credits and latest_run.
+
+`websets.research:read` · MCP `revor_get_company_completion`
+
+<ParamField path="webset_id" type="string" required>
+  UUID of a completed imported company list. Use the list ID, not the import ID.
+</ParamField>
+
+<ParamField query="run_id" type="string">
+  Copy run.id from the start response for a specific run.
+</ParamField>
+
+```bash
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion" -H "Authorization: Bearer $REVOR_API_KEY"
+curl "https://revor.ai/api/v2/websets/$WEBSET_ID/company-completion?run_id=$RUN_ID" -H "Authorization: Bearer $REVOR_API_KEY"
+```
+
+With run_id, inspect run.status, completed_count, no_result_count and failed_count, plus billing.reserved_credits and billing.final_credits when available. [Start a run](/api/v2/complete-company-profiles) · [Read updated rows](/api/v2/websets-items)
