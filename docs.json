@@ -16,7 +16,7 @@
         "tabs": [
           {
             "tab": "Guides",
-            "groups": [
+            "pages": [
               {
                 "group": "Get started",
                 "pages": [
@@ -51,6 +51,7 @@
                   }
                 ]
               },
+              "how-to-research-your-target-companies-for-sales-opportunities",
               {
                 "group": "Research your targets",
                 "pages": [
