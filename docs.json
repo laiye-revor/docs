@@ -45,7 +45,9 @@
                   },
                   {
                     "group": "Upload your list",
-                    "pages": []
+                    "pages": [
+                      "how-to-turn-your-spreadsheet-into-a-prospect-list"
+                    ]
                   }
                 ]
               },
