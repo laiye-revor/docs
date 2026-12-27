@@ -37,10 +37,11 @@
                       "how-to-find-key-contacts-at-your-target-companies"
                     ]
                   },
-                  "how-to-find-people-who-match-your-buyer-persona",
                   {
                     "group": "Find People",
-                    "pages": []
+                    "pages": [
+                      "how-to-find-people-who-match-your-buyer-persona"
+                    ]
                   },
                   {
                     "group": "Upload your list",
