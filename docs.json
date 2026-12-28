@@ -54,7 +54,9 @@
               "how-to-research-your-target-companies-for-sales-opportunities",
               {
                 "group": "Launch outbound campaigns",
-                "pages": []
+                "pages": [
+                  "how-to-create-an-ai-employee-to-reach-out-on-your-behalf"
+                ]
               },
               {
                 "group": "Research your targets",
