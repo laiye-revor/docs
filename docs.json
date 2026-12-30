@@ -663,7 +663,7 @@
   "description": "Guides and MCP documentation for using REVOR AI to discover prospects, research companies, find contacts, and work with trade data.",
   "seo": {
     "metatags": {
-      "canonical": "https://revor.ai"
+      "canonical": "https://revor.ai/docs"
     }
   },
   "redirects": [
