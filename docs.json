@@ -668,6 +668,11 @@
   },
   "redirects": [
     {
+      "source": "/api/connect-accounts",
+      "destination": "/api/v2/connect-accounts",
+      "permanent": true
+    },
+    {
       "source": "/skill/revor-company-discovery",
       "destination": "/mcp/skills/company-discovery",
       "permanent": true
