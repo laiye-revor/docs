@@ -69,7 +69,8 @@
               {
                 "group": "Account and security",
                 "pages": [
-                  "security"
+                  "security",
+                  "connect/smtp-imap-config"
                 ]
               }
             ]
@@ -370,7 +371,8 @@
               {
                 "group": "账户与安全",
                 "pages": [
-                  "cn/security"
+                  "cn/security",
+                  "cn/connect/smtp-imap-config"
                 ]
               }
             ]
@@ -659,7 +661,32 @@
     }
   },
   "description": "Guides and MCP documentation for using REVOR AI to discover prospects, research companies, find contacts, and work with trade data.",
+  "seo": {
+    "metatags": {
+      "canonical": "https://revor.ai"
+    }
+  },
   "redirects": [
+    {
+      "source": "/skill/revor-company-discovery",
+      "destination": "/mcp/skills/company-discovery",
+      "permanent": true
+    },
+    {
+      "source": "/skill/revor-company-research",
+      "destination": "/mcp/skills/company-research",
+      "permanent": true
+    },
+    {
+      "source": "/skill/revor-contact-search",
+      "destination": "/mcp/skills/contact-search",
+      "permanent": true
+    },
+    {
+      "source": "/skill/revor-outreach",
+      "destination": "/mcp/skills/outreach",
+      "permanent": true
+    },
     {
       "source": "/mcp/cn",
       "destination": "/mcp/cn/overview",
